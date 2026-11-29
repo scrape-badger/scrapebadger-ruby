@@ -14,7 +14,7 @@ require 'date'
 require 'time'
 
 module ScrapeBadger
-  # Account information response.
+  # Account information response: credit balances and max concurrency.
   class AccountInfo
     attr_accessor :credits_balance
 
@@ -22,9 +22,9 @@ module ScrapeBadger
 
     attr_accessor :total_credits_balance
 
-    attr_accessor :tier
+    attr_accessor :max_concurrency
 
-    attr_accessor :rate_limit_per_minute
+    attr_accessor :concurrent_requests
 
     attr_accessor :subscription
 
@@ -36,8 +36,8 @@ module ScrapeBadger
         :'credits_balance' => :'credits_balance',
         :'subscription_credits_balance' => :'subscription_credits_balance',
         :'total_credits_balance' => :'total_credits_balance',
-        :'tier' => :'tier',
-        :'rate_limit_per_minute' => :'rate_limit_per_minute',
+        :'max_concurrency' => :'max_concurrency',
+        :'concurrent_requests' => :'concurrent_requests',
         :'subscription' => :'subscription',
         :'agent_trial' => :'agent_trial'
       }
@@ -54,8 +54,8 @@ module ScrapeBadger
         :'credits_balance' => :'Integer',
         :'subscription_credits_balance' => :'Integer',
         :'total_credits_balance' => :'Integer',
-        :'tier' => :'String',
-        :'rate_limit_per_minute' => :'Integer',
+        :'max_concurrency' => :'Integer',
+        :'concurrent_requests' => :'Integer',
         :'subscription' => :'SubscriptionInfo',
         :'agent_trial' => :'AgentTrialInfo'
       }
@@ -64,8 +64,6 @@ module ScrapeBadger
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
-        :'tier',
-        :'rate_limit_per_minute',
         :'subscription',
         :'agent_trial'
       ])
@@ -104,16 +102,16 @@ module ScrapeBadger
         self.total_credits_balance = nil
       end
 
-      if attributes.key?(:'tier')
-        self.tier = attributes[:'tier']
+      if attributes.key?(:'max_concurrency')
+        self.max_concurrency = attributes[:'max_concurrency']
       else
-        self.tier = nil
+        self.max_concurrency = nil
       end
 
-      if attributes.key?(:'rate_limit_per_minute')
-        self.rate_limit_per_minute = attributes[:'rate_limit_per_minute']
+      if attributes.key?(:'concurrent_requests')
+        self.concurrent_requests = attributes[:'concurrent_requests']
       else
-        self.rate_limit_per_minute = nil
+        self.concurrent_requests = nil
       end
 
       if attributes.key?(:'subscription')
@@ -142,6 +140,14 @@ module ScrapeBadger
         invalid_properties.push('invalid value for "total_credits_balance", total_credits_balance cannot be nil.')
       end
 
+      if @max_concurrency.nil?
+        invalid_properties.push('invalid value for "max_concurrency", max_concurrency cannot be nil.')
+      end
+
+      if @concurrent_requests.nil?
+        invalid_properties.push('invalid value for "concurrent_requests", concurrent_requests cannot be nil.')
+      end
+
       invalid_properties
     end
 
@@ -152,6 +158,8 @@ module ScrapeBadger
       return false if @credits_balance.nil?
       return false if @subscription_credits_balance.nil?
       return false if @total_credits_balance.nil?
+      return false if @max_concurrency.nil?
+      return false if @concurrent_requests.nil?
       true
     end
 
@@ -163,8 +171,8 @@ module ScrapeBadger
           credits_balance == o.credits_balance &&
           subscription_credits_balance == o.subscription_credits_balance &&
           total_credits_balance == o.total_credits_balance &&
-          tier == o.tier &&
-          rate_limit_per_minute == o.rate_limit_per_minute &&
+          max_concurrency == o.max_concurrency &&
+          concurrent_requests == o.concurrent_requests &&
           subscription == o.subscription &&
           agent_trial == o.agent_trial
     end
@@ -178,7 +186,7 @@ module ScrapeBadger
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [credits_balance, subscription_credits_balance, total_credits_balance, tier, rate_limit_per_minute, subscription, agent_trial].hash
+      [credits_balance, subscription_credits_balance, total_credits_balance, max_concurrency, concurrent_requests, subscription, agent_trial].hash
     end
 
     # Builds the object from hash

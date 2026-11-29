@@ -25,7 +25,7 @@ module ScrapeBadger
     # The call's own HTTP status.
     attr_accessor :status
 
-    # The call's kept response headers, lower-case (content-type, x-credits-used, x-request-duration-ms, x-api-tier).
+    # The call's kept response headers, lower-case (content-type, x-credits-used, x-request-duration-ms).
     attr_accessor :headers
 
     attr_accessor :result_url

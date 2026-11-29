@@ -34,7 +34,7 @@ describe 'AccountApi' do
 
   # unit tests for account_get_account_info
   # Get account info
-  # Get account details for the authenticated API key.  Returns credit balances, tier, rate limit, and subscription details. No credits are deducted for this call.
+  # Get account details for the authenticated API key.  Returns credit balances, max concurrency, requests in flight, and subscription details. No credits are deducted for this call.
   # @param [Hash] opts the optional parameters
   # @return [AccountInfo]
   describe 'account_get_account_info test' do

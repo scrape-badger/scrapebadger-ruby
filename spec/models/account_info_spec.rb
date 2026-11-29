@@ -45,13 +45,13 @@ describe ScrapeBadger::AccountInfo do
     end
   end
 
-  describe 'test attribute "tier"' do
+  describe 'test attribute "max_concurrency"' do
     it 'should work' do
       # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
     end
   end
 
-  describe 'test attribute "rate_limit_per_minute"' do
+  describe 'test attribute "concurrent_requests"' do
     it 'should work' do
       # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
     end

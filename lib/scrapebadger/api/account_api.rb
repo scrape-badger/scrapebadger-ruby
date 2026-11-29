@@ -20,7 +20,7 @@ module ScrapeBadger
       @api_client = api_client
     end
     # Get account info
-    # Get account details for the authenticated API key.  Returns credit balances, tier, rate limit, and subscription details. No credits are deducted for this call.
+    # Get account details for the authenticated API key.  Returns credit balances, max concurrency, requests in flight, and subscription details. No credits are deducted for this call.
     # @param [Hash] opts the optional parameters
     # @return [AccountInfo]
     def account_get_account_info(opts = {})
@@ -29,7 +29,7 @@ module ScrapeBadger
     end
 
     # Get account info
-    # Get account details for the authenticated API key.  Returns credit balances, tier, rate limit, and subscription details. No credits are deducted for this call.
+    # Get account details for the authenticated API key.  Returns credit balances, max concurrency, requests in flight, and subscription details. No credits are deducted for this call.
     # @param [Hash] opts the optional parameters
     # @return [Array<(AccountInfo, Integer, Hash)>] AccountInfo data, response status code and response headers
     def account_get_account_info_with_http_info(opts = {})
