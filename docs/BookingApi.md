@@ -545,7 +545,7 @@ end
 
 Search properties
 
-Search Booking.com properties by destination, with dates, occupancy, sorting and filters. Returns prices, review scores, coordinates, room configuration and photos. Paginate with `offset`.
+Search Booking.com properties by destination, with dates, occupancy, sorting and filters. Returns prices, review scores, coordinates, room configuration and photos. Paginate with `offset`, up to 1000: split a search with more results into narrower ones (property type, star class, a smaller destination) and merge on `property_id`.
 
 ### Examples
 
@@ -570,10 +570,10 @@ opts = {
   adults: 56, # Integer | 
   children: 'children_example', # String | Comma-separated children ages, e.g. '4,9'
   rooms: 56, # Integer | 
-  offset: 56, # Integer | Result offset for pagination
+  offset: 56, # Integer | Result offset for pagination, 0 to 1000. Booking serves a search's first 1,000 results plus one page; a larger offset is a 400
   limit: 56, # Integer | 
   sort: 'sort_example', # String | popularity | price | class_descending | class_ascending | distance_from_search | bayesian_review_score | review_score_and_price | upsort_bh
-  filters: 'filters_example', # String | Semicolon-separated Booking filter ids, e.g. 'class=4'
+  filters: 'filters_example', # String | Semicolon-separated Booking filter ids, e.g. 'class=4;mealplan=1'. A filter Booking does not apply is a 400, never an unfiltered result. class takes 1 to 5: Booking has no unrated filter (unrated properties have a null star_rating)
   currency: 'currency_example', # String | ISO currency, e.g. EUR, USD, GBP
   language: 'language_example', # String | Locale, e.g. en-us, fr, de, es
   prefer: 'respond-async, wait=25', # String | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait.
@@ -624,10 +624,10 @@ end
 | **adults** | **Integer** |  | [optional][default to 2] |
 | **children** | **String** | Comma-separated children ages, e.g. &#39;4,9&#39; | [optional] |
 | **rooms** | **Integer** |  | [optional][default to 1] |
-| **offset** | **Integer** | Result offset for pagination | [optional][default to 0] |
+| **offset** | **Integer** | Result offset for pagination, 0 to 1000. Booking serves a search&#39;s first 1,000 results plus one page; a larger offset is a 400 | [optional][default to 0] |
 | **limit** | **Integer** |  | [optional][default to 25] |
 | **sort** | **String** | popularity | price | class_descending | class_ascending | distance_from_search | bayesian_review_score | review_score_and_price | upsort_bh | [optional] |
-| **filters** | **String** | Semicolon-separated Booking filter ids, e.g. &#39;class&#x3D;4&#39; | [optional] |
+| **filters** | **String** | Semicolon-separated Booking filter ids, e.g. &#39;class&#x3D;4;mealplan&#x3D;1&#39;. A filter Booking does not apply is a 400, never an unfiltered result. class takes 1 to 5: Booking has no unrated filter (unrated properties have a null star_rating) | [optional] |
 | **currency** | **String** | ISO currency, e.g. EUR, USD, GBP | [optional] |
 | **language** | **String** | Locale, e.g. en-us, fr, de, es | [optional] |
 | **prefer** | **String** | &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. | [optional] |
