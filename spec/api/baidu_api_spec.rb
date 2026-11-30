@@ -96,7 +96,7 @@ describe 'BaiduApi' do
 
   # unit tests for baidu_baidu_web_search
   # Baidu web search
-  # Baidu web SERP — organic results with real target URLs, related searches, total count.
+  # Baidu web SERP — organic results with real target URLs, Baidu&#39;s own cards (Baike, its AI answer, images, goods ...) in &#x60;cards&#x60;, related searches, total count.
   # @param query Search keywords, e.g. &#39;咖啡机&#39; or &#39;coffee machine&#39;
   # @param [Hash] opts the optional parameters
   # @option opts [Integer] :page Result page (10 results per page)
