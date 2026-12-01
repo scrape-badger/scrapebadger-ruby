@@ -765,7 +765,7 @@ describe 'TikTokApi' do
 
   # unit tests for tiktok_tiktok_shop_theme_ranking
   # TikTok Shop theme ranking
-  # Native category/theme ranking. ID, PH, TH and VN are locally verified.  Types: 1 high seller, 2 trending, 3 ratings. Coverage depends on the configured guest profile; a category recommendation feed is not used as a substitute.
+  # Native category/theme ranking. ID, PH, TH and VN are locally verified.  Types: 1 high seller, 2 trending, 3 ratings. Coverage varies by region and category; a category recommendation feed is not used as a substitute.
   # @param rank_id 
   # @param [Hash] opts the optional parameters
   # @option opts [String] :region Market: US, GB, ID, JP, MX, SG, MY, PH, TH, VN; coverage varies by endpoint

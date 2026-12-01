@@ -134,12 +134,13 @@ module ScrapeBadger
     end
 
     # Get a user's products
-    # A user's active listings (cursor-paginated).
+    # A user's active listings. Page with `cursor` (the previous page's `meta.next_cursor`).
     # @param username [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [String] :market Market code (default to 'us')
-    # @option opts [Integer] :per_page  (default to 24)
-    # @option opts [String] :cursor Pagination cursor
+    # @option opts [Integer] :per_page Results per page (at most 24) (default to 24)
+    # @option opts [Integer] :page Page number; or page with &#x60;cursor&#x60; (default to 1)
+    # @option opts [String] :cursor &#x60;meta.next_cursor&#x60; of the previous page, to get the next one
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -154,12 +155,13 @@ module ScrapeBadger
     end
 
     # Get a user&#39;s products
-    # A user&#39;s active listings (cursor-paginated).
+    # A user&#39;s active listings. Page with &#x60;cursor&#x60; (the previous page&#39;s &#x60;meta.next_cursor&#x60;).
     # @param username [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [String] :market Market code (default to 'us')
-    # @option opts [Integer] :per_page  (default to 24)
-    # @option opts [String] :cursor Pagination cursor
+    # @option opts [Integer] :per_page Results per page (at most 24) (default to 24)
+    # @option opts [Integer] :page Page number; or page with &#x60;cursor&#x60; (default to 1)
+    # @option opts [String] :cursor &#x60;meta.next_cursor&#x60; of the previous page, to get the next one
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -176,12 +178,16 @@ module ScrapeBadger
       if @api_client.config.client_side_validation && username.nil?
         fail ArgumentError, "Missing the required parameter 'username' when calling DepopApi.depop_get_a_user_s_products"
       end
-      if @api_client.config.client_side_validation && !opts[:'per_page'].nil? && opts[:'per_page'] > 100
-        fail ArgumentError, 'invalid value for "opts[:"per_page"]" when calling DepopApi.depop_get_a_user_s_products, must be smaller than or equal to 100.'
+      if @api_client.config.client_side_validation && !opts[:'per_page'].nil? && opts[:'per_page'] > 24
+        fail ArgumentError, 'invalid value for "opts[:"per_page"]" when calling DepopApi.depop_get_a_user_s_products, must be smaller than or equal to 24.'
       end
 
       if @api_client.config.client_side_validation && !opts[:'per_page'].nil? && opts[:'per_page'] < 1
         fail ArgumentError, 'invalid value for "opts[:"per_page"]" when calling DepopApi.depop_get_a_user_s_products, must be greater than or equal to 1.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'page'].nil? && opts[:'page'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"page"]" when calling DepopApi.depop_get_a_user_s_products, must be greater than or equal to 1.'
       end
 
       if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 200
@@ -212,6 +218,7 @@ module ScrapeBadger
       query_params = opts[:query_params] || {}
       query_params[:'market'] = opts[:'market'] if !opts[:'market'].nil?
       query_params[:'per_page'] = opts[:'per_page'] if !opts[:'per_page'].nil?
+      query_params[:'page'] = opts[:'page'] if !opts[:'page'].nil?
       query_params[:'cursor'] = opts[:'cursor'] if !opts[:'cursor'].nil?
       query_params[:'async'] = opts[:'async'] if !opts[:'async'].nil?
       query_params[:'async_wait'] = opts[:'async_wait'] if !opts[:'async_wait'].nil?
@@ -571,16 +578,17 @@ module ScrapeBadger
     end
 
     # Search Depop products
-    # Search the Depop catalog with filters (cursor-paginated).
+    # Search the Depop catalog with filters.  Page with `cursor` (the previous page's `meta.next_cursor`) while `meta.has_more` is true. Search results carry no seller: `seller_username` is null; get the seller from product detail.
     # @param query [String] Search text, e.g. &#39;nike vintage&#39;
     # @param [Hash] opts the optional parameters
     # @option opts [String] :market Market code (us, gb, au, it, fr, ...) (default to 'us')
-    # @option opts [Integer] :per_page Results per page (default to 24)
-    # @option opts [String] :cursor Pagination cursor (from previous page)
+    # @option opts [Integer] :per_page Results per page (at most 24) (default to 24)
+    # @option opts [Integer] :page Page number; or page with &#x60;cursor&#x60; (default to 1)
+    # @option opts [String] :cursor &#x60;meta.next_cursor&#x60; of the previous page, to get the next one
     # @option opts [Float] :price_min Minimum price
     # @option opts [Float] :price_max Maximum price
     # @option opts [String] :brands Comma-separated brand IDs
-    # @option opts [String] :categories Comma-separated category IDs
+    # @option opts [String] :colours Comma-separated colour slugs, e.g. &#39;black,red&#39;
     # @option opts [String] :sizes Comma-separated size IDs
     # @option opts [String] :conditions Comma-separated condition slugs (brand_new, used_excellent, ...)
     # @option opts [String] :gender male | female
@@ -599,16 +607,17 @@ module ScrapeBadger
     end
 
     # Search Depop products
-    # Search the Depop catalog with filters (cursor-paginated).
+    # Search the Depop catalog with filters.  Page with &#x60;cursor&#x60; (the previous page&#39;s &#x60;meta.next_cursor&#x60;) while &#x60;meta.has_more&#x60; is true. Search results carry no seller: &#x60;seller_username&#x60; is null; get the seller from product detail.
     # @param query [String] Search text, e.g. &#39;nike vintage&#39;
     # @param [Hash] opts the optional parameters
     # @option opts [String] :market Market code (us, gb, au, it, fr, ...) (default to 'us')
-    # @option opts [Integer] :per_page Results per page (default to 24)
-    # @option opts [String] :cursor Pagination cursor (from previous page)
+    # @option opts [Integer] :per_page Results per page (at most 24) (default to 24)
+    # @option opts [Integer] :page Page number; or page with &#x60;cursor&#x60; (default to 1)
+    # @option opts [String] :cursor &#x60;meta.next_cursor&#x60; of the previous page, to get the next one
     # @option opts [Float] :price_min Minimum price
     # @option opts [Float] :price_max Maximum price
     # @option opts [String] :brands Comma-separated brand IDs
-    # @option opts [String] :categories Comma-separated category IDs
+    # @option opts [String] :colours Comma-separated colour slugs, e.g. &#39;black,red&#39;
     # @option opts [String] :sizes Comma-separated size IDs
     # @option opts [String] :conditions Comma-separated condition slugs (brand_new, used_excellent, ...)
     # @option opts [String] :gender male | female
@@ -629,12 +638,16 @@ module ScrapeBadger
       if @api_client.config.client_side_validation && query.nil?
         fail ArgumentError, "Missing the required parameter 'query' when calling DepopApi.depop_search_depop_products"
       end
-      if @api_client.config.client_side_validation && !opts[:'per_page'].nil? && opts[:'per_page'] > 100
-        fail ArgumentError, 'invalid value for "opts[:"per_page"]" when calling DepopApi.depop_search_depop_products, must be smaller than or equal to 100.'
+      if @api_client.config.client_side_validation && !opts[:'per_page'].nil? && opts[:'per_page'] > 24
+        fail ArgumentError, 'invalid value for "opts[:"per_page"]" when calling DepopApi.depop_search_depop_products, must be smaller than or equal to 24.'
       end
 
       if @api_client.config.client_side_validation && !opts[:'per_page'].nil? && opts[:'per_page'] < 1
         fail ArgumentError, 'invalid value for "opts[:"per_page"]" when calling DepopApi.depop_search_depop_products, must be greater than or equal to 1.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'page'].nil? && opts[:'page'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"page"]" when calling DepopApi.depop_search_depop_products, must be greater than or equal to 1.'
       end
 
       if @api_client.config.client_side_validation && !opts[:'price_min'].nil? && opts[:'price_min'] < 0
@@ -674,11 +687,12 @@ module ScrapeBadger
       query_params[:'query'] = query
       query_params[:'market'] = opts[:'market'] if !opts[:'market'].nil?
       query_params[:'per_page'] = opts[:'per_page'] if !opts[:'per_page'].nil?
+      query_params[:'page'] = opts[:'page'] if !opts[:'page'].nil?
       query_params[:'cursor'] = opts[:'cursor'] if !opts[:'cursor'].nil?
       query_params[:'price_min'] = opts[:'price_min'] if !opts[:'price_min'].nil?
       query_params[:'price_max'] = opts[:'price_max'] if !opts[:'price_max'].nil?
       query_params[:'brands'] = opts[:'brands'] if !opts[:'brands'].nil?
-      query_params[:'categories'] = opts[:'categories'] if !opts[:'categories'].nil?
+      query_params[:'colours'] = opts[:'colours'] if !opts[:'colours'].nil?
       query_params[:'sizes'] = opts[:'sizes'] if !opts[:'sizes'].nil?
       query_params[:'conditions'] = opts[:'conditions'] if !opts[:'conditions'].nil?
       query_params[:'gender'] = opts[:'gender'] if !opts[:'gender'].nil?

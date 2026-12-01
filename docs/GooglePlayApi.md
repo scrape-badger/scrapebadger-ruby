@@ -115,7 +115,7 @@ end
 
 Get app detail
 
-Full app detail: ratings histogram, installs, pricing, IAP, developer, screenshots, version metadata and what's-new.
+Full app detail: ratings histogram, installs, pricing, IAP, developer, screenshots, version metadata and what's-new.  `developer.developer_id` is the id from the app's developer link: numeric where Play has a custom developer page, otherwise the developer name (e.g. \"Spotify AB\"). Pass it as-is to `/developers/{developer}`. `version` and `android_version_text` can be \"Varies with device\"; `android_version` is then null.
 
 ### Examples
 
@@ -295,7 +295,7 @@ end
 
 Get app reviews
 
-Paginated app reviews via the Play batchexecute RPC.
+Paginated app reviews: send `next_page_token` back as `page_token` for the next page.
 
 ### Examples
 
@@ -408,7 +408,7 @@ ScrapeBadger.configure do |config|
 end
 
 api_instance = ScrapeBadger::GooglePlayApi.new
-developer = 'developer_example' # String | Developer name or numeric id
+developer = 'developer_example' # String | Developer name or numeric id: `developer.developer_id` from app detail
 opts = {
   country: 'country_example', # String | Play storefront country (gl), ISO 3166-1 alpha-2, e.g. 'US'
   lang: 'lang_example', # String | Play content language (hl), e.g. 'en' or 'pt-BR'
@@ -453,7 +453,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **developer** | **String** | Developer name or numeric id |  |
+| **developer** | **String** | Developer name or numeric id: &#x60;developer.developer_id&#x60; from app detail |  |
 | **country** | **String** | Play storefront country (gl), ISO 3166-1 alpha-2, e.g. &#39;US&#39; | [optional][default to &#39;US&#39;] |
 | **lang** | **String** | Play content language (hl), e.g. &#39;en&#39; or &#39;pt-BR&#39; | [optional][default to &#39;en&#39;] |
 | **num** | **Integer** | Max apps; follows rail continuations above the page&#39;s directly-rendered slice | [optional][default to 100] |
@@ -746,7 +746,7 @@ end
 
 Search apps
 
-Search Google Play for apps and games (the ~30 server-rendered results; Play exposes no page parameter).
+Search Google Play for apps and games (Play's first ~30 results; Play has no further pages).
 
 ### Examples
 

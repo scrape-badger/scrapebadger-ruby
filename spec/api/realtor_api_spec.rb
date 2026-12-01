@@ -127,7 +127,7 @@ describe 'RealtorApi' do
   # @option opts [Integer] :sqft_min US only
   # @option opts [Integer] :sqft_max US only
   # @option opts [String] :property_type US only, CSV of property types
-  # @option opts [String] :sort relevant | newest | price_low | price_high | photo_count
+  # @option opts [String] :sort relevant | newest | price_low | price_high | photo_count | open_house. US sold searches default to (and &#x60;newest&#x60; means) most recently sold first.
   # @option opts [Integer] :page 
   # @option opts [Integer] :limit 
   # @option opts [Float] :lat_min CA bbox south

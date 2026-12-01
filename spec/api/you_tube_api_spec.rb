@@ -560,7 +560,7 @@ describe 'YouTubeApi' do
 
   # unit tests for youtube_stream_formats
   # Stream formats
-  # Stream/format metadata (best-effort; media URLs may be PO-token gated).
+  # Stream/format metadata (best-effort; YouTube may refuse direct downloads of some media URLs).
   # @param video_id 
   # @param [Hash] opts the optional parameters
   # @option opts [String] :client IOS|ANDROID|WEB

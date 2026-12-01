@@ -446,7 +446,7 @@ opts = {
   sqft_min: 56, # Integer | US only
   sqft_max: 56, # Integer | US only
   property_type: 'property_type_example', # String | US only, CSV of property types
-  sort: 'sort_example', # String | relevant | newest | price_low | price_high | photo_count
+  sort: 'sort_example', # String | relevant | newest | price_low | price_high | photo_count | open_house. US sold searches default to (and `newest` means) most recently sold first.
   page: 56, # Integer | 
   limit: 56, # Integer | 
   lat_min: 8.14, # Float | CA bbox south
@@ -503,7 +503,7 @@ end
 | **sqft_min** | **Integer** | US only | [optional] |
 | **sqft_max** | **Integer** | US only | [optional] |
 | **property_type** | **String** | US only, CSV of property types | [optional] |
-| **sort** | **String** | relevant | newest | price_low | price_high | photo_count | [optional][default to &#39;relevant&#39;] |
+| **sort** | **String** | relevant | newest | price_low | price_high | photo_count | open_house. US sold searches default to (and &#x60;newest&#x60; means) most recently sold first. | [optional][default to &#39;relevant&#39;] |
 | **page** | **Integer** |  | [optional][default to 1] |
 | **limit** | **Integer** |  | [optional] |
 | **lat_min** | **Float** | CA bbox south | [optional] |

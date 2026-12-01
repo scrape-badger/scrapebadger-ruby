@@ -2977,7 +2977,7 @@ module ScrapeBadger
     end
 
     # Stream formats
-    # Stream/format metadata (best-effort; media URLs may be PO-token gated).
+    # Stream/format metadata (best-effort; YouTube may refuse direct downloads of some media URLs).
     # @param video_id [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [String] :client IOS|ANDROID|WEB (default to 'IOS')
@@ -2995,7 +2995,7 @@ module ScrapeBadger
     end
 
     # Stream formats
-    # Stream/format metadata (best-effort; media URLs may be PO-token gated).
+    # Stream/format metadata (best-effort; YouTube may refuse direct downloads of some media URLs).
     # @param video_id [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [String] :client IOS|ANDROID|WEB (default to 'IOS')

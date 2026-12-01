@@ -10,8 +10,8 @@
 | **safe_search** | **String** |  |  |
 | **result_count** | **Integer** |  |  |
 | **results** | [**Array&lt;BraveResult&gt;**](BraveResult.md) |  |  |
-| **query_info** | **Hash&lt;String, Object&gt;** |  |  |
-| **source_url** | **String** |  |  |
+| **query_info** | **Hash&lt;String, Object&gt;** | How Brave read the query (original and altered query, spellcheck, related queries, operators, safesearch) and the &#x60;applied_preferences&#x60;. |  |
+| **source_url** | **String** | The Brave Search results page for the same request. |  |
 | **fetched_at** | **String** |  |  |
 | **fetched_utc** | **Float** |  |  |
 

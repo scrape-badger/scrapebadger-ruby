@@ -233,7 +233,7 @@ module ScrapeBadger
     end
 
     # Get active stories
-    # Active stories (account pool only).
+    # Active stories.
     # @param username [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
@@ -250,7 +250,7 @@ module ScrapeBadger
     end
 
     # Get active stories
-    # Active stories (account pool only).
+    # Active stories.
     # @param username [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
@@ -558,7 +558,7 @@ module ScrapeBadger
     end
 
     # Get followers
-    # Followers list, paginated (account pool).
+    # Followers list, paginated.
     # @param username [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :amount  (default to 50)
@@ -578,7 +578,7 @@ module ScrapeBadger
     end
 
     # Get followers
-    # Followers list, paginated (account pool).
+    # Followers list, paginated.
     # @param username [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :amount  (default to 50)
@@ -1882,6 +1882,7 @@ module ScrapeBadger
     end
 
     # Recent hashtag posts
+    # Recent posts for a hashtag. An unbilled 503 means they can't be read right now; retry later.
     # @param tag [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :amount  (default to 20)
@@ -1900,6 +1901,7 @@ module ScrapeBadger
     end
 
     # Recent hashtag posts
+    # Recent posts for a hashtag. An unbilled 503 means they can&#39;t be read right now; retry later.
     # @param tag [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :amount  (default to 20)
@@ -2318,6 +2320,7 @@ module ScrapeBadger
     end
 
     # Top hashtag posts
+    # Top posts for a hashtag. An unbilled 503 means they can't be read right now; retry later.
     # @param tag [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :amount  (default to 20)
@@ -2336,6 +2339,7 @@ module ScrapeBadger
     end
 
     # Top hashtag posts
+    # Top posts for a hashtag. An unbilled 503 means they can&#39;t be read right now; retry later.
     # @param tag [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :amount  (default to 20)

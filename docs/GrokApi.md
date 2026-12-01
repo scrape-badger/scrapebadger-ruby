@@ -38,8 +38,8 @@ end
 api_instance = ScrapeBadger::GrokApi.new
 prompt = 'prompt_example' # String | Prompt to send to Grok (max 4000 characters).
 opts = {
-  conversation_id: 'conversation_id_example', # String | Existing Grok conversation to continue.
-  mode: 'mode_example', # String | Assistant mode: auto, fast, or expert.
+  conversation_id: 'conversation_id_example', # String | The `conversation_id` of an earlier answer, to continue that conversation.
+  mode: 'mode_example', # String | Assistant mode: auto (answers in fast mode), fast, or expert. expert can answer 503 (not billed) asking you to retry with mode=fast.
   web_search: 'web_search_example', # String | Web and X search: auto, force, or off.
   prefer: 'respond-async, wait=25', # String | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait.
   x_callback_url: 'x_callback_url_example', # String | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`.
@@ -82,8 +82,8 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **prompt** | **String** | Prompt to send to Grok (max 4000 characters). |  |
-| **conversation_id** | **String** | Existing Grok conversation to continue. | [optional] |
-| **mode** | **String** | Assistant mode: auto, fast, or expert. | [optional][default to &#39;auto&#39;] |
+| **conversation_id** | **String** | The &#x60;conversation_id&#x60; of an earlier answer, to continue that conversation. | [optional] |
+| **mode** | **String** | Assistant mode: auto (answers in fast mode), fast, or expert. expert can answer 503 (not billed) asking you to retry with mode&#x3D;fast. | [optional][default to &#39;auto&#39;] |
 | **web_search** | **String** | Web and X search: auto, force, or off. | [optional][default to &#39;auto&#39;] |
 | **prefer** | **String** | &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. | [optional] |
 | **x_callback_url** | **String** | An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. | [optional] |
@@ -515,7 +515,7 @@ brand = 'brand_example' # String | Brand name to measure.
 opts = {
   competitors: ['inner_example'], # Array<String> | Competitor brand names.
   brand_domain: 'brand_domain_example', # String | Brand domain for citation rank.
-  mode: 'mode_example', # String | Assistant mode: auto, fast, or expert.
+  mode: 'mode_example', # String | Assistant mode: auto (answers in fast mode), fast, or expert. expert can answer 503 (not billed) asking you to retry with mode=fast.
   web_search: 'web_search_example', # String | Web and X search mode.
   prefer: 'respond-async, wait=25', # String | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait.
   x_callback_url: 'x_callback_url_example', # String | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`.
@@ -561,7 +561,7 @@ end
 | **brand** | **String** | Brand name to measure. |  |
 | **competitors** | [**Array&lt;String&gt;**](String.md) | Competitor brand names. | [optional] |
 | **brand_domain** | **String** | Brand domain for citation rank. | [optional] |
-| **mode** | **String** | Assistant mode: auto, fast, or expert. | [optional][default to &#39;auto&#39;] |
+| **mode** | **String** | Assistant mode: auto (answers in fast mode), fast, or expert. expert can answer 503 (not billed) asking you to retry with mode&#x3D;fast. | [optional][default to &#39;auto&#39;] |
 | **web_search** | **String** | Web and X search mode. | [optional][default to &#39;force&#39;] |
 | **prefer** | **String** | &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. | [optional] |
 | **x_callback_url** | **String** | An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. | [optional] |

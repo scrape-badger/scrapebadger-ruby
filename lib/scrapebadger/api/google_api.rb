@@ -237,7 +237,7 @@ module ScrapeBadger
 
     # Get citation formats for a Scholar paper
     # Return MLA, APA, Chicago, Harvard, and Vancouver citation formats for a paper.
-    # @param q [String] Cluster ID from a search result
+    # @param q [String] The &#x60;id&#x60; of a &#x60;/scholar/search&#x60; result, e.g. &#39;QEhbjTxy5DIJ&#39; (not &#x60;inline_links.versions.cluster_id&#x60;)
     # @param [Hash] opts the optional parameters
     # @option opts [String] :hl Language code (default to 'en')
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
@@ -255,7 +255,7 @@ module ScrapeBadger
 
     # Get citation formats for a Scholar paper
     # Return MLA, APA, Chicago, Harvard, and Vancouver citation formats for a paper.
-    # @param q [String] Cluster ID from a search result
+    # @param q [String] The &#x60;id&#x60; of a &#x60;/scholar/search&#x60; result, e.g. &#39;QEhbjTxy5DIJ&#39; (not &#x60;inline_links.versions.cluster_id&#x60;)
     # @param [Hash] opts the optional parameters
     # @option opts [String] :hl Language code (default to 'en')
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
@@ -924,12 +924,12 @@ module ScrapeBadger
     end
 
     # Google AI Mode search
-    # Get AI-generated search results from Google AI Mode.  Returns the structured `text_blocks` (paragraphs, headings, comparison `table` blocks and lists), a flat `references` source list, a compact `markdown` rendering of the whole answer and — unless `include_html` is false — the raw `answer_html` body.  `location`, `uule` or `lat`/`lon` localise the answer (\"near me\", local results) to that place, down to the city or district, wherever the request exits from. Located answers echo a `location` object.
+    # Get AI-generated search results from Google AI Mode.  Returns the structured `text_blocks` (paragraphs, headings, comparison `table` blocks and lists), a flat `references` source list, a compact `markdown` rendering of the whole answer and — unless `include_html` is false — the raw `answer_html` body.  `location`, `uule` or `lat`/`lon` localise the answer (\"near me\", local results) to that place, down to the city or district. Located answers echo a `location` object.
     # @param q [String] Search query for AI-generated response
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :gl Google country (market) code. It shapes the answer; it does not pick the exit IP&#39;s country. Defaults to the &#x60;location&#x60;&#39;s country when &#x60;location&#x60; is set. (default to 'us')
+    # @option opts [String] :gl Google country (market) code. It shapes the answer. Defaults to the &#x60;location&#x60;&#39;s country when &#x60;location&#x60; is set. (default to 'us')
     # @option opts [String] :hl Language code (default to 'en')
-    # @option opts [Boolean] :include_html Include the raw &#x60;answer_html&#x60; (full answer body HTML) in the response for maximum parity. It can be 100s of KB — set false when you only need the structured &#x60;text_blocks&#x60; + &#x60;markdown&#x60;. (default to true)
+    # @option opts [Boolean] :include_html Include the raw &#x60;answer_html&#x60; (full answer body HTML) in the response. It can be 100s of KB — set false when you only need the structured &#x60;text_blocks&#x60; + &#x60;markdown&#x60;. (default to true)
     # @option opts [String] :location Answer as if the user were here: a Google canonical location name (e.g. &#x60;Wonju-si,Gangwon-do,South Korea&#x60;), a Google criteria ID, or an unambiguous short name within &#x60;gl&#x60;. Use only one of location, uule, or lat/lon.
     # @option opts [String] :uule A Google UULE value in its &#x60;w+&#x60; (canonical name) or &#x60;j+&#x60; (coordinates) form.
     # @option opts [Float] :lat Latitude of the user&#39;s location (with lon).
@@ -948,12 +948,12 @@ module ScrapeBadger
     end
 
     # Google AI Mode search
-    # Get AI-generated search results from Google AI Mode.  Returns the structured &#x60;text_blocks&#x60; (paragraphs, headings, comparison &#x60;table&#x60; blocks and lists), a flat &#x60;references&#x60; source list, a compact &#x60;markdown&#x60; rendering of the whole answer and — unless &#x60;include_html&#x60; is false — the raw &#x60;answer_html&#x60; body.  &#x60;location&#x60;, &#x60;uule&#x60; or &#x60;lat&#x60;/&#x60;lon&#x60; localise the answer (\&quot;near me\&quot;, local results) to that place, down to the city or district, wherever the request exits from. Located answers echo a &#x60;location&#x60; object.
+    # Get AI-generated search results from Google AI Mode.  Returns the structured &#x60;text_blocks&#x60; (paragraphs, headings, comparison &#x60;table&#x60; blocks and lists), a flat &#x60;references&#x60; source list, a compact &#x60;markdown&#x60; rendering of the whole answer and — unless &#x60;include_html&#x60; is false — the raw &#x60;answer_html&#x60; body.  &#x60;location&#x60;, &#x60;uule&#x60; or &#x60;lat&#x60;/&#x60;lon&#x60; localise the answer (\&quot;near me\&quot;, local results) to that place, down to the city or district. Located answers echo a &#x60;location&#x60; object.
     # @param q [String] Search query for AI-generated response
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :gl Google country (market) code. It shapes the answer; it does not pick the exit IP&#39;s country. Defaults to the &#x60;location&#x60;&#39;s country when &#x60;location&#x60; is set. (default to 'us')
+    # @option opts [String] :gl Google country (market) code. It shapes the answer. Defaults to the &#x60;location&#x60;&#39;s country when &#x60;location&#x60; is set. (default to 'us')
     # @option opts [String] :hl Language code (default to 'en')
-    # @option opts [Boolean] :include_html Include the raw &#x60;answer_html&#x60; (full answer body HTML) in the response for maximum parity. It can be 100s of KB — set false when you only need the structured &#x60;text_blocks&#x60; + &#x60;markdown&#x60;. (default to true)
+    # @option opts [Boolean] :include_html Include the raw &#x60;answer_html&#x60; (full answer body HTML) in the response. It can be 100s of KB — set false when you only need the structured &#x60;text_blocks&#x60; + &#x60;markdown&#x60;. (default to true)
     # @option opts [String] :location Answer as if the user were here: a Google canonical location name (e.g. &#x60;Wonju-si,Gangwon-do,South Korea&#x60;), a Google criteria ID, or an unambiguous short name within &#x60;gl&#x60;. Use only one of location, uule, or lat/lon.
     # @option opts [String] :uule A Google UULE value in its &#x60;w+&#x60; (canonical name) or &#x60;j+&#x60; (coordinates) form.
     # @option opts [Float] :lat Latitude of the user&#39;s location (with lon).
@@ -1399,6 +1399,7 @@ module ScrapeBadger
     # @option opts [String] :hl  (default to 'en')
     # @option opts [String] :stops  (default to 'any')
     # @option opts [Integer] :max_price 
+    # @option opts [String] :sort_by top (Google&#39;s order) | price (cheapest first) (default to 'top')
     # @option opts [String] :departure_token A round-trip offer&#39;s departure_token; returns the return-leg flights for that selected outbound (round-trip only).
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
@@ -1431,6 +1432,7 @@ module ScrapeBadger
     # @option opts [String] :hl  (default to 'en')
     # @option opts [String] :stops  (default to 'any')
     # @option opts [Integer] :max_price 
+    # @option opts [String] :sort_by top (Google&#39;s order) | price (cheapest first) (default to 'top')
     # @option opts [String] :departure_token A round-trip offer&#39;s departure_token; returns the return-leg flights for that selected outbound (round-trip only).
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
@@ -1492,6 +1494,10 @@ module ScrapeBadger
         fail ArgumentError, 'invalid value for "opts[:"max_price"]" when calling GoogleApi.google_google_flights_search, must be greater than or equal to 1.'
       end
 
+      allowable_values = ["top", "price"]
+      if @api_client.config.client_side_validation && opts[:'sort_by'] && !allowable_values.include?(opts[:'sort_by'])
+        fail ArgumentError, "invalid value for \"sort_by\", must be one of #{allowable_values}"
+      end
       if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 200
         fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling GoogleApi.google_google_flights_search, the character length must be smaller than or equal to 200.'
       end
@@ -1533,6 +1539,7 @@ module ScrapeBadger
       query_params[:'hl'] = opts[:'hl'] if !opts[:'hl'].nil?
       query_params[:'stops'] = opts[:'stops'] if !opts[:'stops'].nil?
       query_params[:'max_price'] = opts[:'max_price'] if !opts[:'max_price'].nil?
+      query_params[:'sort_by'] = opts[:'sort_by'] if !opts[:'sort_by'].nil?
       query_params[:'departure_token'] = opts[:'departure_token'] if !opts[:'departure_token'].nil?
       query_params[:'async'] = opts[:'async'] if !opts[:'async'].nil?
       query_params[:'async_wait'] = opts[:'async_wait'] if !opts[:'async_wait'].nil?
@@ -1577,7 +1584,7 @@ module ScrapeBadger
     end
 
     # Google Lens visual search
-    # Google Lens visual search.  Response carries ``lens_results`` (Scrapingdog parity alias) with ``title`` / ``source`` / ``source_favicon`` / ``thumbnail`` / ``original_thumbnail`` / ``rating`` / ``reviews`` / ``in_stock``, plus ``price`` (``{value, currency, extracted}``) and the raw ``tag`` chip it is parsed from, on shoppable matches. ``related_searches`` chips come alongside. Legacy ``results`` alias kept for backwards compat.  ``query`` refines the grid with text. ``exact_matches=true`` returns just the pages hosting the image, each flagged ``exact_match: true``, instead of the broad grid — available for most images (8 of 10 in sampling) and falling back to the grid otherwise. ``product=true`` narrows the grid to the tiles Google marked buyable. ``visual_matches=false`` cannot be honoured: visual matches are the only grid served. Anything that could not be applied — including an exact-match lookup that came back empty — is named in the ``warnings`` array rather than silently dropped (SCR-177, SCR-180).  When Google has no matches for an image — it filters explicit images and matches removed under DMCA — the response is ``404`` with ``error: lens_no_visual_matches``. That is Google's final answer for the image: it is not charged, and retrying will not change it (SCR-325).
+    # Google Lens visual search.  Response carries ``lens_results`` with ``title`` / ``source`` / ``source_favicon`` / ``thumbnail`` / ``original_thumbnail`` / ``rating`` / ``reviews`` / ``in_stock``, plus ``price`` (``{value, currency, extracted}``) and the raw ``tag`` chip it is parsed from, on shoppable matches. ``related_searches`` chips come alongside. Legacy ``results`` alias kept for backwards compat.  ``query`` refines the grid with text. ``exact_matches=true`` returns just the pages hosting the image, each flagged ``exact_match: true``, instead of the broad grid — available for most images (8 of 10 in sampling) and falling back to the grid otherwise. ``product=true`` narrows the grid to the tiles Google marked buyable. ``visual_matches=false`` cannot be honoured: visual matches are the only grid served. Anything that could not be applied — including an exact-match lookup that came back empty — is named in the ``warnings`` array rather than silently dropped.  When Google has no matches for an image — it filters explicit images and matches removed under DMCA — the response is ``404`` with ``error: lens_no_visual_matches``. That is Google's final answer for the image: it is not charged, and retrying will not change it.
     # @param url [String] Public URL of the image to search visually
     # @param [Hash] opts the optional parameters
     # @option opts [String] :query Optional text refinement (e.g. &#39;pizza&#39;)
@@ -1602,7 +1609,7 @@ module ScrapeBadger
     end
 
     # Google Lens visual search
-    # Google Lens visual search.  Response carries &#x60;&#x60;lens_results&#x60;&#x60; (Scrapingdog parity alias) with &#x60;&#x60;title&#x60;&#x60; / &#x60;&#x60;source&#x60;&#x60; / &#x60;&#x60;source_favicon&#x60;&#x60; / &#x60;&#x60;thumbnail&#x60;&#x60; / &#x60;&#x60;original_thumbnail&#x60;&#x60; / &#x60;&#x60;rating&#x60;&#x60; / &#x60;&#x60;reviews&#x60;&#x60; / &#x60;&#x60;in_stock&#x60;&#x60;, plus &#x60;&#x60;price&#x60;&#x60; (&#x60;&#x60;{value, currency, extracted}&#x60;&#x60;) and the raw &#x60;&#x60;tag&#x60;&#x60; chip it is parsed from, on shoppable matches. &#x60;&#x60;related_searches&#x60;&#x60; chips come alongside. Legacy &#x60;&#x60;results&#x60;&#x60; alias kept for backwards compat.  &#x60;&#x60;query&#x60;&#x60; refines the grid with text. &#x60;&#x60;exact_matches&#x3D;true&#x60;&#x60; returns just the pages hosting the image, each flagged &#x60;&#x60;exact_match: true&#x60;&#x60;, instead of the broad grid — available for most images (8 of 10 in sampling) and falling back to the grid otherwise. &#x60;&#x60;product&#x3D;true&#x60;&#x60; narrows the grid to the tiles Google marked buyable. &#x60;&#x60;visual_matches&#x3D;false&#x60;&#x60; cannot be honoured: visual matches are the only grid served. Anything that could not be applied — including an exact-match lookup that came back empty — is named in the &#x60;&#x60;warnings&#x60;&#x60; array rather than silently dropped (SCR-177, SCR-180).  When Google has no matches for an image — it filters explicit images and matches removed under DMCA — the response is &#x60;&#x60;404&#x60;&#x60; with &#x60;&#x60;error: lens_no_visual_matches&#x60;&#x60;. That is Google&#39;s final answer for the image: it is not charged, and retrying will not change it (SCR-325).
+    # Google Lens visual search.  Response carries &#x60;&#x60;lens_results&#x60;&#x60; with &#x60;&#x60;title&#x60;&#x60; / &#x60;&#x60;source&#x60;&#x60; / &#x60;&#x60;source_favicon&#x60;&#x60; / &#x60;&#x60;thumbnail&#x60;&#x60; / &#x60;&#x60;original_thumbnail&#x60;&#x60; / &#x60;&#x60;rating&#x60;&#x60; / &#x60;&#x60;reviews&#x60;&#x60; / &#x60;&#x60;in_stock&#x60;&#x60;, plus &#x60;&#x60;price&#x60;&#x60; (&#x60;&#x60;{value, currency, extracted}&#x60;&#x60;) and the raw &#x60;&#x60;tag&#x60;&#x60; chip it is parsed from, on shoppable matches. &#x60;&#x60;related_searches&#x60;&#x60; chips come alongside. Legacy &#x60;&#x60;results&#x60;&#x60; alias kept for backwards compat.  &#x60;&#x60;query&#x60;&#x60; refines the grid with text. &#x60;&#x60;exact_matches&#x3D;true&#x60;&#x60; returns just the pages hosting the image, each flagged &#x60;&#x60;exact_match: true&#x60;&#x60;, instead of the broad grid — available for most images (8 of 10 in sampling) and falling back to the grid otherwise. &#x60;&#x60;product&#x3D;true&#x60;&#x60; narrows the grid to the tiles Google marked buyable. &#x60;&#x60;visual_matches&#x3D;false&#x60;&#x60; cannot be honoured: visual matches are the only grid served. Anything that could not be applied — including an exact-match lookup that came back empty — is named in the &#x60;&#x60;warnings&#x60;&#x60; array rather than silently dropped.  When Google has no matches for an image — it filters explicit images and matches removed under DMCA — the response is &#x60;&#x60;404&#x60;&#x60; with &#x60;&#x60;error: lens_no_visual_matches&#x60;&#x60;. That is Google&#39;s final answer for the image: it is not charged, and retrying will not change it.
     # @param url [String] Public URL of the image to search visually
     # @param [Hash] opts the optional parameters
     # @option opts [String] :query Optional text refinement (e.g. &#39;pizza&#39;)
@@ -1722,7 +1729,7 @@ module ScrapeBadger
     # @option opts [String] :safe Safe search: off or active (default to 'off')
     # @option opts [Integer] :filter 
     # @option opts [Integer] :nfpr Disable auto-correction (default to 0)
-    # @option opts [Boolean] :require_resolved_links Require direct organic result URLs and resolve Google redirects in returned result links. JSON only. The handler returns HTTP 503 on a budget miss (2 s fast, 2.5 s full). (default to false)
+    # @option opts [Boolean] :require_resolved_links Require direct organic result URLs: Google redirect links are resolved before the response is sent. JSON only. Returns HTTP 503 (not billed) when the links cannot all be resolved in time; retry, or leave it off and resolve them later with &#x60;POST /v1/google/resolve&#x60;. (default to false)
     # @option opts [String] :output  (default to 'json')
     # @option opts [String] :oq Original query sent to Google. Defaults to q; an empty string omits it.
     # @option opts [String] :sourceid Google source identifier. Defaults to chrome; an empty string omits it.
@@ -1784,7 +1791,7 @@ module ScrapeBadger
     # @option opts [String] :safe Safe search: off or active (default to 'off')
     # @option opts [Integer] :filter 
     # @option opts [Integer] :nfpr Disable auto-correction (default to 0)
-    # @option opts [Boolean] :require_resolved_links Require direct organic result URLs and resolve Google redirects in returned result links. JSON only. The handler returns HTTP 503 on a budget miss (2 s fast, 2.5 s full). (default to false)
+    # @option opts [Boolean] :require_resolved_links Require direct organic result URLs: Google redirect links are resolved before the response is sent. JSON only. Returns HTTP 503 (not billed) when the links cannot all be resolved in time; retry, or leave it off and resolve them later with &#x60;POST /v1/google/resolve&#x60;. (default to false)
     # @option opts [String] :output  (default to 'json')
     # @option opts [String] :oq Original query sent to Google. Defaults to q; an empty string omits it.
     # @option opts [String] :sourceid Google source identifier. Defaults to chrome; an empty string omits it.
@@ -2383,7 +2390,7 @@ module ScrapeBadger
     # @option opts [String] :domain Google domain (default to 'google.com')
     # @option opts [String] :device Device target: desktop, mobile, iphone, android, tablet (default to 'desktop')
     # @option opts [String] :user_agent Custom User-Agent (overrides device)
-    # @option opts [Boolean] :require_resolved_links Require direct organic result URLs and resolve Google redirects in returned result links. JSON only. The handler returns HTTP 503 on a budget miss (2 s fast, 2.5 s full). (default to false)
+    # @option opts [Boolean] :require_resolved_links Require direct organic result URLs: Google redirect links are resolved before the response is sent. JSON only. Returns HTTP 503 (not billed) when the links cannot all be resolved in time; retry, or leave it off and resolve them later with &#x60;POST /v1/google/resolve&#x60;. (default to false)
     # @option opts [String] :output Response format: json (parsed) or html (raw SERP) (default to 'json')
     # @option opts [String] :location City-level geo-targeting
     # @option opts [String] :lr Language restrict (e.g. lang_en)
@@ -2448,7 +2455,7 @@ module ScrapeBadger
     # @option opts [String] :domain Google domain (default to 'google.com')
     # @option opts [String] :device Device target: desktop, mobile, iphone, android, tablet (default to 'desktop')
     # @option opts [String] :user_agent Custom User-Agent (overrides device)
-    # @option opts [Boolean] :require_resolved_links Require direct organic result URLs and resolve Google redirects in returned result links. JSON only. The handler returns HTTP 503 on a budget miss (2 s fast, 2.5 s full). (default to false)
+    # @option opts [Boolean] :require_resolved_links Require direct organic result URLs: Google redirect links are resolved before the response is sent. JSON only. Returns HTTP 503 (not billed) when the links cannot all be resolved in time; retry, or leave it off and resolve them later with &#x60;POST /v1/google/resolve&#x60;. (default to false)
     # @option opts [String] :output Response format: json (parsed) or html (raw SERP) (default to 'json')
     # @option opts [String] :location City-level geo-targeting
     # @option opts [String] :lr Language restrict (e.g. lang_en)
@@ -2707,6 +2714,10 @@ module ScrapeBadger
     # @param check_in [String] YYYY-MM-DD
     # @param check_out [String] YYYY-MM-DD
     # @param [Hash] opts the optional parameters
+    # @option opts [Integer] :adults  (default to 2)
+    # @option opts [String] :currency Accepted; rates are returned as Google shows them (no conversion) (default to 'USD')
+    # @option opts [String] :gl  (default to 'us')
+    # @option opts [String] :hl Language code (default to 'en')
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -2725,6 +2736,10 @@ module ScrapeBadger
     # @param check_in [String] YYYY-MM-DD
     # @param check_out [String] YYYY-MM-DD
     # @param [Hash] opts the optional parameters
+    # @option opts [Integer] :adults  (default to 2)
+    # @option opts [String] :currency Accepted; rates are returned as Google shows them (no conversion) (default to 'USD')
+    # @option opts [String] :gl  (default to 'us')
+    # @option opts [String] :hl Language code (default to 'en')
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -2749,6 +2764,14 @@ module ScrapeBadger
       if @api_client.config.client_side_validation && check_out.nil?
         fail ArgumentError, "Missing the required parameter 'check_out' when calling GoogleApi.google_hotel_details"
       end
+      if @api_client.config.client_side_validation && !opts[:'adults'].nil? && opts[:'adults'] > 10
+        fail ArgumentError, 'invalid value for "opts[:"adults"]" when calling GoogleApi.google_hotel_details, must be smaller than or equal to 10.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'adults'].nil? && opts[:'adults'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"adults"]" when calling GoogleApi.google_hotel_details, must be greater than or equal to 1.'
+      end
+
       if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 200
         fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling GoogleApi.google_hotel_details, the character length must be smaller than or equal to 200.'
       end
@@ -2778,6 +2801,10 @@ module ScrapeBadger
       query_params[:'property_token'] = property_token
       query_params[:'check_in'] = check_in
       query_params[:'check_out'] = check_out
+      query_params[:'adults'] = opts[:'adults'] if !opts[:'adults'].nil?
+      query_params[:'currency'] = opts[:'currency'] if !opts[:'currency'].nil?
+      query_params[:'gl'] = opts[:'gl'] if !opts[:'gl'].nil?
+      query_params[:'hl'] = opts[:'hl'] if !opts[:'hl'].nil?
       query_params[:'async'] = opts[:'async'] if !opts[:'async'].nil?
       query_params[:'async_wait'] = opts[:'async_wait'] if !opts[:'async_wait'].nil?
       query_params[:'callback_url'] = opts[:'callback_url'] if !opts[:'callback_url'].nil?
@@ -2822,17 +2849,18 @@ module ScrapeBadger
 
     # Immersive product detail
     # Get deep product details from Google's immersive product page.
-    # @param product_id [String] Google Shopping &#x60;&#x60;gpcid&#x60;&#x60; — the product_id returned on &#x60;&#x60;/shopping/search&#x60;&#x60; tiles. Scrapingdog-compatible.
-    # @param q [String] Original search query that surfaced the product. Required by Google&#39;s &#x60;&#x60;/async/oapv&#x60;&#x60; RPC.
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :page_token The &#x60;&#x60;page_token&#x60;&#x60; of a &#x60;&#x60;/shopping/search&#x60;&#x60; result (also in its &#x60;&#x60;scrapebadger_product_detail_link&#x60;&#x60;). Carries the product, query and market, so &#x60;&#x60;product_id&#x60;&#x60; and &#x60;&#x60;q&#x60;&#x60; are not needed with it.
+    # @option opts [String] :product_id Google Shopping &#x60;&#x60;gpcid&#x60;&#x60; — the product_id returned on &#x60;&#x60;/shopping/search&#x60;&#x60; tiles. Required unless &#x60;&#x60;page_token&#x60;&#x60; is given.
+    # @option opts [String] :q Original search query that surfaced the product. Required with &#x60;&#x60;product_id&#x60;&#x60;.
     # @option opts [String] :gl Country code (ISO 3166 alpha-2) (default to 'us')
     # @option opts [String] :hl Language code (default to 'en')
-    # @option opts [String] :catalog_id Optional &#x60;&#x60;catalogid&#x60;&#x60; from the Shopping tile (improves parity).
+    # @option opts [String] :catalog_id Optional &#x60;&#x60;catalogid&#x60;&#x60; from the Shopping tile (more complete results).
     # @option opts [String] :image_docid Optional &#x60;&#x60;imageDocid&#x60;&#x60; for higher-fidelity images.
     # @option opts [String] :headline_offer_docid Optional &#x60;&#x60;headlineOfferDocid&#x60;&#x60; to pin the featured seller.
     # @option opts [String] :mid Optional Google Knowledge-Graph &#x60;&#x60;mid&#x60;&#x60;.
-    # @option opts [Boolean] :include_offers When true, fetch the full merchant-offer list via a secondary RPC (&#x60;&#x60;/async/piu_ps&#x60;&#x60;). Adds ~1 s. (default to false)
-    # @option opts [Boolean] :include_variants When true, fetch size/colour variants via a secondary RPC (&#x60;&#x60;/async/toy_v&#x60;&#x60;). Adds ~1 s. (default to false)
+    # @option opts [Boolean] :include_offers When true, also return the full merchant-offer list. Adds ~1 s. (default to false)
+    # @option opts [Boolean] :include_variants When true, also return size/colour variants. Adds ~1 s. (default to false)
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -2841,24 +2869,25 @@ module ScrapeBadger
     # @option opts [String] :callback_url Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper.
     # @option opts [String] :idempotency_key2 Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper.
     # @return [Object]
-    def google_immersive_product_detail(product_id, q, opts = {})
-      data, _status_code, _headers = google_immersive_product_detail_with_http_info(product_id, q, opts)
+    def google_immersive_product_detail(opts = {})
+      data, _status_code, _headers = google_immersive_product_detail_with_http_info(opts)
       data
     end
 
     # Immersive product detail
     # Get deep product details from Google&#39;s immersive product page.
-    # @param product_id [String] Google Shopping &#x60;&#x60;gpcid&#x60;&#x60; — the product_id returned on &#x60;&#x60;/shopping/search&#x60;&#x60; tiles. Scrapingdog-compatible.
-    # @param q [String] Original search query that surfaced the product. Required by Google&#39;s &#x60;&#x60;/async/oapv&#x60;&#x60; RPC.
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :page_token The &#x60;&#x60;page_token&#x60;&#x60; of a &#x60;&#x60;/shopping/search&#x60;&#x60; result (also in its &#x60;&#x60;scrapebadger_product_detail_link&#x60;&#x60;). Carries the product, query and market, so &#x60;&#x60;product_id&#x60;&#x60; and &#x60;&#x60;q&#x60;&#x60; are not needed with it.
+    # @option opts [String] :product_id Google Shopping &#x60;&#x60;gpcid&#x60;&#x60; — the product_id returned on &#x60;&#x60;/shopping/search&#x60;&#x60; tiles. Required unless &#x60;&#x60;page_token&#x60;&#x60; is given.
+    # @option opts [String] :q Original search query that surfaced the product. Required with &#x60;&#x60;product_id&#x60;&#x60;.
     # @option opts [String] :gl Country code (ISO 3166 alpha-2) (default to 'us')
     # @option opts [String] :hl Language code (default to 'en')
-    # @option opts [String] :catalog_id Optional &#x60;&#x60;catalogid&#x60;&#x60; from the Shopping tile (improves parity).
+    # @option opts [String] :catalog_id Optional &#x60;&#x60;catalogid&#x60;&#x60; from the Shopping tile (more complete results).
     # @option opts [String] :image_docid Optional &#x60;&#x60;imageDocid&#x60;&#x60; for higher-fidelity images.
     # @option opts [String] :headline_offer_docid Optional &#x60;&#x60;headlineOfferDocid&#x60;&#x60; to pin the featured seller.
     # @option opts [String] :mid Optional Google Knowledge-Graph &#x60;&#x60;mid&#x60;&#x60;.
-    # @option opts [Boolean] :include_offers When true, fetch the full merchant-offer list via a secondary RPC (&#x60;&#x60;/async/piu_ps&#x60;&#x60;). Adds ~1 s. (default to false)
-    # @option opts [Boolean] :include_variants When true, fetch size/colour variants via a secondary RPC (&#x60;&#x60;/async/toy_v&#x60;&#x60;). Adds ~1 s. (default to false)
+    # @option opts [Boolean] :include_offers When true, also return the full merchant-offer list. Adds ~1 s. (default to false)
+    # @option opts [Boolean] :include_variants When true, also return size/colour variants. Adds ~1 s. (default to false)
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -2867,17 +2896,9 @@ module ScrapeBadger
     # @option opts [String] :callback_url Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper.
     # @option opts [String] :idempotency_key2 Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
-    def google_immersive_product_detail_with_http_info(product_id, q, opts = {})
+    def google_immersive_product_detail_with_http_info(opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: GoogleApi.google_immersive_product_detail ...'
-      end
-      # verify the required parameter 'product_id' is set
-      if @api_client.config.client_side_validation && product_id.nil?
-        fail ArgumentError, "Missing the required parameter 'product_id' when calling GoogleApi.google_immersive_product_detail"
-      end
-      # verify the required parameter 'q' is set
-      if @api_client.config.client_side_validation && q.nil?
-        fail ArgumentError, "Missing the required parameter 'q' when calling GoogleApi.google_immersive_product_detail"
       end
       if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 200
         fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling GoogleApi.google_immersive_product_detail, the character length must be smaller than or equal to 200.'
@@ -2905,8 +2926,9 @@ module ScrapeBadger
 
       # query parameters
       query_params = opts[:query_params] || {}
-      query_params[:'product_id'] = product_id
-      query_params[:'q'] = q
+      query_params[:'page_token'] = opts[:'page_token'] if !opts[:'page_token'].nil?
+      query_params[:'product_id'] = opts[:'product_id'] if !opts[:'product_id'].nil?
+      query_params[:'q'] = opts[:'q'] if !opts[:'q'].nil?
       query_params[:'gl'] = opts[:'gl'] if !opts[:'gl'].nil?
       query_params[:'hl'] = opts[:'hl'] if !opts[:'hl'].nil?
       query_params[:'catalog_id'] = opts[:'catalog_id'] if !opts[:'catalog_id'].nil?
@@ -3175,7 +3197,7 @@ module ScrapeBadger
     end
 
     # Multi-seller offers by barcode
-    # Google Shopping seller offers (source + price + link per merchant) for a product identified either by ``barcode`` (resolved via Google web search) or by its Google Shopping ``catalog_id`` (read straight off Google's product page, all seller pages fetched in parallel).
+    # Google Shopping seller offers (source + price + link per merchant) for a product identified either by ``barcode`` or by its Google Shopping ``catalog_id``. A ``barcode`` that matches no product is a 404.
     # @param [Hash] opts the optional parameters
     # @option opts [String] :barcode Product barcode — GTIN-8 / UPC-A / EAN-13 / GTIN-14
     # @option opts [String] :catalog_id Google Shopping catalogid (the &#x60;catalog_id&#x60; on /shopping/search tiles, or &#x60;prds&#x3D;catalogid:&lt;id&gt;&#x60; in a Google Shopping URL). Alternative to &#x60;barcode&#x60;; exactly one of the two is required
@@ -3196,7 +3218,7 @@ module ScrapeBadger
     end
 
     # Multi-seller offers by barcode
-    # Google Shopping seller offers (source + price + link per merchant) for a product identified either by &#x60;&#x60;barcode&#x60;&#x60; (resolved via Google web search) or by its Google Shopping &#x60;&#x60;catalog_id&#x60;&#x60; (read straight off Google&#39;s product page, all seller pages fetched in parallel).
+    # Google Shopping seller offers (source + price + link per merchant) for a product identified either by &#x60;&#x60;barcode&#x60;&#x60; or by its Google Shopping &#x60;&#x60;catalog_id&#x60;&#x60;. A &#x60;&#x60;barcode&#x60;&#x60; that matches no product is a 404.
     # @param [Hash] opts the optional parameters
     # @option opts [String] :barcode Product barcode — GTIN-8 / UPC-A / EAN-13 / GTIN-14
     # @option opts [String] :catalog_id Google Shopping catalogid (the &#x60;catalog_id&#x60; on /shopping/search tiles, or &#x60;prds&#x3D;catalogid:&lt;id&gt;&#x60; in a Google Shopping URL). Alternative to &#x60;barcode&#x60;; exactly one of the two is required
@@ -3514,6 +3536,7 @@ module ScrapeBadger
     end
 
     # Related topics & queries
+    # Related queries for a search term. Related topics are not available.
     # @param q [String] Search term
     # @param [Hash] opts the optional parameters
     # @option opts [String] :geo  (default to '')
@@ -3531,6 +3554,7 @@ module ScrapeBadger
     end
 
     # Related topics &amp; queries
+    # Related queries for a search term. Related topics are not available.
     # @param q [String] Search term
     # @param [Hash] opts the optional parameters
     # @option opts [String] :geo  (default to '')
@@ -3823,12 +3847,24 @@ module ScrapeBadger
     end
 
     # Search Google Jobs
+    # Search Google Jobs. Page with `next_page_token` until `pagination.next` is null.
     # @param q [String] Job title, keywords
     # @param [Hash] opts the optional parameters
     # @option opts [String] :location 
     # @option opts [String] :gl  (default to 'us')
-    # @option opts [String] :job_type 
-    # @option opts [String] :date_posted 
+    # @option opts [String] :hl Language code, e.g. &#39;de&#39; (default to 'en')
+    # @option opts [String] :language Result language; overrides &#x60;hl&#x60;
+    # @option opts [String] :country Country code; overrides &#x60;gl&#x60;
+    # @option opts [String] :domain Google domain, e.g. google.de (default to 'google.com')
+    # @option opts [String] :job_type FULLTIME | PARTTIME | CONTRACTOR | INTERN
+    # @option opts [String] :date_posted today | 3days | week | month
+    # @option opts [String] :ltype Work location: remote | work_from_home | hybrid | onsite
+    # @option opts [String] :chips Google Jobs filter chips, comma-separated
+    # @option opts [String] :uds A filter&#39;s &#x60;uds&#x60; token from the &#x60;filters&#x60; of a previous response
+    # @option opts [String] :uule Google UULE location
+    # @option opts [String] :lrad Search radius around the location
+    # @option opts [String] :mode serp (default): Google Jobs, the listings from across the web that Google Search shows for the query and location. rpc: only job openings at Google itself (Google Careers). (default to 'serp')
+    # @option opts [String] :next_page_token &#x60;pagination.next&#x60; from the previous page
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -3843,12 +3879,24 @@ module ScrapeBadger
     end
 
     # Search Google Jobs
+    # Search Google Jobs. Page with &#x60;next_page_token&#x60; until &#x60;pagination.next&#x60; is null.
     # @param q [String] Job title, keywords
     # @param [Hash] opts the optional parameters
     # @option opts [String] :location 
     # @option opts [String] :gl  (default to 'us')
-    # @option opts [String] :job_type 
-    # @option opts [String] :date_posted 
+    # @option opts [String] :hl Language code, e.g. &#39;de&#39; (default to 'en')
+    # @option opts [String] :language Result language; overrides &#x60;hl&#x60;
+    # @option opts [String] :country Country code; overrides &#x60;gl&#x60;
+    # @option opts [String] :domain Google domain, e.g. google.de (default to 'google.com')
+    # @option opts [String] :job_type FULLTIME | PARTTIME | CONTRACTOR | INTERN
+    # @option opts [String] :date_posted today | 3days | week | month
+    # @option opts [String] :ltype Work location: remote | work_from_home | hybrid | onsite
+    # @option opts [String] :chips Google Jobs filter chips, comma-separated
+    # @option opts [String] :uds A filter&#39;s &#x60;uds&#x60; token from the &#x60;filters&#x60; of a previous response
+    # @option opts [String] :uule Google UULE location
+    # @option opts [String] :lrad Search radius around the location
+    # @option opts [String] :mode serp (default): Google Jobs, the listings from across the web that Google Search shows for the query and location. rpc: only job openings at Google itself (Google Careers). (default to 'serp')
+    # @option opts [String] :next_page_token &#x60;pagination.next&#x60; from the previous page
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -3864,6 +3912,10 @@ module ScrapeBadger
       # verify the required parameter 'q' is set
       if @api_client.config.client_side_validation && q.nil?
         fail ArgumentError, "Missing the required parameter 'q' when calling GoogleApi.google_search_google_jobs"
+      end
+      allowable_values = ["serp", "rpc"]
+      if @api_client.config.client_side_validation && opts[:'mode'] && !allowable_values.include?(opts[:'mode'])
+        fail ArgumentError, "invalid value for \"mode\", must be one of #{allowable_values}"
       end
       if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 200
         fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling GoogleApi.google_search_google_jobs, the character length must be smaller than or equal to 200.'
@@ -3894,8 +3946,19 @@ module ScrapeBadger
       query_params[:'q'] = q
       query_params[:'location'] = opts[:'location'] if !opts[:'location'].nil?
       query_params[:'gl'] = opts[:'gl'] if !opts[:'gl'].nil?
+      query_params[:'hl'] = opts[:'hl'] if !opts[:'hl'].nil?
+      query_params[:'language'] = opts[:'language'] if !opts[:'language'].nil?
+      query_params[:'country'] = opts[:'country'] if !opts[:'country'].nil?
+      query_params[:'domain'] = opts[:'domain'] if !opts[:'domain'].nil?
       query_params[:'job_type'] = opts[:'job_type'] if !opts[:'job_type'].nil?
       query_params[:'date_posted'] = opts[:'date_posted'] if !opts[:'date_posted'].nil?
+      query_params[:'ltype'] = opts[:'ltype'] if !opts[:'ltype'].nil?
+      query_params[:'chips'] = opts[:'chips'] if !opts[:'chips'].nil?
+      query_params[:'uds'] = opts[:'uds'] if !opts[:'uds'].nil?
+      query_params[:'uule'] = opts[:'uule'] if !opts[:'uule'].nil?
+      query_params[:'lrad'] = opts[:'lrad'] if !opts[:'lrad'].nil?
+      query_params[:'mode'] = opts[:'mode'] if !opts[:'mode'].nil?
+      query_params[:'next_page_token'] = opts[:'next_page_token'] if !opts[:'next_page_token'].nil?
       query_params[:'async'] = opts[:'async'] if !opts[:'async'].nil?
       query_params[:'async_wait'] = opts[:'async_wait'] if !opts[:'async_wait'].nil?
       query_params[:'callback_url'] = opts[:'callback_url'] if !opts[:'callback_url'].nil?
@@ -4180,7 +4243,7 @@ module ScrapeBadger
     end
 
     # Search Google Scholar
-    # Search Google Scholar for scholarly articles.  Each result ships with its doc ``id``, ``type`` badge ([BOOK]/[PDF]/...), wrapped ``inline_links`` (versions + cited_by + related), PDF ``resources`` list, and structured ``authors`` (with ``author_id`` for profiled authors — pipe straight into ``/scholar/author``). Envelope carries ``scholar_results`` alias (Scrapingdog parity), ``related_searches``, and matched ``profiles`` cards.
+    # Search Google Scholar for scholarly articles.  Each result ships with its doc ``id``, ``type`` badge ([BOOK]/[PDF]/...), wrapped ``inline_links`` (versions + cited_by + related), PDF ``resources`` list, and structured ``authors`` (with ``author_id`` for profiled authors — pipe straight into ``/scholar/author``). The envelope also carries the same list as ``scholar_results``, plus ``related_searches`` and matched ``profiles`` cards.
     # @param q [String] Search query for scholarly articles
     # @param [Hash] opts the optional parameters
     # @option opts [String] :hl Language code (default to 'en')
@@ -4203,7 +4266,7 @@ module ScrapeBadger
     end
 
     # Search Google Scholar
-    # Search Google Scholar for scholarly articles.  Each result ships with its doc &#x60;&#x60;id&#x60;&#x60;, &#x60;&#x60;type&#x60;&#x60; badge ([BOOK]/[PDF]/...), wrapped &#x60;&#x60;inline_links&#x60;&#x60; (versions + cited_by + related), PDF &#x60;&#x60;resources&#x60;&#x60; list, and structured &#x60;&#x60;authors&#x60;&#x60; (with &#x60;&#x60;author_id&#x60;&#x60; for profiled authors — pipe straight into &#x60;&#x60;/scholar/author&#x60;&#x60;). Envelope carries &#x60;&#x60;scholar_results&#x60;&#x60; alias (Scrapingdog parity), &#x60;&#x60;related_searches&#x60;&#x60;, and matched &#x60;&#x60;profiles&#x60;&#x60; cards.
+    # Search Google Scholar for scholarly articles.  Each result ships with its doc &#x60;&#x60;id&#x60;&#x60;, &#x60;&#x60;type&#x60;&#x60; badge ([BOOK]/[PDF]/...), wrapped &#x60;&#x60;inline_links&#x60;&#x60; (versions + cited_by + related), PDF &#x60;&#x60;resources&#x60;&#x60; list, and structured &#x60;&#x60;authors&#x60;&#x60; (with &#x60;&#x60;author_id&#x60;&#x60; for profiled authors — pipe straight into &#x60;&#x60;/scholar/author&#x60;&#x60;). The envelope also carries the same list as &#x60;&#x60;scholar_results&#x60;&#x60;, plus &#x60;&#x60;related_searches&#x60;&#x60; and matched &#x60;&#x60;profiles&#x60;&#x60; cards.
     # @param q [String] Search query for scholarly articles
     # @param [Hash] opts the optional parameters
     # @option opts [String] :hl Language code (default to 'en')
@@ -4441,13 +4504,16 @@ module ScrapeBadger
     end
 
     # Search hotels
+    # Hotels for a place or hotel name and dates, with `suggested_stay` when Google suggests other dates. Price and star-class filters are not applied.
     # @param q [String] Location or hotel name
     # @param check_in [String] YYYY-MM-DD
     # @param check_out [String] YYYY-MM-DD
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :adults  (default to 2)
+    # @option opts [Integer] :children  (default to 0)
     # @option opts [String] :currency  (default to 'USD')
     # @option opts [String] :gl  (default to 'us')
+    # @option opts [String] :hl Language code (default to 'en')
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -4462,13 +4528,16 @@ module ScrapeBadger
     end
 
     # Search hotels
+    # Hotels for a place or hotel name and dates, with &#x60;suggested_stay&#x60; when Google suggests other dates. Price and star-class filters are not applied.
     # @param q [String] Location or hotel name
     # @param check_in [String] YYYY-MM-DD
     # @param check_out [String] YYYY-MM-DD
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :adults  (default to 2)
+    # @option opts [Integer] :children  (default to 0)
     # @option opts [String] :currency  (default to 'USD')
     # @option opts [String] :gl  (default to 'us')
+    # @option opts [String] :hl Language code (default to 'en')
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -4493,6 +4562,22 @@ module ScrapeBadger
       if @api_client.config.client_side_validation && check_out.nil?
         fail ArgumentError, "Missing the required parameter 'check_out' when calling GoogleApi.google_search_hotels"
       end
+      if @api_client.config.client_side_validation && !opts[:'adults'].nil? && opts[:'adults'] > 10
+        fail ArgumentError, 'invalid value for "opts[:"adults"]" when calling GoogleApi.google_search_hotels, must be smaller than or equal to 10.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'adults'].nil? && opts[:'adults'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"adults"]" when calling GoogleApi.google_search_hotels, must be greater than or equal to 1.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'children'].nil? && opts[:'children'] > 10
+        fail ArgumentError, 'invalid value for "opts[:"children"]" when calling GoogleApi.google_search_hotels, must be smaller than or equal to 10.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'children'].nil? && opts[:'children'] < 0
+        fail ArgumentError, 'invalid value for "opts[:"children"]" when calling GoogleApi.google_search_hotels, must be greater than or equal to 0.'
+      end
+
       if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 200
         fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling GoogleApi.google_search_hotels, the character length must be smaller than or equal to 200.'
       end
@@ -4523,8 +4608,10 @@ module ScrapeBadger
       query_params[:'check_in'] = check_in
       query_params[:'check_out'] = check_out
       query_params[:'adults'] = opts[:'adults'] if !opts[:'adults'].nil?
+      query_params[:'children'] = opts[:'children'] if !opts[:'children'].nil?
       query_params[:'currency'] = opts[:'currency'] if !opts[:'currency'].nil?
       query_params[:'gl'] = opts[:'gl'] if !opts[:'gl'].nil?
+      query_params[:'hl'] = opts[:'hl'] if !opts[:'hl'].nil?
       query_params[:'async'] = opts[:'async'] if !opts[:'async'].nil?
       query_params[:'async_wait'] = opts[:'async_wait'] if !opts[:'async_wait'].nil?
       query_params[:'callback_url'] = opts[:'callback_url'] if !opts[:'callback_url'].nil?
@@ -4568,19 +4655,20 @@ module ScrapeBadger
     end
 
     # Search patents
+    # Search Google Patents. A malformed `before`/`after` date is a 422.
     # @param q [String] Search query (Boolean logic supported)
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :page  (default to 0)
     # @option opts [Integer] :num  (default to 10)
     # @option opts [String] :sort &#39;new&#39; or &#39;old&#39;
-    # @option opts [String] :inventor Inventor name(s)
-    # @option opts [String] :assignee Assignee / company name(s)
-    # @option opts [String] :country Country code (US, EP, WO, …)
+    # @option opts [String] :inventor Inventor name(s), comma-separated
+    # @option opts [String] :assignee Assignee / company name(s), comma-separated
+    # @option opts [String] :country Country code(s), comma-separated (US, EP, WO, …)
     # @option opts [String] :language Patent language: ENGLISH, GERMAN, CHINESE, FRENCH, JAPANESE, KOREAN, SPANISH
     # @option opts [String] :status GRANT or APPLICATION
     # @option opts [String] :patent_type PATENT or DESIGN
-    # @option opts [String] :before Before date YYYYMMDD
-    # @option opts [String] :after After date YYYYMMDD
+    # @option opts [String] :before Before date: YYYYMMDD (the priority date), or prefixed with priority:, filing: or publication:, e.g. publication:20200101
+    # @option opts [String] :after After date: YYYYMMDD (the priority date), or prefixed with priority:, filing: or publication:, e.g. publication:20200101
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -4595,19 +4683,20 @@ module ScrapeBadger
     end
 
     # Search patents
+    # Search Google Patents. A malformed &#x60;before&#x60;/&#x60;after&#x60; date is a 422.
     # @param q [String] Search query (Boolean logic supported)
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :page  (default to 0)
     # @option opts [Integer] :num  (default to 10)
     # @option opts [String] :sort &#39;new&#39; or &#39;old&#39;
-    # @option opts [String] :inventor Inventor name(s)
-    # @option opts [String] :assignee Assignee / company name(s)
-    # @option opts [String] :country Country code (US, EP, WO, …)
+    # @option opts [String] :inventor Inventor name(s), comma-separated
+    # @option opts [String] :assignee Assignee / company name(s), comma-separated
+    # @option opts [String] :country Country code(s), comma-separated (US, EP, WO, …)
     # @option opts [String] :language Patent language: ENGLISH, GERMAN, CHINESE, FRENCH, JAPANESE, KOREAN, SPANISH
     # @option opts [String] :status GRANT or APPLICATION
     # @option opts [String] :patent_type PATENT or DESIGN
-    # @option opts [String] :before Before date YYYYMMDD
-    # @option opts [String] :after After date YYYYMMDD
+    # @option opts [String] :before Before date: YYYYMMDD (the priority date), or prefixed with priority:, filing: or publication:, e.g. publication:20200101
+    # @option opts [String] :after After date: YYYYMMDD (the priority date), or prefixed with priority:, filing: or publication:, e.g. publication:20200101
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -4720,9 +4809,9 @@ module ScrapeBadger
     # @param q [String] Product search query
     # @param [Hash] opts the optional parameters
     # @option opts [String] :gl  (default to 'us')
-    # @option opts [Integer] :min_price 
-    # @option opts [Integer] :max_price 
-    # @option opts [String] :sort_by 
+    # @option opts [Integer] :min_price Minimum price
+    # @option opts [Integer] :max_price Maximum price; below &#x60;min_price&#x60; is a 422
+    # @option opts [String] :sort_by price_low | price_high | rating
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -4740,9 +4829,9 @@ module ScrapeBadger
     # @param q [String] Product search query
     # @param [Hash] opts the optional parameters
     # @option opts [String] :gl  (default to 'us')
-    # @option opts [Integer] :min_price 
-    # @option opts [Integer] :max_price 
-    # @option opts [String] :sort_by 
+    # @option opts [Integer] :min_price Minimum price
+    # @option opts [Integer] :max_price Maximum price; below &#x60;min_price&#x60; is a 422
+    # @option opts [String] :sort_by price_low | price_high | rating
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -4833,12 +4922,12 @@ module ScrapeBadger
     end
 
     # Search Scholar author profiles
-    # Search Google Scholar for author profiles by name.
+    # Search Google Scholar for author profiles by name. No matching profile is a 404.
     # @param mauthors [String] Author name query (e.g. &#39;Geoffrey Hinton&#39;)
     # @param [Hash] opts the optional parameters
     # @option opts [String] :hl Language code (default to 'en')
-    # @option opts [String] :after_author Pagination token (next page)
-    # @option opts [String] :before_author Pagination token (previous page)
+    # @option opts [String] :after_author Next-page token from a previous response
+    # @option opts [String] :before_author Previous-page token from a previous response
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -4853,12 +4942,12 @@ module ScrapeBadger
     end
 
     # Search Scholar author profiles
-    # Search Google Scholar for author profiles by name.
+    # Search Google Scholar for author profiles by name. No matching profile is a 404.
     # @param mauthors [String] Author name query (e.g. &#39;Geoffrey Hinton&#39;)
     # @param [Hash] opts the optional parameters
     # @option opts [String] :hl Language code (default to 'en')
-    # @option opts [String] :after_author Pagination token (next page)
-    # @option opts [String] :before_author Pagination token (previous page)
+    # @option opts [String] :after_author Next-page token from a previous response
+    # @option opts [String] :before_author Previous-page token from a previous response
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.

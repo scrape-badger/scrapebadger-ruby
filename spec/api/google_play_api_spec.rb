@@ -56,7 +56,7 @@ describe 'GooglePlayApi' do
 
   # unit tests for google_play_get_app_detail
   # Get app detail
-  # Full app detail: ratings histogram, installs, pricing, IAP, developer, screenshots, version metadata and what&#39;s-new.
+  # Full app detail: ratings histogram, installs, pricing, IAP, developer, screenshots, version metadata and what&#39;s-new.  &#x60;developer.developer_id&#x60; is the id from the app&#39;s developer link: numeric where Play has a custom developer page, otherwise the developer name (e.g. \&quot;Spotify AB\&quot;). Pass it as-is to &#x60;/developers/{developer}&#x60;. &#x60;version&#x60; and &#x60;android_version_text&#x60; can be \&quot;Varies with device\&quot;; &#x60;android_version&#x60; is then null.
   # @param app_id Android package id, e.g. &#39;com.whatsapp&#39;.
   # @param [Hash] opts the optional parameters
   # @option opts [String] :country Play storefront country (gl), ISO 3166-1 alpha-2, e.g. &#39;US&#39;
@@ -97,7 +97,7 @@ describe 'GooglePlayApi' do
 
   # unit tests for google_play_get_app_reviews
   # Get app reviews
-  # Paginated app reviews via the Play batchexecute RPC.
+  # Paginated app reviews: send &#x60;next_page_token&#x60; back as &#x60;page_token&#x60; for the next page.
   # @param app_id Android package id, e.g. &#39;com.whatsapp&#39;.
   # @param [Hash] opts the optional parameters
   # @option opts [String] :country Play storefront country (gl), ISO 3166-1 alpha-2, e.g. &#39;US&#39;
@@ -122,7 +122,7 @@ describe 'GooglePlayApi' do
   # unit tests for google_play_get_developer_apps
   # Get developer apps
   # A developer&#39;s published apps.
-  # @param developer Developer name or numeric id
+  # @param developer Developer name or numeric id: &#x60;developer.developer_id&#x60; from app detail
   # @param [Hash] opts the optional parameters
   # @option opts [String] :country Play storefront country (gl), ISO 3166-1 alpha-2, e.g. &#39;US&#39;
   # @option opts [String] :lang Play content language (hl), e.g. &#39;en&#39; or &#39;pt-BR&#39;
@@ -200,7 +200,7 @@ describe 'GooglePlayApi' do
 
   # unit tests for google_play_search_apps
   # Search apps
-  # Search Google Play for apps and games (the ~30 server-rendered results; Play exposes no page parameter).
+  # Search Google Play for apps and games (Play&#39;s first ~30 results; Play has no further pages).
   # @param query Search keywords, e.g. &#39;puzzle&#39;
   # @param [Hash] opts the optional parameters
   # @option opts [String] :country Play storefront country (gl), ISO 3166-1 alpha-2, e.g. &#39;US&#39;

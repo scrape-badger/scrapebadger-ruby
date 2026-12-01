@@ -290,7 +290,7 @@ module ScrapeBadger
     end
 
     # Get listing engagement stats
-    # Engagement counters for a listing: views, email contacts, sent-to-friend, favourites.
+    # Engagement counters for a listing: views, email contacts, sent-to-friend, favourites.  Idealista shows these counters only to the listing's own advertiser; for any other listing the answer is an unbilled 404.
     # @param property_code [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [String] :market es|it|pt (default to 'es')
@@ -309,7 +309,7 @@ module ScrapeBadger
     end
 
     # Get listing engagement stats
-    # Engagement counters for a listing: views, email contacts, sent-to-friend, favourites.
+    # Engagement counters for a listing: views, email contacts, sent-to-friend, favourites.  Idealista shows these counters only to the listing&#39;s own advertiser; for any other listing the answer is an unbilled 404.
     # @param property_code [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [String] :market es|it|pt (default to 'es')

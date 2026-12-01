@@ -20,7 +20,7 @@ module ScrapeBadger
       @api_client = api_client
     end
     # Baidu image search
-    # Baidu image search via the acjson JSON API.
+    # Baidu image search: title, full-size and thumbnail URLs, size and the source page of each image.
     # @param query [String] Search keywords
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :page 30 images per page (default to 1)
@@ -38,7 +38,7 @@ module ScrapeBadger
     end
 
     # Baidu image search
-    # Baidu image search via the acjson JSON API.
+    # Baidu image search: title, full-size and thumbnail URLs, size and the source page of each image.
     # @param query [String] Search keywords
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :page 30 images per page (default to 1)
@@ -141,6 +141,7 @@ module ScrapeBadger
     # @param query [String] Search keywords
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :page  (default to 1)
+    # @option opts [String] :sort relevance (Baidu&#39;s order) | time (newest first) (default to 'relevance')
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -159,6 +160,7 @@ module ScrapeBadger
     # @param query [String] Search keywords
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :page  (default to 1)
+    # @option opts [String] :sort relevance (Baidu&#39;s order) | time (newest first) (default to 'relevance')
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -183,6 +185,10 @@ module ScrapeBadger
         fail ArgumentError, 'invalid value for "opts[:"page"]" when calling BaiduApi.baidu_baidu_news_search, must be greater than or equal to 1.'
       end
 
+      allowable_values = ["relevance", "time"]
+      if @api_client.config.client_side_validation && opts[:'sort'] && !allowable_values.include?(opts[:'sort'])
+        fail ArgumentError, "invalid value for \"sort\", must be one of #{allowable_values}"
+      end
       if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 200
         fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling BaiduApi.baidu_baidu_news_search, the character length must be smaller than or equal to 200.'
       end
@@ -211,6 +217,7 @@ module ScrapeBadger
       query_params = opts[:query_params] || {}
       query_params[:'query'] = query
       query_params[:'page'] = opts[:'page'] if !opts[:'page'].nil?
+      query_params[:'sort'] = opts[:'sort'] if !opts[:'sort'].nil?
       query_params[:'async'] = opts[:'async'] if !opts[:'async'].nil?
       query_params[:'async_wait'] = opts[:'async_wait'] if !opts[:'async_wait'].nil?
       query_params[:'callback_url'] = opts[:'callback_url'] if !opts[:'callback_url'].nil?
@@ -373,6 +380,9 @@ module ScrapeBadger
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :page Result page (10 results per page) (default to 1)
     # @option opts [Integer] :num Results per page (rn) (default to 10)
+    # @option opts [String] :language Baidu&#39;s language filter: all, zh-cn (Simplified Chinese) or zh-tw (Traditional Chinese). Baidu treats it as a preference: results in the other script still appear. (default to 'all')
+    # @option opts [Integer] :time_from Only pages Baidu dates at or after this Unix time (seconds).
+    # @option opts [Integer] :time_to Only pages Baidu dates at or before this Unix time (seconds). Default: now.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -392,6 +402,9 @@ module ScrapeBadger
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :page Result page (10 results per page) (default to 1)
     # @option opts [Integer] :num Results per page (rn) (default to 10)
+    # @option opts [String] :language Baidu&#39;s language filter: all, zh-cn (Simplified Chinese) or zh-tw (Traditional Chinese). Baidu treats it as a preference: results in the other script still appear. (default to 'all')
+    # @option opts [Integer] :time_from Only pages Baidu dates at or after this Unix time (seconds).
+    # @option opts [Integer] :time_to Only pages Baidu dates at or before this Unix time (seconds). Default: now.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -424,6 +437,18 @@ module ScrapeBadger
         fail ArgumentError, 'invalid value for "opts[:"num"]" when calling BaiduApi.baidu_baidu_web_search, must be greater than or equal to 1.'
       end
 
+      allowable_values = ["all", "zh-cn", "zh-tw"]
+      if @api_client.config.client_side_validation && opts[:'language'] && !allowable_values.include?(opts[:'language'])
+        fail ArgumentError, "invalid value for \"language\", must be one of #{allowable_values}"
+      end
+      if @api_client.config.client_side_validation && !opts[:'time_from'].nil? && opts[:'time_from'] < 0
+        fail ArgumentError, 'invalid value for "opts[:"time_from"]" when calling BaiduApi.baidu_baidu_web_search, must be greater than or equal to 0.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'time_to'].nil? && opts[:'time_to'] < 0
+        fail ArgumentError, 'invalid value for "opts[:"time_to"]" when calling BaiduApi.baidu_baidu_web_search, must be greater than or equal to 0.'
+      end
+
       if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 200
         fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling BaiduApi.baidu_baidu_web_search, the character length must be smaller than or equal to 200.'
       end
@@ -453,6 +478,9 @@ module ScrapeBadger
       query_params[:'query'] = query
       query_params[:'page'] = opts[:'page'] if !opts[:'page'].nil?
       query_params[:'num'] = opts[:'num'] if !opts[:'num'].nil?
+      query_params[:'language'] = opts[:'language'] if !opts[:'language'].nil?
+      query_params[:'time_from'] = opts[:'time_from'] if !opts[:'time_from'].nil?
+      query_params[:'time_to'] = opts[:'time_to'] if !opts[:'time_to'].nil?
       query_params[:'async'] = opts[:'async'] if !opts[:'async'].nil?
       query_params[:'async_wait'] = opts[:'async_wait'] if !opts[:'async_wait'].nil?
       query_params[:'callback_url'] = opts[:'callback_url'] if !opts[:'callback_url'].nil?

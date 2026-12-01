@@ -155,7 +155,7 @@ This endpoint does not need any parameter.
 
 Get a user's products
 
-A user's active listings (cursor-paginated).
+A user's active listings. Page with `cursor` (the previous page's `meta.next_cursor`).
 
 ### Examples
 
@@ -174,8 +174,9 @@ api_instance = ScrapeBadger::DepopApi.new
 username = 'username_example' # String | 
 opts = {
   market: 'market_example', # String | Market code
-  per_page: 56, # Integer | 
-  cursor: 'cursor_example', # String | Pagination cursor
+  per_page: 56, # Integer | Results per page (at most 24)
+  page: 56, # Integer | Page number; or page with `cursor`
+  cursor: 'cursor_example', # String | `meta.next_cursor` of the previous page, to get the next one
   prefer: 'respond-async, wait=25', # String | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait.
   x_callback_url: 'x_callback_url_example', # String | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`.
   idempotency_key: 'idempotency_key_example', # String | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`.
@@ -218,8 +219,9 @@ end
 | ---- | ---- | ----------- | ----- |
 | **username** | **String** |  |  |
 | **market** | **String** | Market code | [optional][default to &#39;us&#39;] |
-| **per_page** | **Integer** |  | [optional][default to 24] |
-| **cursor** | **String** | Pagination cursor | [optional] |
+| **per_page** | **Integer** | Results per page (at most 24) | [optional][default to 24] |
+| **page** | **Integer** | Page number; or page with &#x60;cursor&#x60; | [optional][default to 1] |
+| **cursor** | **String** | &#x60;meta.next_cursor&#x60; of the previous page, to get the next one | [optional] |
 | **prefer** | **String** | &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. | [optional] |
 | **x_callback_url** | **String** | An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. | [optional] |
 | **idempotency_key** | **String** | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. | [optional] |
@@ -511,7 +513,7 @@ end
 
 Search Depop products
 
-Search the Depop catalog with filters (cursor-paginated).
+Search the Depop catalog with filters.  Page with `cursor` (the previous page's `meta.next_cursor`) while `meta.has_more` is true. Search results carry no seller: `seller_username` is null; get the seller from product detail.
 
 ### Examples
 
@@ -530,12 +532,13 @@ api_instance = ScrapeBadger::DepopApi.new
 query = 'query_example' # String | Search text, e.g. 'nike vintage'
 opts = {
   market: 'market_example', # String | Market code (us, gb, au, it, fr, ...)
-  per_page: 56, # Integer | Results per page
-  cursor: 'cursor_example', # String | Pagination cursor (from previous page)
+  per_page: 56, # Integer | Results per page (at most 24)
+  page: 56, # Integer | Page number; or page with `cursor`
+  cursor: 'cursor_example', # String | `meta.next_cursor` of the previous page, to get the next one
   price_min: 8.14, # Float | Minimum price
   price_max: 8.14, # Float | Maximum price
   brands: 'brands_example', # String | Comma-separated brand IDs
-  categories: 'categories_example', # String | Comma-separated category IDs
+  colours: 'colours_example', # String | Comma-separated colour slugs, e.g. 'black,red'
   sizes: 'sizes_example', # String | Comma-separated size IDs
   conditions: 'conditions_example', # String | Comma-separated condition slugs (brand_new, used_excellent, ...)
   gender: 'gender_example', # String | male | female
@@ -582,12 +585,13 @@ end
 | ---- | ---- | ----------- | ----- |
 | **query** | **String** | Search text, e.g. &#39;nike vintage&#39; |  |
 | **market** | **String** | Market code (us, gb, au, it, fr, ...) | [optional][default to &#39;us&#39;] |
-| **per_page** | **Integer** | Results per page | [optional][default to 24] |
-| **cursor** | **String** | Pagination cursor (from previous page) | [optional] |
+| **per_page** | **Integer** | Results per page (at most 24) | [optional][default to 24] |
+| **page** | **Integer** | Page number; or page with &#x60;cursor&#x60; | [optional][default to 1] |
+| **cursor** | **String** | &#x60;meta.next_cursor&#x60; of the previous page, to get the next one | [optional] |
 | **price_min** | **Float** | Minimum price | [optional] |
 | **price_max** | **Float** | Maximum price | [optional] |
 | **brands** | **String** | Comma-separated brand IDs | [optional] |
-| **categories** | **String** | Comma-separated category IDs | [optional] |
+| **colours** | **String** | Comma-separated colour slugs, e.g. &#39;black,red&#39; | [optional] |
 | **sizes** | **String** | Comma-separated size IDs | [optional] |
 | **conditions** | **String** | Comma-separated condition slugs (brand_new, used_excellent, ...) | [optional] |
 | **gender** | **String** | male | female | [optional] |

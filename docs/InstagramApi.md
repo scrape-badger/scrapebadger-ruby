@@ -207,7 +207,7 @@ end
 
 Get active stories
 
-Active stories (account pool only).
+Active stories.
 
 ### Examples
 
@@ -468,7 +468,7 @@ end
 
 Get followers
 
-Followers list, paginated (account pool).
+Followers list, paginated.
 
 ### Examples
 
@@ -1565,6 +1565,8 @@ This endpoint does not need any parameter.
 
 Recent hashtag posts
 
+Recent posts for a hashtag. An unbilled 503 means they can't be read right now; retry later.
+
 ### Examples
 
 ```ruby
@@ -1908,6 +1910,8 @@ end
 > Object instagram_top_hashtag_posts(tag, opts)
 
 Top hashtag posts
+
+Top posts for a hashtag. An unbilled 503 means they can't be read right now; retry later.
 
 ### Examples
 

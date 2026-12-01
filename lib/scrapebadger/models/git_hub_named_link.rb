@@ -19,11 +19,14 @@ module ScrapeBadger
 
     attr_accessor :link
 
+    attr_accessor :repository_count
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'name' => :'name',
-        :'link' => :'link'
+        :'link' => :'link',
+        :'repository_count' => :'repository_count'
       }
     end
 
@@ -36,13 +39,15 @@ module ScrapeBadger
     def self.openapi_types
       {
         :'name' => :'String',
-        :'link' => :'String'
+        :'link' => :'String',
+        :'repository_count' => :'Integer'
       }
     end
 
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'repository_count'
       ])
     end
 
@@ -72,6 +77,10 @@ module ScrapeBadger
       else
         self.link = nil
       end
+
+      if attributes.key?(:'repository_count')
+        self.repository_count = attributes[:'repository_count']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -87,6 +96,10 @@ module ScrapeBadger
         invalid_properties.push('invalid value for "link", link cannot be nil.')
       end
 
+      if !@repository_count.nil? && @repository_count < 0
+        invalid_properties.push('invalid value for "repository_count", must be greater than or equal to 0.')
+      end
+
       invalid_properties
     end
 
@@ -96,7 +109,18 @@ module ScrapeBadger
       warn '[DEPRECATED] the `valid?` method is obsolete'
       return false if @name.nil?
       return false if @link.nil?
+      return false if !@repository_count.nil? && @repository_count < 0
       true
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] repository_count Value to be assigned
+    def repository_count=(repository_count)
+      if !repository_count.nil? && repository_count < 0
+        fail ArgumentError, 'invalid value for "repository_count", must be greater than or equal to 0.'
+      end
+
+      @repository_count = repository_count
     end
 
     # Checks equality by comparing each attribute.
@@ -105,7 +129,8 @@ module ScrapeBadger
       return true if self.equal?(o)
       self.class == o.class &&
           name == o.name &&
-          link == o.link
+          link == o.link &&
+          repository_count == o.repository_count
     end
 
     # @see the `==` method
@@ -117,7 +142,7 @@ module ScrapeBadger
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [name, link].hash
+      [name, link, repository_count].hash
     end
 
     # Builds the object from hash

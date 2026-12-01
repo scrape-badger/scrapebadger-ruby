@@ -56,12 +56,13 @@ describe 'DepopApi' do
 
   # unit tests for depop_get_a_user_s_products
   # Get a user&#39;s products
-  # A user&#39;s active listings (cursor-paginated).
+  # A user&#39;s active listings. Page with &#x60;cursor&#x60; (the previous page&#39;s &#x60;meta.next_cursor&#x60;).
   # @param username 
   # @param [Hash] opts the optional parameters
   # @option opts [String] :market Market code
-  # @option opts [Integer] :per_page 
-  # @option opts [String] :cursor Pagination cursor
+  # @option opts [Integer] :per_page Results per page (at most 24)
+  # @option opts [Integer] :page Page number; or page with &#x60;cursor&#x60;
+  # @option opts [String] :cursor &#x60;meta.next_cursor&#x60; of the previous page, to get the next one
   # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
   # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
   # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -136,16 +137,17 @@ describe 'DepopApi' do
 
   # unit tests for depop_search_depop_products
   # Search Depop products
-  # Search the Depop catalog with filters (cursor-paginated).
+  # Search the Depop catalog with filters.  Page with &#x60;cursor&#x60; (the previous page&#39;s &#x60;meta.next_cursor&#x60;) while &#x60;meta.has_more&#x60; is true. Search results carry no seller: &#x60;seller_username&#x60; is null; get the seller from product detail.
   # @param query Search text, e.g. &#39;nike vintage&#39;
   # @param [Hash] opts the optional parameters
   # @option opts [String] :market Market code (us, gb, au, it, fr, ...)
-  # @option opts [Integer] :per_page Results per page
-  # @option opts [String] :cursor Pagination cursor (from previous page)
+  # @option opts [Integer] :per_page Results per page (at most 24)
+  # @option opts [Integer] :page Page number; or page with &#x60;cursor&#x60;
+  # @option opts [String] :cursor &#x60;meta.next_cursor&#x60; of the previous page, to get the next one
   # @option opts [Float] :price_min Minimum price
   # @option opts [Float] :price_max Maximum price
   # @option opts [String] :brands Comma-separated brand IDs
-  # @option opts [String] :categories Comma-separated category IDs
+  # @option opts [String] :colours Comma-separated colour slugs, e.g. &#39;black,red&#39;
   # @option opts [String] :sizes Comma-separated size IDs
   # @option opts [String] :conditions Comma-separated condition slugs (brand_new, used_excellent, ...)
   # @option opts [String] :gender male | female

@@ -151,7 +151,7 @@ describe 'RedfinApi' do
 
   # unit tests for redfin_search_properties
   # Search properties
-  # Search Redfin for for-sale / for-rent / recently-sold properties.
+  # Search Redfin homes for sale: active and coming-soon listings.  There is no status filter: rentals and sold homes are not returned.
   # @param location City/state, ZIP, address or neighborhood
   # @param [Hash] opts the optional parameters
   # @option opts [Integer] :page 

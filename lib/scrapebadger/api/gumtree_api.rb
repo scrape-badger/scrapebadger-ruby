@@ -936,7 +936,7 @@ module ScrapeBadger
     # @option opts [String] :query Search keywords, e.g. &#39;mountain bike&#39;
     # @option opts [String] :category uk: category slug, e.g. &#39;cars&#39;, &#39;for-sale&#39;, &#39;property-to-rent&#39;, &#39;jobs&#39;, &#39;bicycles&#39;. au/za: numeric category id, e.g. &#39;18320&#39; (au cars) or &#39;9077&#39; (za cars). Use /categories to browse the tree. Default &#39;all&#39;. (default to 'all')
     # @option opts [String] :location uk: location slug (&#39;london&#39;), town name or UK postcode (&#39;SW1A 1AA&#39;). au/za: numeric location id, e.g. &#39;3003435&#39; (au Sydney) or &#39;3100003&#39; (za Gauteng). Use /locations/autocomplete to resolve one. Default: the whole country.
-    # @option opts [Float] :distance Radius around &#x60;location&#x60;: miles (uk) or km (au). Not offered by za.
+    # @option opts [Float] :distance Radius around &#x60;location&#x60;. uk: miles from the location&#39;s centre; listings farther away are left out, and &#x60;total_results&#x60; is null unless &#x60;location&#x60; is a full postcode (which gives a true radius). au: km. Not offered by za.
     # @option opts [Integer] :min_price Minimum price in the market&#39;s currency (uk: needs a category, not &#39;all&#39;)
     # @option opts [Integer] :max_price Maximum price in the market&#39;s currency (uk: needs a category, not &#39;all&#39;)
     # @option opts [String] :sort Result ordering (default relevance). &#39;distance&#39; needs uk, or au with a location.
@@ -965,7 +965,7 @@ module ScrapeBadger
     # @option opts [String] :query Search keywords, e.g. &#39;mountain bike&#39;
     # @option opts [String] :category uk: category slug, e.g. &#39;cars&#39;, &#39;for-sale&#39;, &#39;property-to-rent&#39;, &#39;jobs&#39;, &#39;bicycles&#39;. au/za: numeric category id, e.g. &#39;18320&#39; (au cars) or &#39;9077&#39; (za cars). Use /categories to browse the tree. Default &#39;all&#39;. (default to 'all')
     # @option opts [String] :location uk: location slug (&#39;london&#39;), town name or UK postcode (&#39;SW1A 1AA&#39;). au/za: numeric location id, e.g. &#39;3003435&#39; (au Sydney) or &#39;3100003&#39; (za Gauteng). Use /locations/autocomplete to resolve one. Default: the whole country.
-    # @option opts [Float] :distance Radius around &#x60;location&#x60;: miles (uk) or km (au). Not offered by za.
+    # @option opts [Float] :distance Radius around &#x60;location&#x60;. uk: miles from the location&#39;s centre; listings farther away are left out, and &#x60;total_results&#x60; is null unless &#x60;location&#x60; is a full postcode (which gives a true radius). au: km. Not offered by za.
     # @option opts [Integer] :min_price Minimum price in the market&#39;s currency (uk: needs a category, not &#39;all&#39;)
     # @option opts [Integer] :max_price Maximum price in the market&#39;s currency (uk: needs a category, not &#39;all&#39;)
     # @option opts [String] :sort Result ordering (default relevance). &#39;distance&#39; needs uk, or au with a location.

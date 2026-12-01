@@ -6,6 +6,7 @@
 | ---- | ---- | ----------- | ----- |
 | **name** | **String** |  |  |
 | **link** | **String** |  |  |
+| **repository_count** | **Integer** |  | [optional] |
 
 ## Example
 
@@ -14,7 +15,8 @@ require 'scrapebadger'
 
 instance = ScrapeBadger::GitHubNamedLink.new(
   name: null,
-  link: null
+  link: null,
+  repository_count: null
 )
 ```
 

@@ -27,8 +27,10 @@ module ScrapeBadger
 
     attr_accessor :results
 
+    # How Brave read the query (original and altered query, spellcheck, related queries, operators, safesearch) and the `applied_preferences`.
     attr_accessor :query_info
 
+    # The Brave Search results page for the same request.
     attr_accessor :source_url
 
     attr_accessor :fetched_at
