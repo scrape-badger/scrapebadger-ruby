@@ -2222,7 +2222,7 @@ api_instance = ScrapeBadger::YouTubeApi.new
 query = 'query_example' # String | Search keywords
 opts = {
   type: 'type_example', # String | video|channel|playlist|movie|all
-  sort_by: 'sort_by_example', # String | relevance|date|views|rating
+  sort_by: 'sort_by_example', # String | relevance|views (YouTube's Popularity order). YouTube no longer sorts search by upload date or rating: date and rating return the relevance order; use upload_date for recent uploads
   upload_date: 'upload_date_example', # String | hour|today|week|month|year
   duration: 'duration_example', # String | short|medium|long
   features: 'features_example', # String | hd,4k,360,vr180,3d,hdr,cc,subtitles,live
@@ -2271,7 +2271,7 @@ end
 | ---- | ---- | ----------- | ----- |
 | **query** | **String** | Search keywords |  |
 | **type** | **String** | video|channel|playlist|movie|all | [optional] |
-| **sort_by** | **String** | relevance|date|views|rating | [optional] |
+| **sort_by** | **String** | relevance|views (YouTube&#39;s Popularity order). YouTube no longer sorts search by upload date or rating: date and rating return the relevance order; use upload_date for recent uploads | [optional] |
 | **upload_date** | **String** | hour|today|week|month|year | [optional] |
 | **duration** | **String** | short|medium|long | [optional] |
 | **features** | **String** | hd,4k,360,vr180,3d,hdr,cc,subtitles,live | [optional] |

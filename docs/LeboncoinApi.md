@@ -951,9 +951,9 @@ end
 api_instance = ScrapeBadger::LeboncoinApi.new
 opts = {
   text: 'text_example', # String | Free-text query
-  category: 'category_example', # String | Category id (see /categories)
-  region_id: 'region_id_example', # String | Region id (see /regions)
-  department_id: 'department_id_example', # String | Department id, e.g. 75
+  category: 'category_example', # String | Category id, key or label from /categories, e.g. 2 or voitures (cars). A value Leboncoin cannot filter by is a 422.
+  region_id: 'region_id_example', # String | Region id, key or name from /regions, e.g. 12 or Ile-de-France
+  department_id: 'department_id_example', # String | Department id or name from /departments, e.g. 75 or Paris. An overseas department searches its region; Leboncoin has no departments in Corsica (use region_id=9).
   city: 'city_example', # String | 
   zipcode: 'zipcode_example', # String | 
   price_min: 56, # Integer | 
@@ -1004,9 +1004,9 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **text** | **String** | Free-text query | [optional] |
-| **category** | **String** | Category id (see /categories) | [optional] |
-| **region_id** | **String** | Region id (see /regions) | [optional] |
-| **department_id** | **String** | Department id, e.g. 75 | [optional] |
+| **category** | **String** | Category id, key or label from /categories, e.g. 2 or voitures (cars). A value Leboncoin cannot filter by is a 422. | [optional] |
+| **region_id** | **String** | Region id, key or name from /regions, e.g. 12 or Ile-de-France | [optional] |
+| **department_id** | **String** | Department id or name from /departments, e.g. 75 or Paris. An overseas department searches its region; Leboncoin has no departments in Corsica (use region_id&#x3D;9). | [optional] |
 | **city** | **String** |  | [optional] |
 | **zipcode** | **String** |  | [optional] |
 | **price_min** | **Integer** |  | [optional] |

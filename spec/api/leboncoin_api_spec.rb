@@ -225,9 +225,9 @@ describe 'LeboncoinApi' do
   # Search Leboncoin classifieds (France; scope by region/department/city).
   # @param [Hash] opts the optional parameters
   # @option opts [String] :text Free-text query
-  # @option opts [String] :category Category id (see /categories)
-  # @option opts [String] :region_id Region id (see /regions)
-  # @option opts [String] :department_id Department id, e.g. 75
+  # @option opts [String] :category Category id, key or label from /categories, e.g. 2 or voitures (cars). A value Leboncoin cannot filter by is a 422.
+  # @option opts [String] :region_id Region id, key or name from /regions, e.g. 12 or Ile-de-France
+  # @option opts [String] :department_id Department id or name from /departments, e.g. 75 or Paris. An overseas department searches its region; Leboncoin has no departments in Corsica (use region_id&#x3D;9).
   # @option opts [String] :city 
   # @option opts [String] :zipcode 
   # @option opts [Integer] :price_min 

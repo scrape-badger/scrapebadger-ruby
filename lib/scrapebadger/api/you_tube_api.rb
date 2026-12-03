@@ -2644,7 +2644,7 @@ module ScrapeBadger
     # @param query [String] Search keywords
     # @param [Hash] opts the optional parameters
     # @option opts [String] :type video|channel|playlist|movie|all
-    # @option opts [String] :sort_by relevance|date|views|rating
+    # @option opts [String] :sort_by relevance|views (YouTube&#39;s Popularity order). YouTube no longer sorts search by upload date or rating: date and rating return the relevance order; use upload_date for recent uploads
     # @option opts [String] :upload_date hour|today|week|month|year
     # @option opts [String] :duration short|medium|long
     # @option opts [String] :features hd,4k,360,vr180,3d,hdr,cc,subtitles,live
@@ -2669,7 +2669,7 @@ module ScrapeBadger
     # @param query [String] Search keywords
     # @param [Hash] opts the optional parameters
     # @option opts [String] :type video|channel|playlist|movie|all
-    # @option opts [String] :sort_by relevance|date|views|rating
+    # @option opts [String] :sort_by relevance|views (YouTube&#39;s Popularity order). YouTube no longer sorts search by upload date or rating: date and rating return the relevance order; use upload_date for recent uploads
     # @option opts [String] :upload_date hour|today|week|month|year
     # @option opts [String] :duration short|medium|long
     # @option opts [String] :features hd,4k,360,vr180,3d,hdr,cc,subtitles,live
