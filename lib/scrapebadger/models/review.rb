@@ -14,91 +14,422 @@ require 'date'
 require 'time'
 
 module ScrapeBadger
-  module Review
-    class << self
-      # List of class defined in anyOf (OpenAPI v3)
-      def openapi_any_of
-        [
-          :'Hash<String, Object>',
-          :'Object'
-        ]
+  class Review
+    attr_accessor :id
+
+    attr_accessor :url
+
+    attr_accessor :title
+
+    attr_accessor :text
+
+    attr_accessor :rating
+
+    attr_accessor :language
+
+    attr_accessor :published_at
+
+    attr_accessor :experienced_at
+
+    attr_accessor :updated_at
+
+    attr_accessor :likes
+
+    attr_accessor :source
+
+    attr_accessor :is_verified
+
+    attr_accessor :verification_level
+
+    attr_accessor :verification_source
+
+    attr_accessor :consumer
+
+    attr_accessor :reply
+
+    # Attribute mapping from ruby-style variable name to JSON key.
+    def self.attribute_map
+      {
+        :'id' => :'id',
+        :'url' => :'url',
+        :'title' => :'title',
+        :'text' => :'text',
+        :'rating' => :'rating',
+        :'language' => :'language',
+        :'published_at' => :'published_at',
+        :'experienced_at' => :'experienced_at',
+        :'updated_at' => :'updated_at',
+        :'likes' => :'likes',
+        :'source' => :'source',
+        :'is_verified' => :'is_verified',
+        :'verification_level' => :'verification_level',
+        :'verification_source' => :'verification_source',
+        :'consumer' => :'consumer',
+        :'reply' => :'reply'
+      }
+    end
+
+    # Returns all the JSON keys this model knows about
+    def self.acceptable_attributes
+      attribute_map.values
+    end
+
+    # Attribute type mapping.
+    def self.openapi_types
+      {
+        :'id' => :'String',
+        :'url' => :'String',
+        :'title' => :'String',
+        :'text' => :'String',
+        :'rating' => :'Integer',
+        :'language' => :'String',
+        :'published_at' => :'String',
+        :'experienced_at' => :'String',
+        :'updated_at' => :'String',
+        :'likes' => :'Integer',
+        :'source' => :'String',
+        :'is_verified' => :'Boolean',
+        :'verification_level' => :'String',
+        :'verification_source' => :'String',
+        :'consumer' => :'Consumer',
+        :'reply' => :'Reply'
+      }
+    end
+
+    # List of attributes with nullable: true
+    def self.openapi_nullable
+      Set.new([
+        :'title',
+        :'language',
+        :'published_at',
+        :'experienced_at',
+        :'updated_at',
+        :'source',
+        :'verification_level',
+        :'verification_source',
+        :'reply'
+      ])
+    end
+
+    # Initializes the object
+    # @param [Hash] attributes Model attributes in the form of hash
+    def initialize(attributes = {})
+      if (!attributes.is_a?(Hash))
+        fail ArgumentError, "The input argument (attributes) must be a hash in `ScrapeBadger::Review` initialize method"
       end
 
-      # Builds the object
-      # @param [Mixed] Data to be matched against the list of anyOf items
-      # @return [Object] Returns the model or the data itself
-      def build(data)
-        # Go through the list of anyOf items and attempt to identify the appropriate one.
-        # Note:
-        # - No advanced validation of types in some cases (e.g. "x: { type: string }" will happily match { x: 123 })
-        #   due to the way the deserialization is made in the base_object template (it just casts without verifying).
-        # - TODO: scalar values are de facto behaving as if they were nullable.
-        # - TODO: logging when debugging is set.
-        openapi_any_of.each do |klass|
-          begin
-            next if klass == :AnyType # "nullable: true"
-            typed_data = find_and_cast_into_type(klass, data)
-            return typed_data if typed_data
-          rescue # rescue all errors so we keep iterating even if the current item lookup raises
-          end
+      # check to see if the attribute exists and convert string to symbol for hash key
+      attributes = attributes.each_with_object({}) { |(k, v), h|
+        if (!self.class.attribute_map.key?(k.to_sym))
+          fail ArgumentError, "`#{k}` is not a valid attribute in `ScrapeBadger::Review`. Please check the name to make sure it's valid. List of attributes: " + self.class.attribute_map.keys.inspect
         end
+        h[k.to_sym] = v
+      }
 
-        openapi_any_of.include?(:AnyType) ? data : nil
+      if attributes.key?(:'id')
+        self.id = attributes[:'id']
+      else
+        self.id = nil
       end
 
-      private
+      if attributes.key?(:'url')
+        self.url = attributes[:'url']
+      else
+        self.url = nil
+      end
 
-      SchemaMismatchError = Class.new(StandardError)
+      if attributes.key?(:'title')
+        self.title = attributes[:'title']
+      end
 
-      # Note: 'File' is missing here because in the regular case we get the data _after_ a call to JSON.parse.
-      def find_and_cast_into_type(klass, data)
-        return if data.nil?
+      if attributes.key?(:'text')
+        self.text = attributes[:'text']
+      else
+        self.text = nil
+      end
 
-        case klass.to_s
-        when 'Boolean'
-          return data if data.instance_of?(TrueClass) || data.instance_of?(FalseClass)
-        when 'Float'
-          return data if data.instance_of?(Float)
-        when 'Integer'
-          return data if data.instance_of?(Integer)
-        when 'Time'
-          return Time.parse(data)
-        when 'Date'
-          return Date.parse(data)
-        when 'String'
-          return data if data.instance_of?(String)
-        when 'Object' # "type: object"
-          return data if data.instance_of?(Hash)
-        when /\AArray<(?<sub_type>.+)>\z/ # "type: array"
-          if data.instance_of?(Array)
-            sub_type = Regexp.last_match[:sub_type]
-            return data.map { |item| find_and_cast_into_type(sub_type, item) }
-          end
-        when /\AHash<String, (?<sub_type>.+)>\z/ # "type: object" with "additionalProperties: { ... }"
-          if data.instance_of?(Hash) && data.keys.all? { |k| k.instance_of?(Symbol) || k.instance_of?(String) }
-            sub_type = Regexp.last_match[:sub_type]
-            return data.each_with_object({}) { |(k, v), hsh| hsh[k] = find_and_cast_into_type(sub_type, v) }
-          end
-        else # model
-          const = ScrapeBadger.const_get(klass)
-          if const
-            if const.respond_to?(:openapi_any_of) # nested anyOf model
-              model = const.build(data)
-              return model if model
-            else
-              # raise if data contains keys that are not known to the model
-              raise if const.respond_to?(:acceptable_attributes) && !(data.keys - const.acceptable_attributes).empty?
-              model = const.build_from_hash(data)
-              return model if model
-            end
-          end
-        end
+      if attributes.key?(:'rating')
+        self.rating = attributes[:'rating']
+      else
+        self.rating = nil
+      end
 
-        raise # if no match by now, raise
-      rescue
-        raise SchemaMismatchError, "#{data} doesn't match the #{klass} type"
+      if attributes.key?(:'language')
+        self.language = attributes[:'language']
+      end
+
+      if attributes.key?(:'published_at')
+        self.published_at = attributes[:'published_at']
+      end
+
+      if attributes.key?(:'experienced_at')
+        self.experienced_at = attributes[:'experienced_at']
+      end
+
+      if attributes.key?(:'updated_at')
+        self.updated_at = attributes[:'updated_at']
+      end
+
+      if attributes.key?(:'likes')
+        self.likes = attributes[:'likes']
+      else
+        self.likes = nil
+      end
+
+      if attributes.key?(:'source')
+        self.source = attributes[:'source']
+      end
+
+      if attributes.key?(:'is_verified')
+        self.is_verified = attributes[:'is_verified']
+      else
+        self.is_verified = nil
+      end
+
+      if attributes.key?(:'verification_level')
+        self.verification_level = attributes[:'verification_level']
+      end
+
+      if attributes.key?(:'verification_source')
+        self.verification_source = attributes[:'verification_source']
+      end
+
+      if attributes.key?(:'consumer')
+        self.consumer = attributes[:'consumer']
+      else
+        self.consumer = nil
+      end
+
+      if attributes.key?(:'reply')
+        self.reply = attributes[:'reply']
       end
     end
+
+    # Show invalid properties with the reasons. Usually used together with valid?
+    # @return Array for valid properties with the reasons
+    def list_invalid_properties
+      warn '[DEPRECATED] the `list_invalid_properties` method is obsolete'
+      invalid_properties = Array.new
+      if @id.nil?
+        invalid_properties.push('invalid value for "id", id cannot be nil.')
+      end
+
+      if @url.nil?
+        invalid_properties.push('invalid value for "url", url cannot be nil.')
+      end
+
+      if @text.nil?
+        invalid_properties.push('invalid value for "text", text cannot be nil.')
+      end
+
+      if @rating.nil?
+        invalid_properties.push('invalid value for "rating", rating cannot be nil.')
+      end
+
+      if @rating > 5
+        invalid_properties.push('invalid value for "rating", must be smaller than or equal to 5.')
+      end
+
+      if @rating < 1
+        invalid_properties.push('invalid value for "rating", must be greater than or equal to 1.')
+      end
+
+      if @likes.nil?
+        invalid_properties.push('invalid value for "likes", likes cannot be nil.')
+      end
+
+      if @is_verified.nil?
+        invalid_properties.push('invalid value for "is_verified", is_verified cannot be nil.')
+      end
+
+      if @consumer.nil?
+        invalid_properties.push('invalid value for "consumer", consumer cannot be nil.')
+      end
+
+      invalid_properties
+    end
+
+    # Check to see if the all the properties in the model are valid
+    # @return true if the model is valid
+    def valid?
+      warn '[DEPRECATED] the `valid?` method is obsolete'
+      return false if @id.nil?
+      return false if @url.nil?
+      return false if @text.nil?
+      return false if @rating.nil?
+      return false if @rating > 5
+      return false if @rating < 1
+      return false if @likes.nil?
+      return false if @is_verified.nil?
+      return false if @consumer.nil?
+      true
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] rating Value to be assigned
+    def rating=(rating)
+      if rating.nil?
+        fail ArgumentError, 'rating cannot be nil'
+      end
+
+      if rating > 5
+        fail ArgumentError, 'invalid value for "rating", must be smaller than or equal to 5.'
+      end
+
+      if rating < 1
+        fail ArgumentError, 'invalid value for "rating", must be greater than or equal to 1.'
+      end
+
+      @rating = rating
+    end
+
+    # Checks equality by comparing each attribute.
+    # @param [Object] Object to be compared
+    def ==(o)
+      return true if self.equal?(o)
+      self.class == o.class &&
+          id == o.id &&
+          url == o.url &&
+          title == o.title &&
+          text == o.text &&
+          rating == o.rating &&
+          language == o.language &&
+          published_at == o.published_at &&
+          experienced_at == o.experienced_at &&
+          updated_at == o.updated_at &&
+          likes == o.likes &&
+          source == o.source &&
+          is_verified == o.is_verified &&
+          verification_level == o.verification_level &&
+          verification_source == o.verification_source &&
+          consumer == o.consumer &&
+          reply == o.reply
+    end
+
+    # @see the `==` method
+    # @param [Object] Object to be compared
+    def eql?(o)
+      self == o
+    end
+
+    # Calculates hash code according to all attributes.
+    # @return [Integer] Hash code
+    def hash
+      [id, url, title, text, rating, language, published_at, experienced_at, updated_at, likes, source, is_verified, verification_level, verification_source, consumer, reply].hash
+    end
+
+    # Builds the object from hash
+    # @param [Hash] attributes Model attributes in the form of hash
+    # @return [Object] Returns the model itself
+    def self.build_from_hash(attributes)
+      return nil unless attributes.is_a?(Hash)
+      attributes = attributes.transform_keys(&:to_sym)
+      transformed_hash = {}
+      openapi_types.each_pair do |key, type|
+        if attributes.key?(attribute_map[key]) && attributes[attribute_map[key]].nil?
+          transformed_hash["#{key}"] = nil
+        elsif type =~ /\AArray<(.*)>/i
+          # check to ensure the input is an array given that the attribute
+          # is documented as an array but the input is not
+          if attributes[attribute_map[key]].is_a?(Array)
+            transformed_hash["#{key}"] = attributes[attribute_map[key]].map { |v| _deserialize($1, v) }
+          end
+        elsif !attributes[attribute_map[key]].nil?
+          transformed_hash["#{key}"] = _deserialize(type, attributes[attribute_map[key]])
+        end
+      end
+      new(transformed_hash)
+    end
+
+    # Deserializes the data based on type
+    # @param string type Data type
+    # @param string value Value to be deserialized
+    # @return [Object] Deserialized data
+    def self._deserialize(type, value)
+      case type.to_sym
+      when :Time
+        Time.parse(value)
+      when :Date
+        Date.parse(value)
+      when :String
+        value.to_s
+      when :Integer
+        value.to_i
+      when :Float
+        value.to_f
+      when :Boolean
+        if value.to_s =~ /\A(true|t|yes|y|1)\z/i
+          true
+        else
+          false
+        end
+      when :Object
+        # generic object (usually a Hash), return directly
+        value
+      when /\AArray<(?<inner_type>.+)>\z/
+        inner_type = Regexp.last_match[:inner_type]
+        value.map { |v| _deserialize(inner_type, v) }
+      when /\AHash<(?<k_type>.+?), (?<v_type>.+)>\z/
+        k_type = Regexp.last_match[:k_type]
+        v_type = Regexp.last_match[:v_type]
+        {}.tap do |hash|
+          value.each do |k, v|
+            hash[_deserialize(k_type, k)] = _deserialize(v_type, v)
+          end
+        end
+      else # model
+        # models (e.g. Pet) or oneOf
+        klass = ScrapeBadger.const_get(type)
+        klass.respond_to?(:openapi_any_of) || klass.respond_to?(:openapi_one_of) ? klass.build(value) : klass.build_from_hash(value)
+      end
+    end
+
+    # Returns the string representation of the object
+    # @return [String] String presentation of the object
+    def to_s
+      to_hash.to_s
+    end
+
+    # to_body is an alias to to_hash (backward compatibility)
+    # @return [Hash] Returns the object in the form of hash
+    def to_body
+      to_hash
+    end
+
+    # Returns the object in the form of hash
+    # @return [Hash] Returns the object in the form of hash
+    def to_hash
+      hash = {}
+      self.class.attribute_map.each_pair do |attr, param|
+        value = self.send(attr)
+        if value.nil?
+          is_nullable = self.class.openapi_nullable.include?(attr)
+          next if !is_nullable || (is_nullable && !instance_variable_defined?(:"@#{attr}"))
+        end
+
+        hash[param] = _to_hash(value)
+      end
+      hash
+    end
+
+    # Outputs non-array value in the form of hash
+    # For object, use to_hash. Otherwise, just return the value
+    # @param [Object] value Any valid value
+    # @return [Hash] Returns the value in the form of hash
+    def _to_hash(value)
+      if value.is_a?(Array)
+        value.compact.map { |v| _to_hash(v) }
+      elsif value.is_a?(Hash)
+        {}.tap do |hash|
+          value.each { |k, v| hash[k] = _to_hash(v) }
+        end
+      elsif value.respond_to? :to_hash
+        value.to_hash
+      else
+        value
+      end
+    end
+
   end
 
 end

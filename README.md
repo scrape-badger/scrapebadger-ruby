@@ -644,6 +644,12 @@ Class | Method | HTTP request | Description
 *ScrapeBadger::TikTokApi* | [**tiktok_trending_hashtags**](docs/TikTokApi.md#tiktok_trending_hashtags) | **GET** /v1/tiktok/trending/hashtags | Trending hashtags
 *ScrapeBadger::TikTokApi* | [**tiktok_trending_songs**](docs/TikTokApi.md#tiktok_trending_songs) | **GET** /v1/tiktok/trending/songs | Trending songs
 *ScrapeBadger::TikTokApi* | [**tiktok_trending_videos**](docs/TikTokApi.md#tiktok_trending_videos) | **GET** /v1/tiktok/trending/videos | Trending videos
+*ScrapeBadger::TrustpilotApi* | [**trustpilot_get_business**](docs/TrustpilotApi.md#trustpilot_get_business) | **GET** /v1/trustpilot/businesses/{domain} | Get business
+*ScrapeBadger::TrustpilotApi* | [**trustpilot_get_business_reviews**](docs/TrustpilotApi.md#trustpilot_get_business_reviews) | **GET** /v1/trustpilot/businesses/{domain}/reviews | Get business reviews
+*ScrapeBadger::TrustpilotApi* | [**trustpilot_get_category_businesses**](docs/TrustpilotApi.md#trustpilot_get_category_businesses) | **GET** /v1/trustpilot/categories/{category_id} | Get category businesses
+*ScrapeBadger::TrustpilotApi* | [**trustpilot_get_review**](docs/TrustpilotApi.md#trustpilot_get_review) | **GET** /v1/trustpilot/reviews/{review_id} | Get review
+*ScrapeBadger::TrustpilotApi* | [**trustpilot_list_categories**](docs/TrustpilotApi.md#trustpilot_list_categories) | **GET** /v1/trustpilot/categories | List categories
+*ScrapeBadger::TrustpilotApi* | [**trustpilot_search_businesses**](docs/TrustpilotApi.md#trustpilot_search_businesses) | **GET** /v1/trustpilot/search | Search businesses
 *ScrapeBadger::TwitterApi* | [**twitter_advanced_tweet_search**](docs/TwitterApi.md#twitter_advanced_tweet_search) | **GET** /v1/twitter/tweets/advanced_search | Advanced tweet search
 *ScrapeBadger::TwitterApi* | [**twitter_batch_get_users_by_ids**](docs/TwitterApi.md#twitter_batch_get_users_by_ids) | **GET** /v1/twitter/users/batch_by_ids | Batch get users by IDs
 *ScrapeBadger::TwitterApi* | [**twitter_batch_get_users_by_usernames**](docs/TwitterApi.md#twitter_batch_get_users_by_usernames) | **GET** /v1/twitter/users/batch_by_usernames | Batch get users by usernames
@@ -813,10 +819,13 @@ Class | Method | HTTP request | Description
 
 ## Documentation for Models
 
+ - [ScrapeBadger::AISummary](docs/AISummary.md)
  - [ScrapeBadger::AccountInfo](docs/AccountInfo.md)
  - [ScrapeBadger::AccountWebhookDeliveries403Response](docs/AccountWebhookDeliveries403Response.md)
+ - [ScrapeBadger::Address](docs/Address.md)
  - [ScrapeBadger::Age](docs/Age.md)
  - [ScrapeBadger::AgentTrialInfo](docs/AgentTrialInfo.md)
+ - [ScrapeBadger::AppliedFilters](docs/AppliedFilters.md)
  - [ScrapeBadger::Article](docs/Article.md)
  - [ScrapeBadger::AsyncAccepted](docs/AsyncAccepted.md)
  - [ScrapeBadger::AsyncAcceptedNextAction](docs/AsyncAcceptedNextAction.md)
@@ -846,12 +855,24 @@ Class | Method | HTTP request | Description
  - [ScrapeBadger::BraveResult](docs/BraveResult.md)
  - [ScrapeBadger::BraveSearchResponse](docs/BraveSearchResponse.md)
  - [ScrapeBadger::BraveSuggestion](docs/BraveSuggestion.md)
+ - [ScrapeBadger::Business](docs/Business.md)
+ - [ScrapeBadger::BusinessRef](docs/BusinessRef.md)
+ - [ScrapeBadger::BusinessResponse](docs/BusinessResponse.md)
+ - [ScrapeBadger::CategoriesResponse](docs/CategoriesResponse.md)
+ - [ScrapeBadger::Category](docs/Category.md)
+ - [ScrapeBadger::CategoryBusiness](docs/CategoryBusiness.md)
+ - [ScrapeBadger::CategoryInfo](docs/CategoryInfo.md)
+ - [ScrapeBadger::CategoryLevel](docs/CategoryLevel.md)
+ - [ScrapeBadger::CategoryNode](docs/CategoryNode.md)
+ - [ScrapeBadger::CategoryResponse](docs/CategoryResponse.md)
  - [ScrapeBadger::Categoryname](docs/Categoryname.md)
  - [ScrapeBadger::Cluster](docs/Cluster.md)
  - [ScrapeBadger::ColorsResponse](docs/ColorsResponse.md)
  - [ScrapeBadger::Colour](docs/Colour.md)
  - [ScrapeBadger::Colourwayid](docs/Colourwayid.md)
  - [ScrapeBadger::Confidence](docs/Confidence.md)
+ - [ScrapeBadger::Consumer](docs/Consumer.md)
+ - [ScrapeBadger::Contact](docs/Contact.md)
  - [ScrapeBadger::Data](docs/Data.md)
  - [ScrapeBadger::DeepResults](docs/DeepResults.md)
  - [ScrapeBadger::Description](docs/Description.md)
@@ -916,7 +937,9 @@ Class | Method | HTTP request | Description
  - [ScrapeBadger::Issellingfast](docs/Issellingfast.md)
  - [ScrapeBadger::ItemDetailResponse](docs/ItemDetailResponse.md)
  - [ScrapeBadger::Language](docs/Language.md)
+ - [ScrapeBadger::Language1](docs/Language1.md)
  - [ScrapeBadger::Location](docs/Location.md)
+ - [ScrapeBadger::Location1](docs/Location1.md)
  - [ScrapeBadger::MarketsResponse](docs/MarketsResponse.md)
  - [ScrapeBadger::MetaUrl](docs/MetaUrl.md)
  - [ScrapeBadger::NextOffset](docs/NextOffset.md)
@@ -927,6 +950,7 @@ Class | Method | HTTP request | Description
  - [ScrapeBadger::PageFetchedAt](docs/PageFetchedAt.md)
  - [ScrapeBadger::PageFetchedUtc](docs/PageFetchedUtc.md)
  - [ScrapeBadger::PortalApiRoutersV1AsosSearchResponse](docs/PortalApiRoutersV1AsosSearchResponse.md)
+ - [ScrapeBadger::PortalApiRoutersV1TrustpilotSearchResponse](docs/PortalApiRoutersV1TrustpilotSearchResponse.md)
  - [ScrapeBadger::PortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponse](docs/PortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponse.md)
  - [ScrapeBadger::PortalApiRoutersVintedSchemasSearchResponse](docs/PortalApiRoutersVintedSchemasSearchResponse.md)
  - [ScrapeBadger::Price](docs/Price.md)
@@ -944,12 +968,21 @@ Class | Method | HTTP request | Description
  - [ScrapeBadger::Qa](docs/Qa.md)
  - [ScrapeBadger::QuoteRequest](docs/QuoteRequest.md)
  - [ScrapeBadger::Rating](docs/Rating.md)
+ - [ScrapeBadger::RatingDistribution](docs/RatingDistribution.md)
  - [ScrapeBadger::Ratings](docs/Ratings.md)
+ - [ScrapeBadger::RecentReview](docs/RecentReview.md)
  - [ScrapeBadger::Recipe](docs/Recipe.md)
+ - [ScrapeBadger::Reply](docs/Reply.md)
+ - [ScrapeBadger::ReplyBehavior](docs/ReplyBehavior.md)
  - [ScrapeBadger::Review](docs/Review.md)
+ - [ScrapeBadger::Review1](docs/Review1.md)
+ - [ScrapeBadger::ReviewResponse](docs/ReviewResponse.md)
+ - [ScrapeBadger::ReviewsResponse](docs/ReviewsResponse.md)
  - [ScrapeBadger::RufusAskRequest](docs/RufusAskRequest.md)
  - [ScrapeBadger::ScreenshotRequest](docs/ScreenshotRequest.md)
+ - [ScrapeBadger::SearchBusiness](docs/SearchBusiness.md)
  - [ScrapeBadger::Searchterm](docs/Searchterm.md)
+ - [ScrapeBadger::SimilarBusiness](docs/SimilarBusiness.md)
  - [ScrapeBadger::SiteName](docs/SiteName.md)
  - [ScrapeBadger::Snippet](docs/Snippet.md)
  - [ScrapeBadger::Software](docs/Software.md)
@@ -964,6 +997,7 @@ Class | Method | HTTP request | Description
  - [ScrapeBadger::SubscriptionInfo](docs/SubscriptionInfo.md)
  - [ScrapeBadger::Subtype](docs/Subtype.md)
  - [ScrapeBadger::Thumbnail](docs/Thumbnail.md)
+ - [ScrapeBadger::Topic](docs/Topic.md)
  - [ScrapeBadger::Type](docs/Type.md)
  - [ScrapeBadger::Url](docs/Url.md)
  - [ScrapeBadger::UserItemsResponse](docs/UserItemsResponse.md)
@@ -971,6 +1005,7 @@ Class | Method | HTTP request | Description
  - [ScrapeBadger::ValidationError](docs/ValidationError.md)
  - [ScrapeBadger::ValidationErrorLocInner](docs/ValidationErrorLocInner.md)
  - [ScrapeBadger::Variant](docs/Variant.md)
+ - [ScrapeBadger::Verification](docs/Verification.md)
  - [ScrapeBadger::Video](docs/Video.md)
  - [ScrapeBadger::VintedBrand](docs/VintedBrand.md)
  - [ScrapeBadger::VintedColor](docs/VintedColor.md)

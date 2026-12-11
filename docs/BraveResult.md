@@ -11,7 +11,7 @@
 | **description** | [**Description**](Description.md) |  | [optional] |
 | **display_url** | [**DisplayUrl**](DisplayUrl.md) |  | [optional] |
 | **site_name** | [**SiteName**](SiteName.md) |  | [optional] |
-| **language** | [**Language**](Language.md) |  | [optional] |
+| **language** | [**Language1**](Language1.md) |  | [optional] |
 | **type** | [**Type**](Type.md) |  | [optional] |
 | **subtype** | [**Subtype**](Subtype.md) |  | [optional] |
 | **is_live** | [**IsLive**](IsLive.md) |  | [optional] |
@@ -29,12 +29,12 @@
 | **article** | [**Article**](Article.md) |  | [optional] |
 | **book** | [**Book**](Book.md) |  | [optional] |
 | **organization** | [**Organization**](Organization.md) |  | [optional] |
-| **location** | [**Location**](Location.md) |  | [optional] |
+| **location** | [**Location1**](Location1.md) |  | [optional] |
 | **product** | [**Product1**](Product1.md) |  | [optional] |
 | **product_cluster** | [**ProductCluster**](ProductCluster.md) |  | [optional] |
 | **rating** | [**Rating**](Rating.md) |  | [optional] |
 | **recipe** | [**Recipe**](Recipe.md) |  | [optional] |
-| **review** | [**Review**](Review.md) |  | [optional] |
+| **review** | [**Review1**](Review1.md) |  | [optional] |
 | **software** | [**Software**](Software.md) |  | [optional] |
 | **faq** | [**Faq**](Faq.md) |  | [optional] |
 | **qa** | [**Qa**](Qa.md) |  | [optional] |
