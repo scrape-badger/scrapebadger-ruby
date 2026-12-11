@@ -21,7 +21,7 @@ module ScrapeBadger
     end
     # Get business
     # A business's Trustpilot profile: TrustScore, star distribution, categories, contact details, reply behaviour, AI review summary and topics, review languages and similar businesses. 10 credits.
-    # @param domain [String] The business&#39;s website as Trustpilot lists it, as in trustpilot.com/review/&lt;domain&gt;: www.amazon.com, paypal.com/uk. A Trustpilot review page URL also works.
+    # @param domain [String] The business&#39;s website as Trustpilot lists it, as in trustpilot.com/review/&lt;domain&gt;: www.amazon.com, paypal.com/uk. A Trustpilot review page address also works, written without https://, such as www.trustpilot.com/review/www.amazon.com.
     # @param [Hash] opts the optional parameters
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
@@ -38,7 +38,7 @@ module ScrapeBadger
 
     # Get business
     # A business&#39;s Trustpilot profile: TrustScore, star distribution, categories, contact details, reply behaviour, AI review summary and topics, review languages and similar businesses. 10 credits.
-    # @param domain [String] The business&#39;s website as Trustpilot lists it, as in trustpilot.com/review/&lt;domain&gt;: www.amazon.com, paypal.com/uk. A Trustpilot review page URL also works.
+    # @param domain [String] The business&#39;s website as Trustpilot lists it, as in trustpilot.com/review/&lt;domain&gt;: www.amazon.com, paypal.com/uk. A Trustpilot review page address also works, written without https://, such as www.trustpilot.com/review/www.amazon.com.
     # @param [Hash] opts the optional parameters
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
@@ -126,7 +126,7 @@ module ScrapeBadger
 
     # Get business reviews
     # A business's reviews, 20 per page, newest first, with the business's replies. 10 credits; empty pages free.  Filter by stars, language, period, verified, replied-to, text or topic. Trustpilot shows 10 pages of each list to visitors, so narrow the filters to reach older reviews.
-    # @param domain [String] The business&#39;s website as Trustpilot lists it, as in trustpilot.com/review/&lt;domain&gt;: www.amazon.com, paypal.com/uk. A Trustpilot review page URL also works.
+    # @param domain [String] The business&#39;s website as Trustpilot lists it, as in trustpilot.com/review/&lt;domain&gt;: www.amazon.com, paypal.com/uk. A Trustpilot review page address also works, written without https://, such as www.trustpilot.com/review/www.amazon.com.
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :page 1-based page of 20 reviews. Trustpilot shows 10 pages of each list; narrow it with stars, languages or date to reach older reviews. (default to 1)
     # @option opts [String] :stars Comma-separated star ratings to keep, e.g. 1,2.
@@ -152,7 +152,7 @@ module ScrapeBadger
 
     # Get business reviews
     # A business&#39;s reviews, 20 per page, newest first, with the business&#39;s replies. 10 credits; empty pages free.  Filter by stars, language, period, verified, replied-to, text or topic. Trustpilot shows 10 pages of each list to visitors, so narrow the filters to reach older reviews.
-    # @param domain [String] The business&#39;s website as Trustpilot lists it, as in trustpilot.com/review/&lt;domain&gt;: www.amazon.com, paypal.com/uk. A Trustpilot review page URL also works.
+    # @param domain [String] The business&#39;s website as Trustpilot lists it, as in trustpilot.com/review/&lt;domain&gt;: www.amazon.com, paypal.com/uk. A Trustpilot review page address also works, written without https://, such as www.trustpilot.com/review/www.amazon.com.
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :page 1-based page of 20 reviews. Trustpilot shows 10 pages of each list; narrow it with stars, languages or date to reach older reviews. (default to 1)
     # @option opts [String] :stars Comma-separated star ratings to keep, e.g. 1,2.
