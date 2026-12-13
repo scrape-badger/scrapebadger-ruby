@@ -8,6 +8,7 @@ All URIs are relative to *https://scrapebadger.com*
 | [**allegro_get_offer**](AllegroApi.md#allegro_get_offer) | **GET** /v1/allegro/offers/{offer_id} | Get offer |
 | [**allegro_get_product_offers**](AllegroApi.md#allegro_get_product_offers) | **GET** /v1/allegro/products/{product}/offers | Get product offers |
 | [**allegro_get_product_reviews**](AllegroApi.md#allegro_get_product_reviews) | **GET** /v1/allegro/offers/{offer_id}/reviews | Get product reviews |
+| [**allegro_get_representative_offer**](AllegroApi.md#allegro_get_representative_offer) | **GET** /v1/allegro/products/{product_id}/representative-offer | Get representative offer |
 | [**allegro_get_seller_offers**](AllegroApi.md#allegro_get_seller_offers) | **GET** /v1/allegro/sellers/{login}/offers | Get seller offers |
 | [**allegro_get_seller_shop**](AllegroApi.md#allegro_get_seller_shop) | **GET** /v1/allegro/sellers/{login}/shop | Get seller shop |
 | [**allegro_get_seller_summary**](AllegroApi.md#allegro_get_seller_summary) | **GET** /v1/allegro/sellers/{login}/summary | Get seller summary |
@@ -389,6 +390,95 @@ end
 - **Accept**: application/json
 
 
+## allegro_get_representative_offer
+
+> <AllegroRepresentativeOffer> allegro_get_representative_offer(product_id, opts)
+
+Get representative offer
+
+Resolve the offer selected by Allegro for this product and market. 5 credits. A missing offer returns 404 at no charge.
+
+### Examples
+
+```ruby
+require 'time'
+require 'scrapebadger'
+# setup authorization
+ScrapeBadger.configure do |config|
+  # Configure API key authorization: ApiKeyAuth
+  config.api_key['X-API-Key'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['X-API-Key'] = 'Bearer'
+end
+
+api_instance = ScrapeBadger::AllegroApi.new
+product_id = 'product_id_example' # String | 
+opts = {
+  market: 'pl', # String | Storefront. Prices are in PLN, CZK, EUR or HUF respectively.
+  prefer: 'respond-async, wait=25', # String | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait.
+  x_callback_url: 'x_callback_url_example', # String | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`.
+  idempotency_key: 'idempotency_key_example', # String | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`.
+  async: true, # Boolean | Query form of `Prefer: respond-async`: `true` or `1` (also `yes`, `on`; `false`, `0`, `no`, `off` leave the call synchronous). Waits 25 s unless `async_wait` is given. Not sent to the scraper.
+  async_wait: 56, # Integer | Seconds (0-120; values outside are clamped) to wait for the result before answering `202`. Implies async. Not sent to the scraper.
+  callback_url: 'callback_url_example', # String | Query form of `X-Callback-URL` (URL-encode it). Implies async; on its own the answer is an immediate `202` (wait 0). Not sent to the scraper.
+  idempotency_key2: 'idempotency_key_example' # String | Query form of `Idempotency-Key`. Not sent to the scraper.
+}
+
+begin
+  # Get representative offer
+  result = api_instance.allegro_get_representative_offer(product_id, opts)
+  p result
+rescue ScrapeBadger::ApiError => e
+  puts "Error when calling AllegroApi->allegro_get_representative_offer: #{e}"
+end
+```
+
+#### Using the allegro_get_representative_offer_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<AllegroRepresentativeOffer>, Integer, Hash)> allegro_get_representative_offer_with_http_info(product_id, opts)
+
+```ruby
+begin
+  # Get representative offer
+  data, status_code, headers = api_instance.allegro_get_representative_offer_with_http_info(product_id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <AllegroRepresentativeOffer>
+rescue ScrapeBadger::ApiError => e
+  puts "Error when calling AllegroApi->allegro_get_representative_offer_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **product_id** | **String** |  |  |
+| **market** | **String** | Storefront. Prices are in PLN, CZK, EUR or HUF respectively. | [optional][default to &#39;pl&#39;] |
+| **prefer** | **String** | &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. | [optional] |
+| **x_callback_url** | **String** | An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. | [optional] |
+| **idempotency_key** | **String** | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. | [optional] |
+| **async** | **Boolean** | Query form of &#x60;Prefer: respond-async&#x60;: &#x60;true&#x60; or &#x60;1&#x60; (also &#x60;yes&#x60;, &#x60;on&#x60;; &#x60;false&#x60;, &#x60;0&#x60;, &#x60;no&#x60;, &#x60;off&#x60; leave the call synchronous). Waits 25 s unless &#x60;async_wait&#x60; is given. Not sent to the scraper. | [optional] |
+| **async_wait** | **Integer** | Seconds (0-120; values outside are clamped) to wait for the result before answering &#x60;202&#x60;. Implies async. Not sent to the scraper. | [optional] |
+| **callback_url** | **String** | Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. | [optional] |
+| **idempotency_key2** | **String** | Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. | [optional] |
+
+### Return type
+
+[**AllegroRepresentativeOffer**](AllegroRepresentativeOffer.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## allegro_get_seller_offers
 
 > <AllegroPage> allegro_get_seller_offers(login, opts)
@@ -759,7 +849,7 @@ end
 
 List product reviews
 
-Page through product reviews by UUID with star filters, pros, cons and feature sentiment. 5 credits. Empty lists are free.
+Page through product reviews by UUID. Filter by rating or feature and sentiment. Sort by newest or most helpful. 5 credits. Empty lists are free.
 
 ### Examples
 
@@ -780,6 +870,9 @@ opts = {
   market: 'pl', # String | Storefront. Prices are in PLN, CZK, EUR or HUF respectively.
   page: 56, # Integer | 
   rating: 56, # Integer | 
+  sort: 'newest', # String | 
+  feature_id: 'feature_id_example', # String | 
+  sentiment: 'positive', # String | 
   prefer: 'respond-async, wait=25', # String | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait.
   x_callback_url: 'x_callback_url_example', # String | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`.
   idempotency_key: 'idempotency_key_example', # String | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`.
@@ -824,6 +917,9 @@ end
 | **market** | **String** | Storefront. Prices are in PLN, CZK, EUR or HUF respectively. | [optional][default to &#39;pl&#39;] |
 | **page** | **Integer** |  | [optional][default to 1] |
 | **rating** | **Integer** |  | [optional] |
+| **sort** | **String** |  | [optional] |
+| **feature_id** | **String** |  | [optional] |
+| **sentiment** | **String** |  | [optional] |
 | **prefer** | **String** | &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. | [optional] |
 | **x_callback_url** | **String** | An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. | [optional] |
 | **idempotency_key** | **String** | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. | [optional] |

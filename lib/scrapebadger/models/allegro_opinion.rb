@@ -23,6 +23,8 @@ module ScrapeBadger
 
     attr_accessor :published_utc
 
+    attr_accessor :feature_mentions
+
     attr_accessor :helpful_percent
 
     attr_accessor :unhelpful_percent
@@ -60,6 +62,7 @@ module ScrapeBadger
         :'body' => :'body',
         :'published_at' => :'published_at',
         :'published_utc' => :'published_utc',
+        :'feature_mentions' => :'feature_mentions',
         :'helpful_percent' => :'helpful_percent',
         :'unhelpful_percent' => :'unhelpful_percent',
         :'flags' => :'flags',
@@ -90,6 +93,7 @@ module ScrapeBadger
         :'body' => :'String',
         :'published_at' => :'String',
         :'published_utc' => :'Float',
+        :'feature_mentions' => :'Array<AllegroFeatureMention>',
         :'helpful_percent' => :'Float',
         :'unhelpful_percent' => :'Float',
         :'flags' => :'Array<String>',
@@ -153,6 +157,12 @@ module ScrapeBadger
         self.published_utc = attributes[:'published_utc']
       else
         self.published_utc = nil
+      end
+
+      if attributes.key?(:'feature_mentions')
+        if (value = attributes[:'feature_mentions']).is_a?(Array)
+          self.feature_mentions = value
+        end
       end
 
       if attributes.key?(:'helpful_percent')
@@ -353,6 +363,7 @@ module ScrapeBadger
           body == o.body &&
           published_at == o.published_at &&
           published_utc == o.published_utc &&
+          feature_mentions == o.feature_mentions &&
           helpful_percent == o.helpful_percent &&
           unhelpful_percent == o.unhelpful_percent &&
           flags == o.flags &&
@@ -379,7 +390,7 @@ module ScrapeBadger
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [rating, body, published_at, published_utc, helpful_percent, unhelpful_percent, flags, translated_body, translated_pros, translated_cons, id, rating_percent, pros, cons, language, source, seller, helpful, unhelpful].hash
+      [rating, body, published_at, published_utc, feature_mentions, helpful_percent, unhelpful_percent, flags, translated_body, translated_pros, translated_cons, id, rating_percent, pros, cons, language, source, seller, helpful, unhelpful].hash
     end
 
     # Builds the object from hash

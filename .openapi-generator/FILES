@@ -22,6 +22,7 @@ docs/AllegroBreadcrumb.md
 docs/AllegroCategoryNode.md
 docs/AllegroDetail.md
 docs/AllegroFeature.md
+docs/AllegroFeatureMention.md
 docs/AllegroGalleryImage.md
 docs/AllegroItem.md
 docs/AllegroOpinion.md
@@ -31,6 +32,7 @@ docs/AllegroRatedOffer.md
 docs/AllegroRating.md
 docs/AllegroRatingBucket.md
 docs/AllegroRatings.md
+docs/AllegroRepresentativeOffer.md
 docs/AllegroReview.md
 docs/AllegroReviews.md
 docs/AllegroSellerSummary.md
@@ -380,6 +382,7 @@ lib/scrapebadger/models/allegro_breadcrumb.rb
 lib/scrapebadger/models/allegro_category_node.rb
 lib/scrapebadger/models/allegro_detail.rb
 lib/scrapebadger/models/allegro_feature.rb
+lib/scrapebadger/models/allegro_feature_mention.rb
 lib/scrapebadger/models/allegro_gallery_image.rb
 lib/scrapebadger/models/allegro_item.rb
 lib/scrapebadger/models/allegro_opinion.rb
@@ -389,6 +392,7 @@ lib/scrapebadger/models/allegro_rated_offer.rb
 lib/scrapebadger/models/allegro_rating.rb
 lib/scrapebadger/models/allegro_rating_bucket.rb
 lib/scrapebadger/models/allegro_ratings.rb
+lib/scrapebadger/models/allegro_representative_offer.rb
 lib/scrapebadger/models/allegro_review.rb
 lib/scrapebadger/models/allegro_reviews.rb
 lib/scrapebadger/models/allegro_seller_summary.rb
@@ -681,6 +685,7 @@ spec/models/ai_summary_spec.rb
 spec/models/allegro_breadcrumb_spec.rb
 spec/models/allegro_category_node_spec.rb
 spec/models/allegro_detail_spec.rb
+spec/models/allegro_feature_mention_spec.rb
 spec/models/allegro_feature_spec.rb
 spec/models/allegro_gallery_image_spec.rb
 spec/models/allegro_item_spec.rb
@@ -691,6 +696,7 @@ spec/models/allegro_rated_offer_spec.rb
 spec/models/allegro_rating_bucket_spec.rb
 spec/models/allegro_rating_spec.rb
 spec/models/allegro_ratings_spec.rb
+spec/models/allegro_representative_offer_spec.rb
 spec/models/allegro_review_spec.rb
 spec/models/allegro_reviews_spec.rb
 spec/models/allegro_seller_summary_spec.rb

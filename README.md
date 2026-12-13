@@ -183,6 +183,7 @@ Class | Method | HTTP request | Description
 *ScrapeBadger::AllegroApi* | [**allegro_get_offer**](docs/AllegroApi.md#allegro_get_offer) | **GET** /v1/allegro/offers/{offer_id} | Get offer
 *ScrapeBadger::AllegroApi* | [**allegro_get_product_offers**](docs/AllegroApi.md#allegro_get_product_offers) | **GET** /v1/allegro/products/{product}/offers | Get product offers
 *ScrapeBadger::AllegroApi* | [**allegro_get_product_reviews**](docs/AllegroApi.md#allegro_get_product_reviews) | **GET** /v1/allegro/offers/{offer_id}/reviews | Get product reviews
+*ScrapeBadger::AllegroApi* | [**allegro_get_representative_offer**](docs/AllegroApi.md#allegro_get_representative_offer) | **GET** /v1/allegro/products/{product_id}/representative-offer | Get representative offer
 *ScrapeBadger::AllegroApi* | [**allegro_get_seller_offers**](docs/AllegroApi.md#allegro_get_seller_offers) | **GET** /v1/allegro/sellers/{login}/offers | Get seller offers
 *ScrapeBadger::AllegroApi* | [**allegro_get_seller_shop**](docs/AllegroApi.md#allegro_get_seller_shop) | **GET** /v1/allegro/sellers/{login}/shop | Get seller shop
 *ScrapeBadger::AllegroApi* | [**allegro_get_seller_summary**](docs/AllegroApi.md#allegro_get_seller_summary) | **GET** /v1/allegro/sellers/{login}/summary | Get seller summary
@@ -839,6 +840,7 @@ Class | Method | HTTP request | Description
  - [ScrapeBadger::AllegroCategoryNode](docs/AllegroCategoryNode.md)
  - [ScrapeBadger::AllegroDetail](docs/AllegroDetail.md)
  - [ScrapeBadger::AllegroFeature](docs/AllegroFeature.md)
+ - [ScrapeBadger::AllegroFeatureMention](docs/AllegroFeatureMention.md)
  - [ScrapeBadger::AllegroGalleryImage](docs/AllegroGalleryImage.md)
  - [ScrapeBadger::AllegroItem](docs/AllegroItem.md)
  - [ScrapeBadger::AllegroOpinion](docs/AllegroOpinion.md)
@@ -848,6 +850,7 @@ Class | Method | HTTP request | Description
  - [ScrapeBadger::AllegroRating](docs/AllegroRating.md)
  - [ScrapeBadger::AllegroRatingBucket](docs/AllegroRatingBucket.md)
  - [ScrapeBadger::AllegroRatings](docs/AllegroRatings.md)
+ - [ScrapeBadger::AllegroRepresentativeOffer](docs/AllegroRepresentativeOffer.md)
  - [ScrapeBadger::AllegroReview](docs/AllegroReview.md)
  - [ScrapeBadger::AllegroReviews](docs/AllegroReviews.md)
  - [ScrapeBadger::AllegroSellerSummary](docs/AllegroSellerSummary.md)
