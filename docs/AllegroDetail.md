@@ -16,6 +16,14 @@
 | **rating** | **Float** |  |  |
 | **rating_count** | **Integer** |  |  |
 | **parameters** | **Hash&lt;String, Array&lt;String&gt;&gt;** |  |  |
+| **product_name** | **String** |  | [optional][default to &#39;&#39;] |
+| **seller_logo** | **String** |  | [optional][default to &#39;&#39;] |
+| **pharmacy** | **Boolean** |  | [optional] |
+| **auction** | **Boolean** |  | [optional] |
+| **category_id** | **String** |  | [optional][default to &#39;&#39;] |
+| **category_name** | **String** |  | [optional][default to &#39;&#39;] |
+| **shipping_country** | **String** |  | [optional][default to &#39;&#39;] |
+| **gallery** | [**Array&lt;AllegroGalleryImage&gt;**](AllegroGalleryImage.md) |  | [optional] |
 | **shipping_options** | [**Array&lt;AllegroShippingOption&gt;**](AllegroShippingOption.md) |  |  |
 | **return_policy_url** | **String** |  |  |
 | **return_policy_category** | **String** |  |  |
@@ -66,6 +74,14 @@ instance = ScrapeBadger::AllegroDetail.new(
   rating: null,
   rating_count: null,
   parameters: null,
+  product_name: null,
+  seller_logo: null,
+  pharmacy: null,
+  auction: null,
+  category_id: null,
+  category_name: null,
+  shipping_country: null,
+  gallery: null,
   shipping_options: null,
   return_policy_url: null,
   return_policy_category: null,

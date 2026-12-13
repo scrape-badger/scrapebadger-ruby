@@ -16,6 +16,13 @@
 | **rating** | **Float** |  |  |
 | **rating_count** | **Integer** |  |  |
 | **parameters** | **Hash&lt;String, Array&lt;String&gt;&gt;** |  |  |
+| **large_image** | **String** |  | [optional][default to &#39;&#39;] |
+| **bundle_label** | **String** |  | [optional][default to &#39;&#39;] |
+| **variants_label** | **String** |  | [optional][default to &#39;&#39;] |
+| **dispatch_labels** | **Array&lt;String&gt;** |  | [optional] |
+| **smart_labels** | **Array&lt;String&gt;** |  | [optional] |
+| **energy_label_icon** | **String** |  | [optional][default to &#39;&#39;] |
+| **promotion_emphasized** | **Boolean** |  | [optional] |
 | **product_name** | **String** |  |  |
 | **representative_offer_id** | **String** |  |  |
 | **product_url** | **String** |  |  |
@@ -66,6 +73,13 @@ instance = ScrapeBadger::AllegroItem.new(
   rating: null,
   rating_count: null,
   parameters: null,
+  large_image: null,
+  bundle_label: null,
+  variants_label: null,
+  dispatch_labels: null,
+  smart_labels: null,
+  energy_label_icon: null,
+  promotion_emphasized: null,
   product_name: null,
   representative_offer_id: null,
   product_url: null,

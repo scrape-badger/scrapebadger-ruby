@@ -19,8 +19,10 @@ docs/AirbnbApi.md
 docs/AliExpressApi.md
 docs/AllegroApi.md
 docs/AllegroBreadcrumb.md
+docs/AllegroCategoryNode.md
 docs/AllegroDetail.md
 docs/AllegroFeature.md
+docs/AllegroGalleryImage.md
 docs/AllegroItem.md
 docs/AllegroOpinion.md
 docs/AllegroOpinions.md
@@ -375,8 +377,10 @@ lib/scrapebadger/models/age.rb
 lib/scrapebadger/models/agent_trial_info.rb
 lib/scrapebadger/models/ai_summary.rb
 lib/scrapebadger/models/allegro_breadcrumb.rb
+lib/scrapebadger/models/allegro_category_node.rb
 lib/scrapebadger/models/allegro_detail.rb
 lib/scrapebadger/models/allegro_feature.rb
+lib/scrapebadger/models/allegro_gallery_image.rb
 lib/scrapebadger/models/allegro_item.rb
 lib/scrapebadger/models/allegro_opinion.rb
 lib/scrapebadger/models/allegro_opinions.rb
@@ -675,8 +679,10 @@ spec/models/age_spec.rb
 spec/models/agent_trial_info_spec.rb
 spec/models/ai_summary_spec.rb
 spec/models/allegro_breadcrumb_spec.rb
+spec/models/allegro_category_node_spec.rb
 spec/models/allegro_detail_spec.rb
 spec/models/allegro_feature_spec.rb
+spec/models/allegro_gallery_image_spec.rb
 spec/models/allegro_item_spec.rb
 spec/models/allegro_opinion_spec.rb
 spec/models/allegro_opinions_spec.rb

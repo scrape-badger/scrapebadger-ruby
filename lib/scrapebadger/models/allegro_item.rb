@@ -39,6 +39,20 @@ module ScrapeBadger
 
     attr_accessor :parameters
 
+    attr_accessor :large_image
+
+    attr_accessor :bundle_label
+
+    attr_accessor :variants_label
+
+    attr_accessor :dispatch_labels
+
+    attr_accessor :smart_labels
+
+    attr_accessor :energy_label_icon
+
+    attr_accessor :promotion_emphasized
+
     attr_accessor :product_name
 
     attr_accessor :representative_offer_id
@@ -116,6 +130,13 @@ module ScrapeBadger
         :'rating' => :'rating',
         :'rating_count' => :'rating_count',
         :'parameters' => :'parameters',
+        :'large_image' => :'large_image',
+        :'bundle_label' => :'bundle_label',
+        :'variants_label' => :'variants_label',
+        :'dispatch_labels' => :'dispatch_labels',
+        :'smart_labels' => :'smart_labels',
+        :'energy_label_icon' => :'energy_label_icon',
+        :'promotion_emphasized' => :'promotion_emphasized',
         :'product_name' => :'product_name',
         :'representative_offer_id' => :'representative_offer_id',
         :'product_url' => :'product_url',
@@ -170,6 +191,13 @@ module ScrapeBadger
         :'rating' => :'Float',
         :'rating_count' => :'Integer',
         :'parameters' => :'Hash<String, Array<String>>',
+        :'large_image' => :'String',
+        :'bundle_label' => :'String',
+        :'variants_label' => :'String',
+        :'dispatch_labels' => :'Array<String>',
+        :'smart_labels' => :'Array<String>',
+        :'energy_label_icon' => :'String',
+        :'promotion_emphasized' => :'Boolean',
         :'product_name' => :'String',
         :'representative_offer_id' => :'String',
         :'product_url' => :'String',
@@ -210,6 +238,7 @@ module ScrapeBadger
         :'super_seller',
         :'rating',
         :'rating_count',
+        :'promotion_emphasized',
         :'company',
         :'positive_feedback_percent',
         :'free_delivery',
@@ -309,6 +338,46 @@ module ScrapeBadger
         end
       else
         self.parameters = nil
+      end
+
+      if attributes.key?(:'large_image')
+        self.large_image = attributes[:'large_image']
+      else
+        self.large_image = ''
+      end
+
+      if attributes.key?(:'bundle_label')
+        self.bundle_label = attributes[:'bundle_label']
+      else
+        self.bundle_label = ''
+      end
+
+      if attributes.key?(:'variants_label')
+        self.variants_label = attributes[:'variants_label']
+      else
+        self.variants_label = ''
+      end
+
+      if attributes.key?(:'dispatch_labels')
+        if (value = attributes[:'dispatch_labels']).is_a?(Array)
+          self.dispatch_labels = value
+        end
+      end
+
+      if attributes.key?(:'smart_labels')
+        if (value = attributes[:'smart_labels']).is_a?(Array)
+          self.smart_labels = value
+        end
+      end
+
+      if attributes.key?(:'energy_label_icon')
+        self.energy_label_icon = attributes[:'energy_label_icon']
+      else
+        self.energy_label_icon = ''
+      end
+
+      if attributes.key?(:'promotion_emphasized')
+        self.promotion_emphasized = attributes[:'promotion_emphasized']
       end
 
       if attributes.key?(:'product_name')
@@ -693,6 +762,13 @@ module ScrapeBadger
           rating == o.rating &&
           rating_count == o.rating_count &&
           parameters == o.parameters &&
+          large_image == o.large_image &&
+          bundle_label == o.bundle_label &&
+          variants_label == o.variants_label &&
+          dispatch_labels == o.dispatch_labels &&
+          smart_labels == o.smart_labels &&
+          energy_label_icon == o.energy_label_icon &&
+          promotion_emphasized == o.promotion_emphasized &&
           product_name == o.product_name &&
           representative_offer_id == o.representative_offer_id &&
           product_url == o.product_url &&
@@ -735,7 +811,7 @@ module ScrapeBadger
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [offer_id, product_id, title, url, price, currency, seller, seller_id, super_seller, rating, rating_count, parameters, product_name, representative_offer_id, product_url, product_slug, seller_title, seller_brand, seller_logo, navigation_tree, unit_prices, badges, popularity_tooltip, position, images, company, seller_url, positive_feedback_percent, category_id, category_path, navigation_category_id, free_delivery, free_return, best_price_guarantee, featured, image, shipping, price_with_delivery, delivery, popularity, offer_count, sponsored, promoted].hash
+      [offer_id, product_id, title, url, price, currency, seller, seller_id, super_seller, rating, rating_count, parameters, large_image, bundle_label, variants_label, dispatch_labels, smart_labels, energy_label_icon, promotion_emphasized, product_name, representative_offer_id, product_url, product_slug, seller_title, seller_brand, seller_logo, navigation_tree, unit_prices, badges, popularity_tooltip, position, images, company, seller_url, positive_feedback_percent, category_id, category_path, navigation_category_id, free_delivery, free_return, best_price_guarantee, featured, image, shipping, price_with_delivery, delivery, popularity, offer_count, sponsored, promoted].hash
     end
 
     # Builds the object from hash

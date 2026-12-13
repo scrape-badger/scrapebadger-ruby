@@ -15,6 +15,12 @@ require 'time'
 
 module ScrapeBadger
   class AllegroSuggestion
+    attr_accessor :completion_text
+
+    attr_accessor :image_size
+
+    attr_accessor :image_aspect
+
     attr_accessor :group_type
 
     attr_accessor :display_type
@@ -32,6 +38,9 @@ module ScrapeBadger
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
+        :'completion_text' => :'completion_text',
+        :'image_size' => :'image_size',
+        :'image_aspect' => :'image_aspect',
         :'group_type' => :'group_type',
         :'display_type' => :'display_type',
         :'query' => :'query',
@@ -50,6 +59,9 @@ module ScrapeBadger
     # Attribute type mapping.
     def self.openapi_types
       {
+        :'completion_text' => :'String',
+        :'image_size' => :'String',
+        :'image_aspect' => :'Float',
         :'group_type' => :'String',
         :'display_type' => :'String',
         :'query' => :'String',
@@ -63,6 +75,7 @@ module ScrapeBadger
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'image_aspect',
       ])
     end
 
@@ -80,6 +93,22 @@ module ScrapeBadger
         end
         h[k.to_sym] = v
       }
+
+      if attributes.key?(:'completion_text')
+        self.completion_text = attributes[:'completion_text']
+      else
+        self.completion_text = ''
+      end
+
+      if attributes.key?(:'image_size')
+        self.image_size = attributes[:'image_size']
+      else
+        self.image_size = ''
+      end
+
+      if attributes.key?(:'image_aspect')
+        self.image_aspect = attributes[:'image_aspect']
+      end
 
       if attributes.key?(:'group_type')
         self.group_type = attributes[:'group_type']
@@ -179,6 +208,9 @@ module ScrapeBadger
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          completion_text == o.completion_text &&
+          image_size == o.image_size &&
+          image_aspect == o.image_aspect &&
           group_type == o.group_type &&
           display_type == o.display_type &&
           query == o.query &&
@@ -197,7 +229,7 @@ module ScrapeBadger
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [group_type, display_type, query, label, image, type, url].hash
+      [completion_text, image_size, image_aspect, group_type, display_type, query, label, image, type, url].hash
     end
 
     # Builds the object from hash

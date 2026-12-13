@@ -27,6 +27,12 @@ describe ScrapeBadger::AllegroPage do
     end
   end
 
+  describe 'test attribute "suggested_category_path"' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
   describe 'test attribute "search_phrase"' do
     it 'should work' do
       # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/

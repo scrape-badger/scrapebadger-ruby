@@ -4,6 +4,9 @@
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
+| **completion_text** | **String** |  | [optional][default to &#39;&#39;] |
+| **image_size** | **String** |  | [optional][default to &#39;&#39;] |
+| **image_aspect** | **Float** |  | [optional] |
 | **group_type** | **String** |  |  |
 | **display_type** | **String** |  |  |
 | **query** | **String** |  |  |
@@ -18,6 +21,9 @@
 require 'scrapebadger'
 
 instance = ScrapeBadger::AllegroSuggestion.new(
+  completion_text: null,
+  image_size: null,
+  image_aspect: null,
   group_type: null,
   display_type: null,
   query: null,

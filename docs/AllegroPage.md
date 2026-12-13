@@ -4,6 +4,7 @@
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
+| **suggested_category_path** | [**Array&lt;AllegroCategoryNode&gt;**](AllegroCategoryNode.md) | Localized suggested category hierarchy, from root to leaf. | [optional] |
 | **search_phrase** | **String** |  |  |
 | **order** | **String** |  |  |
 | **available_count** | **Integer** |  |  |
@@ -24,6 +25,7 @@
 require 'scrapebadger'
 
 instance = ScrapeBadger::AllegroPage.new(
+  suggested_category_path: null,
   search_phrase: null,
   order: null,
   available_count: null,

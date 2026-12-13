@@ -15,6 +15,9 @@ require 'time'
 
 module ScrapeBadger
   class AllegroPage
+    # Localized suggested category hierarchy, from root to leaf.
+    attr_accessor :suggested_category_path
+
     attr_accessor :search_phrase
 
     attr_accessor :order
@@ -44,6 +47,7 @@ module ScrapeBadger
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
+        :'suggested_category_path' => :'suggested_category_path',
         :'search_phrase' => :'search_phrase',
         :'order' => :'order',
         :'available_count' => :'available_count',
@@ -68,6 +72,7 @@ module ScrapeBadger
     # Attribute type mapping.
     def self.openapi_types
       {
+        :'suggested_category_path' => :'Array<AllegroCategoryNode>',
         :'search_phrase' => :'String',
         :'order' => :'String',
         :'available_count' => :'Integer',
@@ -110,6 +115,12 @@ module ScrapeBadger
         end
         h[k.to_sym] = v
       }
+
+      if attributes.key?(:'suggested_category_path')
+        if (value = attributes[:'suggested_category_path']).is_a?(Array)
+          self.suggested_category_path = value
+        end
+      end
 
       if attributes.key?(:'search_phrase')
         self.search_phrase = attributes[:'search_phrase']
@@ -247,6 +258,7 @@ module ScrapeBadger
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          suggested_category_path == o.suggested_category_path &&
           search_phrase == o.search_phrase &&
           order == o.order &&
           available_count == o.available_count &&
@@ -271,7 +283,7 @@ module ScrapeBadger
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [search_phrase, order, available_count, products_count, applied_filters_count, products_listing, result_set_too_large, market, page, total_results, total_pages, next_page, items].hash
+      [suggested_category_path, search_phrase, order, available_count, products_count, applied_filters_count, products_listing, result_set_too_large, market, page, total_results, total_pages, next_page, items].hash
     end
 
     # Builds the object from hash

@@ -23,6 +23,10 @@ module ScrapeBadger
 
     attr_accessor :published_utc
 
+    attr_accessor :helpful_percent
+
+    attr_accessor :unhelpful_percent
+
     attr_accessor :flags
 
     attr_accessor :translated_body
@@ -56,6 +60,8 @@ module ScrapeBadger
         :'body' => :'body',
         :'published_at' => :'published_at',
         :'published_utc' => :'published_utc',
+        :'helpful_percent' => :'helpful_percent',
+        :'unhelpful_percent' => :'unhelpful_percent',
         :'flags' => :'flags',
         :'translated_body' => :'translated_body',
         :'translated_pros' => :'translated_pros',
@@ -84,6 +90,8 @@ module ScrapeBadger
         :'body' => :'String',
         :'published_at' => :'String',
         :'published_utc' => :'Float',
+        :'helpful_percent' => :'Float',
+        :'unhelpful_percent' => :'Float',
         :'flags' => :'Array<String>',
         :'translated_body' => :'String',
         :'translated_pros' => :'String',
@@ -103,6 +111,8 @@ module ScrapeBadger
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'helpful_percent',
+        :'unhelpful_percent',
       ])
     end
 
@@ -143,6 +153,14 @@ module ScrapeBadger
         self.published_utc = attributes[:'published_utc']
       else
         self.published_utc = nil
+      end
+
+      if attributes.key?(:'helpful_percent')
+        self.helpful_percent = attributes[:'helpful_percent']
+      end
+
+      if attributes.key?(:'unhelpful_percent')
+        self.unhelpful_percent = attributes[:'unhelpful_percent']
       end
 
       if attributes.key?(:'flags')
@@ -335,6 +353,8 @@ module ScrapeBadger
           body == o.body &&
           published_at == o.published_at &&
           published_utc == o.published_utc &&
+          helpful_percent == o.helpful_percent &&
+          unhelpful_percent == o.unhelpful_percent &&
           flags == o.flags &&
           translated_body == o.translated_body &&
           translated_pros == o.translated_pros &&
@@ -359,7 +379,7 @@ module ScrapeBadger
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [rating, body, published_at, published_utc, flags, translated_body, translated_pros, translated_cons, id, rating_percent, pros, cons, language, source, seller, helpful, unhelpful].hash
+      [rating, body, published_at, published_utc, helpful_percent, unhelpful_percent, flags, translated_body, translated_pros, translated_cons, id, rating_percent, pros, cons, language, source, seller, helpful, unhelpful].hash
     end
 
     # Builds the object from hash

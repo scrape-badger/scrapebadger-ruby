@@ -39,6 +39,22 @@ module ScrapeBadger
 
     attr_accessor :parameters
 
+    attr_accessor :product_name
+
+    attr_accessor :seller_logo
+
+    attr_accessor :pharmacy
+
+    attr_accessor :auction
+
+    attr_accessor :category_id
+
+    attr_accessor :category_name
+
+    attr_accessor :shipping_country
+
+    attr_accessor :gallery
+
     attr_accessor :shipping_options
 
     attr_accessor :return_policy_url
@@ -116,6 +132,14 @@ module ScrapeBadger
         :'rating' => :'rating',
         :'rating_count' => :'rating_count',
         :'parameters' => :'parameters',
+        :'product_name' => :'product_name',
+        :'seller_logo' => :'seller_logo',
+        :'pharmacy' => :'pharmacy',
+        :'auction' => :'auction',
+        :'category_id' => :'category_id',
+        :'category_name' => :'category_name',
+        :'shipping_country' => :'shipping_country',
+        :'gallery' => :'gallery',
         :'shipping_options' => :'shipping_options',
         :'return_policy_url' => :'return_policy_url',
         :'return_policy_category' => :'return_policy_category',
@@ -170,6 +194,14 @@ module ScrapeBadger
         :'rating' => :'Float',
         :'rating_count' => :'Integer',
         :'parameters' => :'Hash<String, Array<String>>',
+        :'product_name' => :'String',
+        :'seller_logo' => :'String',
+        :'pharmacy' => :'Boolean',
+        :'auction' => :'Boolean',
+        :'category_id' => :'String',
+        :'category_name' => :'String',
+        :'shipping_country' => :'String',
+        :'gallery' => :'Array<AllegroGalleryImage>',
         :'shipping_options' => :'Array<AllegroShippingOption>',
         :'return_policy_url' => :'String',
         :'return_policy_category' => :'String',
@@ -210,6 +242,8 @@ module ScrapeBadger
         :'super_seller',
         :'rating',
         :'rating_count',
+        :'pharmacy',
+        :'auction',
         :'stock_hidden',
         :'purchase_limit',
         :'verified_international_seller',
@@ -308,6 +342,50 @@ module ScrapeBadger
         end
       else
         self.parameters = nil
+      end
+
+      if attributes.key?(:'product_name')
+        self.product_name = attributes[:'product_name']
+      else
+        self.product_name = ''
+      end
+
+      if attributes.key?(:'seller_logo')
+        self.seller_logo = attributes[:'seller_logo']
+      else
+        self.seller_logo = ''
+      end
+
+      if attributes.key?(:'pharmacy')
+        self.pharmacy = attributes[:'pharmacy']
+      end
+
+      if attributes.key?(:'auction')
+        self.auction = attributes[:'auction']
+      end
+
+      if attributes.key?(:'category_id')
+        self.category_id = attributes[:'category_id']
+      else
+        self.category_id = ''
+      end
+
+      if attributes.key?(:'category_name')
+        self.category_name = attributes[:'category_name']
+      else
+        self.category_name = ''
+      end
+
+      if attributes.key?(:'shipping_country')
+        self.shipping_country = attributes[:'shipping_country']
+      else
+        self.shipping_country = ''
+      end
+
+      if attributes.key?(:'gallery')
+        if (value = attributes[:'gallery']).is_a?(Array)
+          self.gallery = value
+        end
       end
 
       if attributes.key?(:'shipping_options')
@@ -703,6 +781,14 @@ module ScrapeBadger
           rating == o.rating &&
           rating_count == o.rating_count &&
           parameters == o.parameters &&
+          product_name == o.product_name &&
+          seller_logo == o.seller_logo &&
+          pharmacy == o.pharmacy &&
+          auction == o.auction &&
+          category_id == o.category_id &&
+          category_name == o.category_name &&
+          shipping_country == o.shipping_country &&
+          gallery == o.gallery &&
           shipping_options == o.shipping_options &&
           return_policy_url == o.return_policy_url &&
           return_policy_category == o.return_policy_category &&
@@ -745,7 +831,7 @@ module ScrapeBadger
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [offer_id, product_id, title, url, price, currency, seller, seller_id, super_seller, rating, rating_count, parameters, shipping_options, return_policy_url, return_policy_category, return_methods, popularity, popularity_tooltip, stock_label, stock_type, stock_hidden, purchase_limit, verified_international_seller, rating_label, review_count, deleted_rating_count, rating_distribution, features, breadcrumbs, delivery_cost_label, seller_url, private_seller, market, gtin, brand, description, images, condition, availability, stock, return_days, seller_rating, reviews].hash
+      [offer_id, product_id, title, url, price, currency, seller, seller_id, super_seller, rating, rating_count, parameters, product_name, seller_logo, pharmacy, auction, category_id, category_name, shipping_country, gallery, shipping_options, return_policy_url, return_policy_category, return_methods, popularity, popularity_tooltip, stock_label, stock_type, stock_hidden, purchase_limit, verified_international_seller, rating_label, review_count, deleted_rating_count, rating_distribution, features, breadcrumbs, delivery_cost_label, seller_url, private_seller, market, gtin, brand, description, images, condition, availability, stock, return_days, seller_rating, reviews].hash
     end
 
     # Builds the object from hash

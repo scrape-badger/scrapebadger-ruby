@@ -8,6 +8,8 @@
 | **body** | **String** |  |  |
 | **published_at** | **String** |  |  |
 | **published_utc** | **Float** |  |  |
+| **helpful_percent** | **Float** |  | [optional] |
+| **unhelpful_percent** | **Float** |  | [optional] |
 | **flags** | **Array&lt;String&gt;** |  |  |
 | **translated_body** | **String** |  |  |
 | **translated_pros** | **String** |  |  |
@@ -32,6 +34,8 @@ instance = ScrapeBadger::AllegroOpinion.new(
   body: null,
   published_at: null,
   published_utc: null,
+  helpful_percent: null,
+  unhelpful_percent: null,
   flags: null,
   translated_body: null,
   translated_pros: null,
