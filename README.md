@@ -179,6 +179,17 @@ Class | Method | HTTP request | Description
 *ScrapeBadger::AliExpressApi* | [**aliexpress_get_store_products**](docs/AliExpressApi.md#aliexpress_get_store_products) | **GET** /v1/aliexpress/stores/{store_id}/products | Get store products
 *ScrapeBadger::AliExpressApi* | [**aliexpress_get_store_profile**](docs/AliExpressApi.md#aliexpress_get_store_profile) | **GET** /v1/aliexpress/stores/{store_id} | Get store profile
 *ScrapeBadger::AliExpressApi* | [**aliexpress_search_products**](docs/AliExpressApi.md#aliexpress_search_products) | **GET** /v1/aliexpress/search | Search products
+*ScrapeBadger::AllegroApi* | [**allegro_browse_category**](docs/AllegroApi.md#allegro_browse_category) | **GET** /v1/allegro/categories/{category} | Browse category
+*ScrapeBadger::AllegroApi* | [**allegro_get_offer**](docs/AllegroApi.md#allegro_get_offer) | **GET** /v1/allegro/offers/{offer_id} | Get offer
+*ScrapeBadger::AllegroApi* | [**allegro_get_product_offers**](docs/AllegroApi.md#allegro_get_product_offers) | **GET** /v1/allegro/products/{product}/offers | Get product offers
+*ScrapeBadger::AllegroApi* | [**allegro_get_product_reviews**](docs/AllegroApi.md#allegro_get_product_reviews) | **GET** /v1/allegro/offers/{offer_id}/reviews | Get product reviews
+*ScrapeBadger::AllegroApi* | [**allegro_get_seller_offers**](docs/AllegroApi.md#allegro_get_seller_offers) | **GET** /v1/allegro/sellers/{login}/offers | Get seller offers
+*ScrapeBadger::AllegroApi* | [**allegro_get_seller_shop**](docs/AllegroApi.md#allegro_get_seller_shop) | **GET** /v1/allegro/sellers/{login}/shop | Get seller shop
+*ScrapeBadger::AllegroApi* | [**allegro_get_seller_summary**](docs/AllegroApi.md#allegro_get_seller_summary) | **GET** /v1/allegro/sellers/{login}/summary | Get seller summary
+*ScrapeBadger::AllegroApi* | [**allegro_get_suggestions**](docs/AllegroApi.md#allegro_get_suggestions) | **GET** /v1/allegro/suggestions | Get suggestions
+*ScrapeBadger::AllegroApi* | [**allegro_list_product_reviews**](docs/AllegroApi.md#allegro_list_product_reviews) | **GET** /v1/allegro/products/{product_id}/reviews | List product reviews
+*ScrapeBadger::AllegroApi* | [**allegro_list_seller_ratings**](docs/AllegroApi.md#allegro_list_seller_ratings) | **GET** /v1/allegro/sellers/{seller_id}/ratings | List seller ratings
+*ScrapeBadger::AllegroApi* | [**allegro_search_offers**](docs/AllegroApi.md#allegro_search_offers) | **GET** /v1/allegro/search | Search offers
 *ScrapeBadger::AmazonApi* | [**amazon_amazon_scraper_health_check**](docs/AmazonApi.md#amazon_amazon_scraper_health_check) | **GET** /v1/amazon/health | Amazon scraper health check
 *ScrapeBadger::AmazonApi* | [**amazon_amazon_scraper_health_check_head**](docs/AmazonApi.md#amazon_amazon_scraper_health_check_head) | **HEAD** /v1/amazon/health | Amazon scraper health check
 *ScrapeBadger::AmazonApi* | [**amazon_bestsellers_by_category**](docs/AmazonApi.md#amazon_bestsellers_by_category) | **GET** /v1/amazon/bestsellers | Bestsellers by category
@@ -824,6 +835,25 @@ Class | Method | HTTP request | Description
  - [ScrapeBadger::Address](docs/Address.md)
  - [ScrapeBadger::Age](docs/Age.md)
  - [ScrapeBadger::AgentTrialInfo](docs/AgentTrialInfo.md)
+ - [ScrapeBadger::AllegroBreadcrumb](docs/AllegroBreadcrumb.md)
+ - [ScrapeBadger::AllegroDetail](docs/AllegroDetail.md)
+ - [ScrapeBadger::AllegroFeature](docs/AllegroFeature.md)
+ - [ScrapeBadger::AllegroItem](docs/AllegroItem.md)
+ - [ScrapeBadger::AllegroOpinion](docs/AllegroOpinion.md)
+ - [ScrapeBadger::AllegroOpinions](docs/AllegroOpinions.md)
+ - [ScrapeBadger::AllegroPage](docs/AllegroPage.md)
+ - [ScrapeBadger::AllegroRatedOffer](docs/AllegroRatedOffer.md)
+ - [ScrapeBadger::AllegroRating](docs/AllegroRating.md)
+ - [ScrapeBadger::AllegroRatingBucket](docs/AllegroRatingBucket.md)
+ - [ScrapeBadger::AllegroRatings](docs/AllegroRatings.md)
+ - [ScrapeBadger::AllegroReview](docs/AllegroReview.md)
+ - [ScrapeBadger::AllegroReviews](docs/AllegroReviews.md)
+ - [ScrapeBadger::AllegroSellerSummary](docs/AllegroSellerSummary.md)
+ - [ScrapeBadger::AllegroShippingOption](docs/AllegroShippingOption.md)
+ - [ScrapeBadger::AllegroShop](docs/AllegroShop.md)
+ - [ScrapeBadger::AllegroShopTab](docs/AllegroShopTab.md)
+ - [ScrapeBadger::AllegroSuggestion](docs/AllegroSuggestion.md)
+ - [ScrapeBadger::AllegroSuggestions](docs/AllegroSuggestions.md)
  - [ScrapeBadger::AppliedFilters](docs/AppliedFilters.md)
  - [ScrapeBadger::Article](docs/Article.md)
  - [ScrapeBadger::AsyncAccepted](docs/AsyncAccepted.md)
