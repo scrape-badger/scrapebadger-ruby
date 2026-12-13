@@ -764,7 +764,7 @@ module ScrapeBadger
     end
 
     # Read Vinted mobile data
-    # Read catalog, listing, seller, review, sold-comparable, pricing, reference, shipping-reference, homepage or help data. No Vinted account is required. Read-only: only the listed operations run. Returns operation, market, and Vinted's own JSON under data. One credit. Sold comparable prices are not guaranteed final negotiated sale prices.
+    # Read catalog, listing, seller, review, reference, shipping-reference, homepage or help data. No Vinted account is required. Read-only: only the listed operations run. Returns operation, market, and Vinted's own JSON under data. One credit.
     # @param operation [String] 
     # @param vinted_mobile_read_request [VintedMobileReadRequest] 
     # @param [Hash] opts the optional parameters
@@ -782,7 +782,7 @@ module ScrapeBadger
     end
 
     # Read Vinted mobile data
-    # Read catalog, listing, seller, review, sold-comparable, pricing, reference, shipping-reference, homepage or help data. No Vinted account is required. Read-only: only the listed operations run. Returns operation, market, and Vinted&#39;s own JSON under data. One credit. Sold comparable prices are not guaranteed final negotiated sale prices.
+    # Read catalog, listing, seller, review, reference, shipping-reference, homepage or help data. No Vinted account is required. Read-only: only the listed operations run. Returns operation, market, and Vinted&#39;s own JSON under data. One credit.
     # @param operation [String] 
     # @param vinted_mobile_read_request [VintedMobileReadRequest] 
     # @param [Hash] opts the optional parameters
