@@ -39,6 +39,64 @@ module ScrapeBadger
 
     attr_accessor :parameters
 
+    attr_accessor :offer_status
+
+    attr_accessor :original_title
+
+    attr_accessor :buy_now
+
+    attr_accessor :buyer_count
+
+    attr_accessor :offer_count
+
+    attr_accessor :product_offers_url
+
+    attr_accessor :dispatch_country
+
+    attr_accessor :dispatch_country_name
+
+    attr_accessor :foreign_dispatch
+
+    attr_accessor :handling_time_label
+
+    attr_accessor :cheapest_delivery_price
+
+    attr_accessor :price_with_delivery_label
+
+    attr_accessor :warranty_period_label
+
+    attr_accessor :warranty_type_label
+
+    attr_accessor :implied_warranty_period_label
+
+    attr_accessor :business_implied_warranty_period_label
+
+    attr_accessor :withdrawal_period_label
+
+    attr_accessor :return_cost_label
+
+    attr_accessor :seller_company_verified
+
+    attr_accessor :seller_positive_count_last_year
+
+    attr_accessor :seller_negative_count_last_year
+
+    attr_accessor :seller_positive_percent_last_year
+
+    attr_accessor :seller_negative_percent_last_year
+
+    attr_accessor :started_at
+
+    attr_accessor :started_utc
+
+    attr_accessor :ending_at
+
+    attr_accessor :ending_utc
+
+    attr_accessor :ended_at
+
+    attr_accessor :ended_utc
+
     attr_accessor :product_name
 
     attr_accessor :seller_logo
@@ -132,6 +190,35 @@ module ScrapeBadger
         :'rating' => :'rating',
         :'rating_count' => :'rating_count',
         :'parameters' => :'parameters',
+        :'offer_status' => :'offer_status',
+        :'original_title' => :'original_title',
+        :'buy_now' => :'buy_now',
+        :'buyer_count' => :'buyer_count',
+        :'offer_count' => :'offer_count',
+        :'product_offers_url' => :'product_offers_url',
+        :'dispatch_country' => :'dispatch_country',
+        :'dispatch_country_name' => :'dispatch_country_name',
+        :'foreign_dispatch' => :'foreign_dispatch',
+        :'handling_time_label' => :'handling_time_label',
+        :'cheapest_delivery_price' => :'cheapest_delivery_price',
+        :'price_with_delivery_label' => :'price_with_delivery_label',
+        :'warranty_period_label' => :'warranty_period_label',
+        :'warranty_type_label' => :'warranty_type_label',
+        :'implied_warranty_period_label' => :'implied_warranty_period_label',
+        :'business_implied_warranty_period_label' => :'business_implied_warranty_period_label',
+        :'withdrawal_period_label' => :'withdrawal_period_label',
+        :'return_cost_label' => :'return_cost_label',
+        :'seller_company_verified' => :'seller_company_verified',
+        :'seller_positive_count_last_year' => :'seller_positive_count_last_year',
+        :'seller_negative_count_last_year' => :'seller_negative_count_last_year',
+        :'seller_positive_percent_last_year' => :'seller_positive_percent_last_year',
+        :'seller_negative_percent_last_year' => :'seller_negative_percent_last_year',
+        :'started_at' => :'started_at',
+        :'started_utc' => :'started_utc',
+        :'ending_at' => :'ending_at',
+        :'ending_utc' => :'ending_utc',
+        :'ended_at' => :'ended_at',
+        :'ended_utc' => :'ended_utc',
         :'product_name' => :'product_name',
         :'seller_logo' => :'seller_logo',
         :'pharmacy' => :'pharmacy',
@@ -194,6 +281,35 @@ module ScrapeBadger
         :'rating' => :'Float',
         :'rating_count' => :'Integer',
         :'parameters' => :'Hash<String, Array<String>>',
+        :'offer_status' => :'String',
+        :'original_title' => :'String',
+        :'buy_now' => :'Boolean',
+        :'buyer_count' => :'Integer',
+        :'offer_count' => :'Integer',
+        :'product_offers_url' => :'String',
+        :'dispatch_country' => :'String',
+        :'dispatch_country_name' => :'String',
+        :'foreign_dispatch' => :'Boolean',
+        :'handling_time_label' => :'String',
+        :'cheapest_delivery_price' => :'String',
+        :'price_with_delivery_label' => :'String',
+        :'warranty_period_label' => :'String',
+        :'warranty_type_label' => :'String',
+        :'implied_warranty_period_label' => :'String',
+        :'business_implied_warranty_period_label' => :'String',
+        :'withdrawal_period_label' => :'String',
+        :'return_cost_label' => :'String',
+        :'seller_company_verified' => :'Boolean',
+        :'seller_positive_count_last_year' => :'Integer',
+        :'seller_negative_count_last_year' => :'Integer',
+        :'seller_positive_percent_last_year' => :'Float',
+        :'seller_negative_percent_last_year' => :'Float',
+        :'started_at' => :'String',
+        :'started_utc' => :'Float',
+        :'ending_at' => :'String',
+        :'ending_utc' => :'Float',
+        :'ended_at' => :'String',
+        :'ended_utc' => :'Float',
         :'product_name' => :'String',
         :'seller_logo' => :'String',
         :'pharmacy' => :'Boolean',
@@ -242,6 +358,22 @@ module ScrapeBadger
         :'super_seller',
         :'rating',
         :'rating_count',
+        :'buy_now',
+        :'buyer_count',
+        :'offer_count',
+        :'foreign_dispatch',
+        :'cheapest_delivery_price',
+        :'seller_company_verified',
+        :'seller_positive_count_last_year',
+        :'seller_negative_count_last_year',
+        :'seller_positive_percent_last_year',
+        :'seller_negative_percent_last_year',
+        :'started_at',
+        :'started_utc',
+        :'ending_at',
+        :'ending_utc',
+        :'ended_at',
+        :'ended_utc',
         :'pharmacy',
         :'auction',
         :'stock_hidden',
@@ -342,6 +474,148 @@ module ScrapeBadger
         end
       else
         self.parameters = nil
+      end
+
+      if attributes.key?(:'offer_status')
+        self.offer_status = attributes[:'offer_status']
+      else
+        self.offer_status = ''
+      end
+
+      if attributes.key?(:'original_title')
+        self.original_title = attributes[:'original_title']
+      else
+        self.original_title = ''
+      end
+
+      if attributes.key?(:'buy_now')
+        self.buy_now = attributes[:'buy_now']
+      end
+
+      if attributes.key?(:'buyer_count')
+        self.buyer_count = attributes[:'buyer_count']
+      end
+
+      if attributes.key?(:'offer_count')
+        self.offer_count = attributes[:'offer_count']
+      end
+
+      if attributes.key?(:'product_offers_url')
+        self.product_offers_url = attributes[:'product_offers_url']
+      else
+        self.product_offers_url = ''
+      end
+
+      if attributes.key?(:'dispatch_country')
+        self.dispatch_country = attributes[:'dispatch_country']
+      else
+        self.dispatch_country = ''
+      end
+
+      if attributes.key?(:'dispatch_country_name')
+        self.dispatch_country_name = attributes[:'dispatch_country_name']
+      else
+        self.dispatch_country_name = ''
+      end
+
+      if attributes.key?(:'foreign_dispatch')
+        self.foreign_dispatch = attributes[:'foreign_dispatch']
+      end
+
+      if attributes.key?(:'handling_time_label')
+        self.handling_time_label = attributes[:'handling_time_label']
+      else
+        self.handling_time_label = ''
+      end
+
+      if attributes.key?(:'cheapest_delivery_price')
+        self.cheapest_delivery_price = attributes[:'cheapest_delivery_price']
+      end
+
+      if attributes.key?(:'price_with_delivery_label')
+        self.price_with_delivery_label = attributes[:'price_with_delivery_label']
+      else
+        self.price_with_delivery_label = ''
+      end
+
+      if attributes.key?(:'warranty_period_label')
+        self.warranty_period_label = attributes[:'warranty_period_label']
+      else
+        self.warranty_period_label = ''
+      end
+
+      if attributes.key?(:'warranty_type_label')
+        self.warranty_type_label = attributes[:'warranty_type_label']
+      else
+        self.warranty_type_label = ''
+      end
+
+      if attributes.key?(:'implied_warranty_period_label')
+        self.implied_warranty_period_label = attributes[:'implied_warranty_period_label']
+      else
+        self.implied_warranty_period_label = ''
+      end
+
+      if attributes.key?(:'business_implied_warranty_period_label')
+        self.business_implied_warranty_period_label = attributes[:'business_implied_warranty_period_label']
+      else
+        self.business_implied_warranty_period_label = ''
+      end
+
+      if attributes.key?(:'withdrawal_period_label')
+        self.withdrawal_period_label = attributes[:'withdrawal_period_label']
+      else
+        self.withdrawal_period_label = ''
+      end
+
+      if attributes.key?(:'return_cost_label')
+        self.return_cost_label = attributes[:'return_cost_label']
+      else
+        self.return_cost_label = ''
+      end
+
+      if attributes.key?(:'seller_company_verified')
+        self.seller_company_verified = attributes[:'seller_company_verified']
+      end
+
+      if attributes.key?(:'seller_positive_count_last_year')
+        self.seller_positive_count_last_year = attributes[:'seller_positive_count_last_year']
+      end
+
+      if attributes.key?(:'seller_negative_count_last_year')
+        self.seller_negative_count_last_year = attributes[:'seller_negative_count_last_year']
+      end
+
+      if attributes.key?(:'seller_positive_percent_last_year')
+        self.seller_positive_percent_last_year = attributes[:'seller_positive_percent_last_year']
+      end
+
+      if attributes.key?(:'seller_negative_percent_last_year')
+        self.seller_negative_percent_last_year = attributes[:'seller_negative_percent_last_year']
+      end
+
+      if attributes.key?(:'started_at')
+        self.started_at = attributes[:'started_at']
+      end
+
+      if attributes.key?(:'started_utc')
+        self.started_utc = attributes[:'started_utc']
+      end
+
+      if attributes.key?(:'ending_at')
+        self.ending_at = attributes[:'ending_at']
+      end
+
+      if attributes.key?(:'ending_utc')
+        self.ending_utc = attributes[:'ending_utc']
+      end
+
+      if attributes.key?(:'ended_at')
+        self.ended_at = attributes[:'ended_at']
+      end
+
+      if attributes.key?(:'ended_utc')
+        self.ended_utc = attributes[:'ended_utc']
       end
 
       if attributes.key?(:'product_name')
@@ -781,6 +1055,35 @@ module ScrapeBadger
           rating == o.rating &&
           rating_count == o.rating_count &&
           parameters == o.parameters &&
+          offer_status == o.offer_status &&
+          original_title == o.original_title &&
+          buy_now == o.buy_now &&
+          buyer_count == o.buyer_count &&
+          offer_count == o.offer_count &&
+          product_offers_url == o.product_offers_url &&
+          dispatch_country == o.dispatch_country &&
+          dispatch_country_name == o.dispatch_country_name &&
+          foreign_dispatch == o.foreign_dispatch &&
+          handling_time_label == o.handling_time_label &&
+          cheapest_delivery_price == o.cheapest_delivery_price &&
+          price_with_delivery_label == o.price_with_delivery_label &&
+          warranty_period_label == o.warranty_period_label &&
+          warranty_type_label == o.warranty_type_label &&
+          implied_warranty_period_label == o.implied_warranty_period_label &&
+          business_implied_warranty_period_label == o.business_implied_warranty_period_label &&
+          withdrawal_period_label == o.withdrawal_period_label &&
+          return_cost_label == o.return_cost_label &&
+          seller_company_verified == o.seller_company_verified &&
+          seller_positive_count_last_year == o.seller_positive_count_last_year &&
+          seller_negative_count_last_year == o.seller_negative_count_last_year &&
+          seller_positive_percent_last_year == o.seller_positive_percent_last_year &&
+          seller_negative_percent_last_year == o.seller_negative_percent_last_year &&
+          started_at == o.started_at &&
+          started_utc == o.started_utc &&
+          ending_at == o.ending_at &&
+          ending_utc == o.ending_utc &&
+          ended_at == o.ended_at &&
+          ended_utc == o.ended_utc &&
           product_name == o.product_name &&
           seller_logo == o.seller_logo &&
           pharmacy == o.pharmacy &&
@@ -831,7 +1134,7 @@ module ScrapeBadger
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [offer_id, product_id, title, url, price, currency, seller, seller_id, super_seller, rating, rating_count, parameters, product_name, seller_logo, pharmacy, auction, category_id, category_name, shipping_country, gallery, shipping_options, return_policy_url, return_policy_category, return_methods, popularity, popularity_tooltip, stock_label, stock_type, stock_hidden, purchase_limit, verified_international_seller, rating_label, review_count, deleted_rating_count, rating_distribution, features, breadcrumbs, delivery_cost_label, seller_url, private_seller, market, gtin, brand, description, images, condition, availability, stock, return_days, seller_rating, reviews].hash
+      [offer_id, product_id, title, url, price, currency, seller, seller_id, super_seller, rating, rating_count, parameters, offer_status, original_title, buy_now, buyer_count, offer_count, product_offers_url, dispatch_country, dispatch_country_name, foreign_dispatch, handling_time_label, cheapest_delivery_price, price_with_delivery_label, warranty_period_label, warranty_type_label, implied_warranty_period_label, business_implied_warranty_period_label, withdrawal_period_label, return_cost_label, seller_company_verified, seller_positive_count_last_year, seller_negative_count_last_year, seller_positive_percent_last_year, seller_negative_percent_last_year, started_at, started_utc, ending_at, ending_utc, ended_at, ended_utc, product_name, seller_logo, pharmacy, auction, category_id, category_name, shipping_country, gallery, shipping_options, return_policy_url, return_policy_category, return_methods, popularity, popularity_tooltip, stock_label, stock_type, stock_hidden, purchase_limit, verified_international_seller, rating_label, review_count, deleted_rating_count, rating_distribution, features, breadcrumbs, delivery_cost_label, seller_url, private_seller, market, gtin, brand, description, images, condition, availability, stock, return_days, seller_rating, reviews].hash
     end
 
     # Builds the object from hash

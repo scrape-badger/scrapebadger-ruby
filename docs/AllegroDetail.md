@@ -16,6 +16,35 @@
 | **rating** | **Float** |  |  |
 | **rating_count** | **Integer** |  |  |
 | **parameters** | **Hash&lt;String, Array&lt;String&gt;&gt;** |  |  |
+| **offer_status** | **String** |  | [optional][default to &#39;&#39;] |
+| **original_title** | **String** |  | [optional][default to &#39;&#39;] |
+| **buy_now** | **Boolean** |  | [optional] |
+| **buyer_count** | **Integer** |  | [optional] |
+| **offer_count** | **Integer** |  | [optional] |
+| **product_offers_url** | **String** |  | [optional][default to &#39;&#39;] |
+| **dispatch_country** | **String** |  | [optional][default to &#39;&#39;] |
+| **dispatch_country_name** | **String** |  | [optional][default to &#39;&#39;] |
+| **foreign_dispatch** | **Boolean** |  | [optional] |
+| **handling_time_label** | **String** |  | [optional][default to &#39;&#39;] |
+| **cheapest_delivery_price** | **String** |  | [optional] |
+| **price_with_delivery_label** | **String** |  | [optional][default to &#39;&#39;] |
+| **warranty_period_label** | **String** |  | [optional][default to &#39;&#39;] |
+| **warranty_type_label** | **String** |  | [optional][default to &#39;&#39;] |
+| **implied_warranty_period_label** | **String** |  | [optional][default to &#39;&#39;] |
+| **business_implied_warranty_period_label** | **String** |  | [optional][default to &#39;&#39;] |
+| **withdrawal_period_label** | **String** |  | [optional][default to &#39;&#39;] |
+| **return_cost_label** | **String** |  | [optional][default to &#39;&#39;] |
+| **seller_company_verified** | **Boolean** |  | [optional] |
+| **seller_positive_count_last_year** | **Integer** |  | [optional] |
+| **seller_negative_count_last_year** | **Integer** |  | [optional] |
+| **seller_positive_percent_last_year** | **Float** |  | [optional] |
+| **seller_negative_percent_last_year** | **Float** |  | [optional] |
+| **started_at** | **String** |  | [optional] |
+| **started_utc** | **Float** |  | [optional] |
+| **ending_at** | **String** |  | [optional] |
+| **ending_utc** | **Float** |  | [optional] |
+| **ended_at** | **String** |  | [optional] |
+| **ended_utc** | **Float** |  | [optional] |
 | **product_name** | **String** |  | [optional][default to &#39;&#39;] |
 | **seller_logo** | **String** |  | [optional][default to &#39;&#39;] |
 | **pharmacy** | **Boolean** |  | [optional] |
@@ -74,6 +103,35 @@ instance = ScrapeBadger::AllegroDetail.new(
   rating: null,
   rating_count: null,
   parameters: null,
+  offer_status: null,
+  original_title: null,
+  buy_now: null,
+  buyer_count: null,
+  offer_count: null,
+  product_offers_url: null,
+  dispatch_country: null,
+  dispatch_country_name: null,
+  foreign_dispatch: null,
+  handling_time_label: null,
+  cheapest_delivery_price: null,
+  price_with_delivery_label: null,
+  warranty_period_label: null,
+  warranty_type_label: null,
+  implied_warranty_period_label: null,
+  business_implied_warranty_period_label: null,
+  withdrawal_period_label: null,
+  return_cost_label: null,
+  seller_company_verified: null,
+  seller_positive_count_last_year: null,
+  seller_negative_count_last_year: null,
+  seller_positive_percent_last_year: null,
+  seller_negative_percent_last_year: null,
+  started_at: null,
+  started_utc: null,
+  ending_at: null,
+  ending_utc: null,
+  ended_at: null,
+  ended_utc: null,
   product_name: null,
   seller_logo: null,
   pharmacy: null,

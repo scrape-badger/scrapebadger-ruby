@@ -35,6 +35,7 @@ docs/AllegroRatings.md
 docs/AllegroRepresentativeOffer.md
 docs/AllegroReview.md
 docs/AllegroReviews.md
+docs/AllegroSellerReply.md
 docs/AllegroSellerSummary.md
 docs/AllegroShippingOption.md
 docs/AllegroShop.md
@@ -395,6 +396,7 @@ lib/scrapebadger/models/allegro_ratings.rb
 lib/scrapebadger/models/allegro_representative_offer.rb
 lib/scrapebadger/models/allegro_review.rb
 lib/scrapebadger/models/allegro_reviews.rb
+lib/scrapebadger/models/allegro_seller_reply.rb
 lib/scrapebadger/models/allegro_seller_summary.rb
 lib/scrapebadger/models/allegro_shipping_option.rb
 lib/scrapebadger/models/allegro_shop.rb
@@ -699,6 +701,7 @@ spec/models/allegro_ratings_spec.rb
 spec/models/allegro_representative_offer_spec.rb
 spec/models/allegro_review_spec.rb
 spec/models/allegro_reviews_spec.rb
+spec/models/allegro_seller_reply_spec.rb
 spec/models/allegro_seller_summary_spec.rb
 spec/models/allegro_shipping_option_spec.rb
 spec/models/allegro_shop_spec.rb

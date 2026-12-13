@@ -15,6 +15,20 @@ require 'time'
 
 module ScrapeBadger
   class AllegroRating
+    attr_accessor :translated_comment
+
+    attr_accessor :translation_language
+
+    attr_accessor :seller_reply
+
+    attr_accessor :edited_at
+
+    attr_accessor :edited_utc
+
+    attr_accessor :exclusion_code
+
+    attr_accessor :exclusion_description
+
     attr_accessor :id
 
     attr_accessor :recommended
@@ -42,6 +56,13 @@ module ScrapeBadger
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
+        :'translated_comment' => :'translated_comment',
+        :'translation_language' => :'translation_language',
+        :'seller_reply' => :'seller_reply',
+        :'edited_at' => :'edited_at',
+        :'edited_utc' => :'edited_utc',
+        :'exclusion_code' => :'exclusion_code',
+        :'exclusion_description' => :'exclusion_description',
         :'id' => :'id',
         :'recommended' => :'recommended',
         :'comment' => :'comment',
@@ -65,6 +86,13 @@ module ScrapeBadger
     # Attribute type mapping.
     def self.openapi_types
       {
+        :'translated_comment' => :'String',
+        :'translation_language' => :'String',
+        :'seller_reply' => :'AllegroSellerReply',
+        :'edited_at' => :'String',
+        :'edited_utc' => :'Float',
+        :'exclusion_code' => :'String',
+        :'exclusion_description' => :'String',
         :'id' => :'String',
         :'recommended' => :'Boolean',
         :'comment' => :'String',
@@ -83,6 +111,9 @@ module ScrapeBadger
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'seller_reply',
+        :'edited_at',
+        :'edited_utc',
         :'reasons',
         :'offers',
         :'updated_at',
@@ -104,6 +135,42 @@ module ScrapeBadger
         end
         h[k.to_sym] = v
       }
+
+      if attributes.key?(:'translated_comment')
+        self.translated_comment = attributes[:'translated_comment']
+      else
+        self.translated_comment = ''
+      end
+
+      if attributes.key?(:'translation_language')
+        self.translation_language = attributes[:'translation_language']
+      else
+        self.translation_language = ''
+      end
+
+      if attributes.key?(:'seller_reply')
+        self.seller_reply = attributes[:'seller_reply']
+      end
+
+      if attributes.key?(:'edited_at')
+        self.edited_at = attributes[:'edited_at']
+      end
+
+      if attributes.key?(:'edited_utc')
+        self.edited_utc = attributes[:'edited_utc']
+      end
+
+      if attributes.key?(:'exclusion_code')
+        self.exclusion_code = attributes[:'exclusion_code']
+      else
+        self.exclusion_code = ''
+      end
+
+      if attributes.key?(:'exclusion_description')
+        self.exclusion_description = attributes[:'exclusion_description']
+      else
+        self.exclusion_description = ''
+      end
 
       if attributes.key?(:'id')
         self.id = attributes[:'id']
@@ -242,6 +309,13 @@ module ScrapeBadger
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          translated_comment == o.translated_comment &&
+          translation_language == o.translation_language &&
+          seller_reply == o.seller_reply &&
+          edited_at == o.edited_at &&
+          edited_utc == o.edited_utc &&
+          exclusion_code == o.exclusion_code &&
+          exclusion_description == o.exclusion_description &&
           id == o.id &&
           recommended == o.recommended &&
           comment == o.comment &&
@@ -265,7 +339,7 @@ module ScrapeBadger
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, recommended, comment, language, rated_again, excluded, reasons, offers, created_at, created_utc, updated_at, updated_utc].hash
+      [translated_comment, translation_language, seller_reply, edited_at, edited_utc, exclusion_code, exclusion_description, id, recommended, comment, language, rated_again, excluded, reasons, offers, created_at, created_utc, updated_at, updated_utc].hash
     end
 
     # Builds the object from hash

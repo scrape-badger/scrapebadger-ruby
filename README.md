@@ -853,6 +853,7 @@ Class | Method | HTTP request | Description
  - [ScrapeBadger::AllegroRepresentativeOffer](docs/AllegroRepresentativeOffer.md)
  - [ScrapeBadger::AllegroReview](docs/AllegroReview.md)
  - [ScrapeBadger::AllegroReviews](docs/AllegroReviews.md)
+ - [ScrapeBadger::AllegroSellerReply](docs/AllegroSellerReply.md)
  - [ScrapeBadger::AllegroSellerSummary](docs/AllegroSellerSummary.md)
  - [ScrapeBadger::AllegroShippingOption](docs/AllegroShippingOption.md)
  - [ScrapeBadger::AllegroShop](docs/AllegroShop.md)
