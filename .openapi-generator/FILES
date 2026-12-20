@@ -233,8 +233,6 @@ docs/Review.md
 docs/Review1.md
 docs/ReviewResponse.md
 docs/ReviewsResponse.md
-docs/RufusApi.md
-docs/RufusAskRequest.md
 docs/ScreenshotRequest.md
 docs/SearchBusiness.md
 docs/Searchterm.md
@@ -354,7 +352,6 @@ lib/scrapebadger/api/reddit_api.rb
 lib/scrapebadger/api/redfin_api.rb
 lib/scrapebadger/api/requests_api.rb
 lib/scrapebadger/api/results_api.rb
-lib/scrapebadger/api/rufus_api.rb
 lib/scrapebadger/api/target_api.rb
 lib/scrapebadger/api/tik_tok_api.rb
 lib/scrapebadger/api/trustpilot_api.rb
@@ -554,7 +551,6 @@ lib/scrapebadger/models/review.rb
 lib/scrapebadger/models/review1.rb
 lib/scrapebadger/models/review_response.rb
 lib/scrapebadger/models/reviews_response.rb
-lib/scrapebadger/models/rufus_ask_request.rb
 lib/scrapebadger/models/screenshot_request.rb
 lib/scrapebadger/models/search_business.rb
 lib/scrapebadger/models/searchterm.rb
@@ -661,7 +657,6 @@ spec/api/reddit_api_spec.rb
 spec/api/redfin_api_spec.rb
 spec/api/requests_api_spec.rb
 spec/api/results_api_spec.rb
-spec/api/rufus_api_spec.rb
 spec/api/target_api_spec.rb
 spec/api/tik_tok_api_spec.rb
 spec/api/trustpilot_api_spec.rb
@@ -858,7 +853,6 @@ spec/models/review1_spec.rb
 spec/models/review_response_spec.rb
 spec/models/review_spec.rb
 spec/models/reviews_response_spec.rb
-spec/models/rufus_ask_request_spec.rb
 spec/models/screenshot_request_spec.rb
 spec/models/search_business_spec.rb
 spec/models/searchterm_spec.rb
