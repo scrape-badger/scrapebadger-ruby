@@ -109,7 +109,7 @@ end
 
 ## grok_ask_grok_a_question_post
 
-> Object grok_ask_grok_a_question_post(opts)
+> Object grok_ask_grok_a_question_post(grok_ask_request, opts)
 
 Ask Grok a question (POST)
 
@@ -127,6 +127,7 @@ ScrapeBadger.configure do |config|
 end
 
 api_instance = ScrapeBadger::GrokApi.new
+grok_ask_request = ScrapeBadger::GrokAskRequest.new({prompt: 'prompt_example'}) # GrokAskRequest | 
 opts = {
   prefer: 'respond-async, wait=25', # String | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait.
   x_callback_url: 'x_callback_url_example', # String | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`.
@@ -139,7 +140,7 @@ opts = {
 
 begin
   # Ask Grok a question (POST)
-  result = api_instance.grok_ask_grok_a_question_post(opts)
+  result = api_instance.grok_ask_grok_a_question_post(grok_ask_request, opts)
   p result
 rescue ScrapeBadger::ApiError => e
   puts "Error when calling GrokApi->grok_ask_grok_a_question_post: #{e}"
@@ -150,12 +151,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> grok_ask_grok_a_question_post_with_http_info(opts)
+> <Array(Object, Integer, Hash)> grok_ask_grok_a_question_post_with_http_info(grok_ask_request, opts)
 
 ```ruby
 begin
   # Ask Grok a question (POST)
-  data, status_code, headers = api_instance.grok_ask_grok_a_question_post_with_http_info(opts)
+  data, status_code, headers = api_instance.grok_ask_grok_a_question_post_with_http_info(grok_ask_request, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -168,6 +169,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
+| **grok_ask_request** | [**GrokAskRequest**](GrokAskRequest.md) |  |  |
 | **prefer** | **String** | &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. | [optional] |
 | **x_callback_url** | **String** | An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. | [optional] |
 | **idempotency_key** | **String** | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. | [optional] |
@@ -186,7 +188,7 @@ end
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 
@@ -587,7 +589,7 @@ end
 
 ## grok_measure_brand_visibility_in_grok_post
 
-> Object grok_measure_brand_visibility_in_grok_post(opts)
+> Object grok_measure_brand_visibility_in_grok_post(grok_brand_visibility_request, opts)
 
 Measure brand visibility in Grok (POST)
 
@@ -605,6 +607,7 @@ ScrapeBadger.configure do |config|
 end
 
 api_instance = ScrapeBadger::GrokApi.new
+grok_brand_visibility_request = ScrapeBadger::GrokBrandVisibilityRequest.new({prompt: 'prompt_example', brand: 'brand_example'}) # GrokBrandVisibilityRequest | 
 opts = {
   prefer: 'respond-async, wait=25', # String | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait.
   x_callback_url: 'x_callback_url_example', # String | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`.
@@ -617,7 +620,7 @@ opts = {
 
 begin
   # Measure brand visibility in Grok (POST)
-  result = api_instance.grok_measure_brand_visibility_in_grok_post(opts)
+  result = api_instance.grok_measure_brand_visibility_in_grok_post(grok_brand_visibility_request, opts)
   p result
 rescue ScrapeBadger::ApiError => e
   puts "Error when calling GrokApi->grok_measure_brand_visibility_in_grok_post: #{e}"
@@ -628,12 +631,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(Object, Integer, Hash)> grok_measure_brand_visibility_in_grok_post_with_http_info(opts)
+> <Array(Object, Integer, Hash)> grok_measure_brand_visibility_in_grok_post_with_http_info(grok_brand_visibility_request, opts)
 
 ```ruby
 begin
   # Measure brand visibility in Grok (POST)
-  data, status_code, headers = api_instance.grok_measure_brand_visibility_in_grok_post_with_http_info(opts)
+  data, status_code, headers = api_instance.grok_measure_brand_visibility_in_grok_post_with_http_info(grok_brand_visibility_request, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => Object
@@ -646,6 +649,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
+| **grok_brand_visibility_request** | [**GrokBrandVisibilityRequest**](GrokBrandVisibilityRequest.md) |  |  |
 | **prefer** | **String** | &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. | [optional] |
 | **x_callback_url** | **String** | An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. | [optional] |
 | **idempotency_key** | **String** | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. | [optional] |
@@ -664,6 +668,6 @@ end
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 

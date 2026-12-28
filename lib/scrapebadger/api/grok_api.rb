@@ -135,6 +135,7 @@ module ScrapeBadger
     end
 
     # Ask Grok a question (POST)
+    # @param grok_ask_request [GrokAskRequest] 
     # @param [Hash] opts the optional parameters
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
@@ -144,12 +145,13 @@ module ScrapeBadger
     # @option opts [String] :callback_url Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper.
     # @option opts [String] :idempotency_key2 Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper.
     # @return [Object]
-    def grok_ask_grok_a_question_post(opts = {})
-      data, _status_code, _headers = grok_ask_grok_a_question_post_with_http_info(opts)
+    def grok_ask_grok_a_question_post(grok_ask_request, opts = {})
+      data, _status_code, _headers = grok_ask_grok_a_question_post_with_http_info(grok_ask_request, opts)
       data
     end
 
     # Ask Grok a question (POST)
+    # @param grok_ask_request [GrokAskRequest] 
     # @param [Hash] opts the optional parameters
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
@@ -159,9 +161,13 @@ module ScrapeBadger
     # @option opts [String] :callback_url Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper.
     # @option opts [String] :idempotency_key2 Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
-    def grok_ask_grok_a_question_post_with_http_info(opts = {})
+    def grok_ask_grok_a_question_post_with_http_info(grok_ask_request, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: GrokApi.grok_ask_grok_a_question_post ...'
+      end
+      # verify the required parameter 'grok_ask_request' is set
+      if @api_client.config.client_side_validation && grok_ask_request.nil?
+        fail ArgumentError, "Missing the required parameter 'grok_ask_request' when calling GrokApi.grok_ask_grok_a_question_post"
       end
       if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 200
         fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling GrokApi.grok_ask_grok_a_question_post, the character length must be smaller than or equal to 200.'
@@ -198,6 +204,11 @@ module ScrapeBadger
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
       header_params[:'Prefer'] = opts[:'prefer'] if !opts[:'prefer'].nil?
       header_params[:'X-Callback-URL'] = opts[:'x_callback_url'] if !opts[:'x_callback_url'].nil?
       header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
@@ -206,7 +217,7 @@ module ScrapeBadger
       form_params = opts[:form_params] || {}
 
       # http body (model)
-      post_body = opts[:debug_body]
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(grok_ask_request)
 
       # return_type
       return_type = opts[:debug_return_type] || 'Object'
@@ -665,6 +676,7 @@ module ScrapeBadger
     end
 
     # Measure brand visibility in Grok (POST)
+    # @param grok_brand_visibility_request [GrokBrandVisibilityRequest] 
     # @param [Hash] opts the optional parameters
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
@@ -674,12 +686,13 @@ module ScrapeBadger
     # @option opts [String] :callback_url Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper.
     # @option opts [String] :idempotency_key2 Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper.
     # @return [Object]
-    def grok_measure_brand_visibility_in_grok_post(opts = {})
-      data, _status_code, _headers = grok_measure_brand_visibility_in_grok_post_with_http_info(opts)
+    def grok_measure_brand_visibility_in_grok_post(grok_brand_visibility_request, opts = {})
+      data, _status_code, _headers = grok_measure_brand_visibility_in_grok_post_with_http_info(grok_brand_visibility_request, opts)
       data
     end
 
     # Measure brand visibility in Grok (POST)
+    # @param grok_brand_visibility_request [GrokBrandVisibilityRequest] 
     # @param [Hash] opts the optional parameters
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
@@ -689,9 +702,13 @@ module ScrapeBadger
     # @option opts [String] :callback_url Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper.
     # @option opts [String] :idempotency_key2 Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper.
     # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
-    def grok_measure_brand_visibility_in_grok_post_with_http_info(opts = {})
+    def grok_measure_brand_visibility_in_grok_post_with_http_info(grok_brand_visibility_request, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: GrokApi.grok_measure_brand_visibility_in_grok_post ...'
+      end
+      # verify the required parameter 'grok_brand_visibility_request' is set
+      if @api_client.config.client_side_validation && grok_brand_visibility_request.nil?
+        fail ArgumentError, "Missing the required parameter 'grok_brand_visibility_request' when calling GrokApi.grok_measure_brand_visibility_in_grok_post"
       end
       if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 200
         fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling GrokApi.grok_measure_brand_visibility_in_grok_post, the character length must be smaller than or equal to 200.'
@@ -728,6 +745,11 @@ module ScrapeBadger
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
       header_params[:'Prefer'] = opts[:'prefer'] if !opts[:'prefer'].nil?
       header_params[:'X-Callback-URL'] = opts[:'x_callback_url'] if !opts[:'x_callback_url'].nil?
       header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
@@ -736,7 +758,7 @@ module ScrapeBadger
       form_params = opts[:form_params] || {}
 
       # http body (model)
-      post_body = opts[:debug_body]
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(grok_brand_visibility_request)
 
       # return_type
       return_type = opts[:debug_return_type] || 'Object'
