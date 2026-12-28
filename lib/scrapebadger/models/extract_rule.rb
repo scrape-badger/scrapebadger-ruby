@@ -18,6 +18,7 @@ module ScrapeBadger
     # CSS or XPath selector.
     attr_accessor :selector
 
+    # Selector language; inferred from the selector when unset.
     attr_accessor :type
 
     # Return every match as a list, not just the first.

@@ -38,6 +38,7 @@ module ScrapeBadger
 
     attr_accessor :highlights
 
+    # Public user overview only; omitted for organizations and other tabs.
     attr_accessor :contributions
 
     attr_accessor :repositories

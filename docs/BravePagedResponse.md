@@ -16,7 +16,7 @@
 | **fetched_utc** | **Float** |  |  |
 | **page** | **Integer** |  |  |
 | **has_next** | **Boolean** |  |  |
-| **next_page** | [**NextPage**](NextPage.md) |  | [optional] |
+| **next_page** | **Integer** |  | [optional] |
 
 ## Example
 

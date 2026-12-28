@@ -62,7 +62,7 @@ module ScrapeBadger
       {
         :'method' => :'String',
         :'path' => :'String',
-        :'query' => :'Hash<String, BatchItemQueryValue>'
+        :'query' => :'Hash<String, Object>'
       }
     end
 

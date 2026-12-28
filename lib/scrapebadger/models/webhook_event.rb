@@ -20,6 +20,7 @@ module ScrapeBadger
 
     attr_accessor :request_id
 
+    # Set for an item of `POST /v1/batch`.
     attr_accessor :batch_id
 
     # The call's own HTTP status.
@@ -35,6 +36,7 @@ module ScrapeBadger
 
     attr_accessor :body_size
 
+    # The call's body: parsed JSON for a JSON response, else text; null when omitted.
     attr_accessor :body
 
     # Present (true) when the body was over 1 MB: fetch `result_url`.
@@ -111,12 +113,8 @@ module ScrapeBadger
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
-        :'request_id',
         :'batch_id',
-        :'result_url',
-        :'body_size',
         :'body',
-        :'attempt',
       ])
     end
 
@@ -217,6 +215,10 @@ module ScrapeBadger
         invalid_properties.push('invalid value for "event", event cannot be nil.')
       end
 
+      if @request_id.nil?
+        invalid_properties.push('invalid value for "request_id", request_id cannot be nil.')
+      end
+
       if @status.nil?
         invalid_properties.push('invalid value for "status", status cannot be nil.')
       end
@@ -225,8 +227,20 @@ module ScrapeBadger
         invalid_properties.push('invalid value for "headers", headers cannot be nil.')
       end
 
+      if @result_url.nil?
+        invalid_properties.push('invalid value for "result_url", result_url cannot be nil.')
+      end
+
       if @result_expires_at.nil?
         invalid_properties.push('invalid value for "result_expires_at", result_expires_at cannot be nil.')
+      end
+
+      if @body_size.nil?
+        invalid_properties.push('invalid value for "body_size", body_size cannot be nil.')
+      end
+
+      if @attempt.nil?
+        invalid_properties.push('invalid value for "attempt", attempt cannot be nil.')
       end
 
       if @sent_at.nil?
@@ -243,9 +257,13 @@ module ScrapeBadger
       return false if @event.nil?
       event_validator = EnumAttributeValidator.new('String', ["request.completed"])
       return false unless event_validator.valid?(@event)
+      return false if @request_id.nil?
       return false if @status.nil?
       return false if @headers.nil?
+      return false if @result_url.nil?
       return false if @result_expires_at.nil?
+      return false if @body_size.nil?
+      return false if @attempt.nil?
       return false if @sent_at.nil?
       true
     end

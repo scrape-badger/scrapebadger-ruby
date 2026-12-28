@@ -12,16 +12,16 @@
 | **url** | **String** |  |  |
 | **rating** | **Float** |  | [optional] |
 | **review_count** | **Integer** |  | [optional] |
-| **price** | **String** |  | [optional] |
+| **price** | **String** | Price symbols as shown, e.g. $$. | [optional] |
 | **price_level** | **Integer** |  | [optional] |
 | **categories** | [**Array&lt;YelpCategory&gt;**](YelpCategory.md) |  | [optional] |
 | **neighborhoods** | **Array&lt;String&gt;** |  | [optional] |
-| **address** | **String** |  | [optional] |
+| **address** | **String** | Street line as shown on the card. | [optional] |
 | **city** | **String** |  | [optional] |
-| **phone** | **String** |  | [optional] |
+| **phone** | **String** | Shown on sponsored cards only. | [optional] |
 | **timezone** | **String** |  | [optional] |
 | **opening_hours** | [**Array&lt;YelpHours&gt;**](YelpHours.md) |  | [optional] |
-| **snippet** | **String** |  | [optional] |
+| **snippet** | **String** | Short excerpt, not a full review. | [optional] |
 | **snippet_type** | **String** |  | [optional] |
 | **highlights** | **Array&lt;String&gt;** |  | [optional] |
 | **tags** | **Array&lt;String&gt;** |  | [optional] |
@@ -30,7 +30,7 @@
 | **is_service_area_business** | **Boolean** |  | [optional] |
 | **is_yelp_guaranteed** | **Boolean** |  | [optional] |
 | **has_verified_license** | **Boolean** |  | [optional] |
-| **ad_placement** | **String** |  | [optional] |
+| **ad_placement** | **String** | Ads only: Yelp&#39;s ad slot. | [optional] |
 
 ## Example
 

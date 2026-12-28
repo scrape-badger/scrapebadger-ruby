@@ -21,8 +21,8 @@
 | **service_fee** | **String** |  | [optional] |
 | **total_item_price** | **String** |  | [optional] |
 | **content_source** | **String** |  | [optional] |
-| **seller_country_code** | **String** |  | [optional] |
-| **similarity_score** | **Float** |  | [optional] |
+| **seller_country_code** | **String** | Physical country of the seller, ISO-2 upper-case. Populated only when a search requests seller-country enrichment via the seller_country filter. | [optional] |
+| **similarity_score** | **Float** | Visual similarity to the query image, on Vinted&#39;s own scale, which has no fixed range and can change without notice. Use it only to rank items within the same response, never against a fixed threshold or across responses. Set only by search_by_image, and only when Vinted ranks the call; null otherwise, which says nothing about the item. | [optional] |
 | **user** | [**VintedUserSummary**](VintedUserSummary.md) |  | [optional] |
 | **photo** | [**VintedPhoto**](VintedPhoto.md) |  | [optional] |
 | **photos** | [**Array&lt;VintedPhoto&gt;**](VintedPhoto.md) |  | [optional] |

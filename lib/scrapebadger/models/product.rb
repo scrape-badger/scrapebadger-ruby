@@ -91,23 +91,23 @@ module ScrapeBadger
       {
         :'id' => :'Integer',
         :'name' => :'String',
-        :'product_code' => :'Productcode',
-        :'brand_name' => :'Brandname',
-        :'brand_id' => :'Brandid',
-        :'colour' => :'Colour',
-        :'colour_way_id' => :'Colourwayid',
-        :'price' => :'ProductPrice',
-        :'url' => :'Url',
-        :'image_url' => :'Imageurl',
+        :'product_code' => :'Object',
+        :'brand_name' => :'String',
+        :'brand_id' => :'Integer',
+        :'colour' => :'String',
+        :'colour_way_id' => :'Integer',
+        :'price' => :'Price',
+        :'url' => :'String',
+        :'image_url' => :'String',
         :'additional_image_urls' => :'Array<String>',
         :'images' => :'Array<Hash<String, Object>>',
         :'variants' => :'Array<Variant>',
-        :'is_selling_fast' => :'Issellingfast',
-        :'is_restocking_soon' => :'Isrestockingsoon',
-        :'is_in_stock' => :'Isinstock',
-        :'gender' => :'Gender',
-        :'description' => :'Description1',
-        :'ratings' => :'Ratings',
+        :'is_selling_fast' => :'Boolean',
+        :'is_restocking_soon' => :'Boolean',
+        :'is_in_stock' => :'Boolean',
+        :'gender' => :'String',
+        :'description' => :'Hash<String, Object>',
+        :'ratings' => :'Hash<String, Object>',
         :'breadcrumbs' => :'Array<Hash<String, Object>>'
       }
     end
@@ -115,7 +115,20 @@ module ScrapeBadger
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'product_code',
+        :'brand_name',
+        :'brand_id',
+        :'colour',
+        :'colour_way_id',
+        :'price',
         :'url',
+        :'image_url',
+        :'is_selling_fast',
+        :'is_restocking_soon',
+        :'is_in_stock',
+        :'gender',
+        :'description',
+        :'ratings',
       ])
     end
 
@@ -213,11 +226,15 @@ module ScrapeBadger
       end
 
       if attributes.key?(:'description')
-        self.description = attributes[:'description']
+        if (value = attributes[:'description']).is_a?(Hash)
+          self.description = value
+        end
       end
 
       if attributes.key?(:'ratings')
-        self.ratings = attributes[:'ratings']
+        if (value = attributes[:'ratings']).is_a?(Hash)
+          self.ratings = value
+        end
       end
 
       if attributes.key?(:'breadcrumbs')

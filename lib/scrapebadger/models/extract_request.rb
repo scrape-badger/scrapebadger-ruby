@@ -18,17 +18,22 @@ module ScrapeBadger
     # The page to fetch.
     attr_accessor :url
 
+    # CSS selector to wait for before capturing (browser render).
     attr_accessor :wait_for
 
+    # Proxy exit country (ISO code).
     attr_accessor :country
 
     # Proxy pool: simple, premium or ultra.
     attr_accessor :proxy_tier
 
+    # Field -> CSS/XPath selector, e.g. {\"title\": \"h1\", \"links\": {\"selector\": \"a::attr(href)\", \"all\": true}}. A selector starting with \"/\" or \"(\" is XPath.
     attr_accessor :extract_rules
 
+    # Field -> description for the AI, e.g. {\"price\": \"product price\"}.
     attr_accessor :ai_extract_rules
 
+    # Freeform question about the page.
     attr_accessor :ai_query
 
     # Render the page in a browser first.
@@ -82,7 +87,7 @@ module ScrapeBadger
         :'wait_for' => :'String',
         :'country' => :'String',
         :'proxy_tier' => :'String',
-        :'extract_rules' => :'Hash<String, ExtractRequestExtractRulesValue>',
+        :'extract_rules' => :'Hash<String, Object>',
         :'ai_extract_rules' => :'Hash<String, String>',
         :'ai_query' => :'String',
         :'render_js' => :'Boolean'

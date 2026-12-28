@@ -991,6 +991,10 @@ module ScrapeBadger
         fail ArgumentError, 'invalid value for "opts[:"distance"]" when calling GumtreeApi.gumtree_search_listings, must be smaller than or equal to 1000.'
       end
 
+      if @api_client.config.client_side_validation && !opts[:'distance'].nil? && opts[:'distance'] <= 0
+        fail ArgumentError, 'invalid value for "opts[:"distance"]" when calling GumtreeApi.gumtree_search_listings, must be greater than 0.'
+      end
+
       if @api_client.config.client_side_validation && !opts[:'min_price'].nil? && opts[:'min_price'] < 0
         fail ArgumentError, 'invalid value for "opts[:"min_price"]" when calling GumtreeApi.gumtree_search_listings, must be greater than or equal to 0.'
       end

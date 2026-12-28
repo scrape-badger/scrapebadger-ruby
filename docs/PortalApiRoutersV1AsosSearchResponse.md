@@ -5,12 +5,12 @@
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **market** | **String** |  |  |
-| **search_term** | [**Searchterm**](Searchterm.md) |  | [optional] |
-| **category_name** | [**Categoryname**](Categoryname.md) |  | [optional] |
+| **search_term** | **String** |  | [optional] |
+| **category_name** | **String** |  | [optional] |
 | **total_results** | **Integer** |  |  |
 | **offset** | **Integer** |  |  |
 | **limit** | **Integer** |  |  |
-| **next_offset** | [**NextOffset**](NextOffset.md) |  | [optional] |
+| **next_offset** | **Integer** |  | [optional] |
 | **products** | [**Array&lt;Product&gt;**](Product.md) |  |  |
 | **facets** | **Array&lt;Hash&lt;String, Object&gt;&gt;** |  | [optional] |
 

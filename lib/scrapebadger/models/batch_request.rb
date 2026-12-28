@@ -17,6 +17,7 @@ module ScrapeBadger
   class BatchRequest
     attr_accessor :requests
 
+    # Webhook for every item.
     attr_accessor :callback_url
 
     # Attribute mapping from ruby-style variable name to JSON key.

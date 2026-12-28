@@ -592,6 +592,10 @@ module ScrapeBadger
         fail ArgumentError, 'invalid value for "opts[:"query"]" when calling ASOSApi.asos_list_search_filters, the character length must be great than or equal to 1.'
       end
 
+      if @api_client.config.client_side_validation && !opts[:'category_id'].nil? && opts[:'category_id'] <= 0
+        fail ArgumentError, 'invalid value for "opts[:"category_id"]" when calling ASOSApi.asos_list_search_filters, must be greater than 0.'
+      end
+
       pattern = Regexp.new(/^[A-Z]{2,3}$/)
       if @api_client.config.client_side_validation && !opts[:'store'].nil? && opts[:'store'] !~ pattern
         fail ArgumentError, "invalid value for 'opts[:\"store\"]' when calling ASOSApi.asos_list_search_filters, must conform to the pattern #{pattern}."
@@ -754,6 +758,10 @@ module ScrapeBadger
 
       if @api_client.config.client_side_validation && !opts[:'query'].nil? && opts[:'query'].to_s.length < 1
         fail ArgumentError, 'invalid value for "opts[:"query"]" when calling ASOSApi.asos_search_products, the character length must be great than or equal to 1.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'category_id'].nil? && opts[:'category_id'] <= 0
+        fail ArgumentError, 'invalid value for "opts[:"category_id"]" when calling ASOSApi.asos_search_products, must be greater than 0.'
       end
 
       if @api_client.config.client_side_validation && !opts[:'offset'].nil? && opts[:'offset'] > 10000

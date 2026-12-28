@@ -69,12 +69,14 @@ module ScrapeBadger
 
     attr_accessor :stars
 
+    # Actual subscribers, not REST watchers_count's star alias.
     attr_accessor :watchers
 
     attr_accessor :forks
 
     attr_accessor :network_count
 
+    # Website issue badge, excluding pull requests.
     attr_accessor :open_issues_count
 
     attr_accessor :open_pull_requests_count
@@ -91,6 +93,7 @@ module ScrapeBadger
 
     attr_accessor :is_open_pull_requests_count_capped
 
+    # Combined public REST count, when available.
     attr_accessor :open_issues_and_pull_requests_count
 
     attr_accessor :commits_count
@@ -117,6 +120,7 @@ module ScrapeBadger
 
     attr_accessor :security_advisories_count
 
+    # Root entries, including directories; not a recursive file count.
     attr_accessor :files_count
 
     attr_accessor :files_truncated
@@ -343,11 +347,11 @@ module ScrapeBadger
         :'svn_url' => :'String',
         :'archive_url' => :'String',
         :'mirror_url' => :'String',
-        :'created_at' => :'String',
+        :'created_at' => :'Time',
         :'created_utc' => :'Float',
-        :'updated_at' => :'String',
+        :'updated_at' => :'Time',
         :'updated_utc' => :'Float',
-        :'pushed_at' => :'String',
+        :'pushed_at' => :'Time',
         :'pushed_utc' => :'Float'
       }
     end

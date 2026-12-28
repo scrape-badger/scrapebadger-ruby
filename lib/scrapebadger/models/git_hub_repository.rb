@@ -123,7 +123,7 @@ module ScrapeBadger
         :'license' => :'String',
         :'topics' => :'Array<String>',
         :'participation' => :'Array<Integer>',
-        :'updated_at' => :'String',
+        :'updated_at' => :'Time',
         :'updated_utc' => :'Float'
       }
     end

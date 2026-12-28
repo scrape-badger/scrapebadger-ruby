@@ -43,6 +43,7 @@ module ScrapeBadger
 
     attr_accessor :local_time
 
+    # Public profile UTC offset in hours.
     attr_accessor :utc_offset
 
     attr_accessor :company
@@ -61,6 +62,7 @@ module ScrapeBadger
 
     attr_accessor :status
 
+    # Exact when public metadata is available.
     attr_accessor :followers
 
     attr_accessor :following
@@ -235,11 +237,11 @@ module ScrapeBadger
         :'is_verified' => :'Boolean',
         :'has_organization_projects' => :'Boolean',
         :'has_repository_projects' => :'Boolean',
-        :'created_at' => :'String',
+        :'created_at' => :'Time',
         :'created_utc' => :'Float',
-        :'updated_at' => :'String',
+        :'updated_at' => :'Time',
         :'updated_utc' => :'Float',
-        :'archived_at' => :'String',
+        :'archived_at' => :'Time',
         :'archived_utc' => :'Float'
       }
     end

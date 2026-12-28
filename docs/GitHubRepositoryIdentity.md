@@ -31,10 +31,10 @@
 | **license** | [**GitHubRepositoryLicense**](GitHubRepositoryLicense.md) |  | [optional] |
 | **topics** | **Array&lt;String&gt;** |  | [optional] |
 | **stars** | **Integer** |  | [optional] |
-| **watchers** | **Integer** |  | [optional] |
+| **watchers** | **Integer** | Actual subscribers, not REST watchers_count&#39;s star alias. | [optional] |
 | **forks** | **Integer** |  | [optional] |
 | **network_count** | **Integer** |  | [optional] |
-| **open_issues_count** | **Integer** |  | [optional] |
+| **open_issues_count** | **Integer** | Website issue badge, excluding pull requests. | [optional] |
 | **open_pull_requests_count** | **Integer** |  | [optional] |
 | **open_issues_count_approximate** | **Boolean** |  | [optional] |
 | **open_pull_requests_count_approximate** | **Boolean** |  | [optional] |
@@ -42,7 +42,7 @@
 | **open_pull_requests_display** | **String** |  | [optional] |
 | **is_open_issues_count_capped** | **Boolean** |  | [optional] |
 | **is_open_pull_requests_count_capped** | **Boolean** |  | [optional] |
-| **open_issues_and_pull_requests_count** | **Integer** |  | [optional] |
+| **open_issues_and_pull_requests_count** | **Integer** | Combined public REST count, when available. | [optional] |
 | **commits_count** | **Integer** |  | [optional] |
 | **commits_display** | **String** |  | [optional] |
 | **commits_count_approximate** | **Boolean** |  | [optional] |
@@ -55,7 +55,7 @@
 | **used_by_count** | **Integer** |  | [optional] |
 | **used_by_count_approximate** | **Boolean** |  | [optional] |
 | **security_advisories_count** | **Integer** |  | [optional] |
-| **files_count** | **Integer** |  | [optional] |
+| **files_count** | **Integer** | Root entries, including directories; not a recursive file count. | [optional] |
 | **files_truncated** | **Boolean** |  | [optional] |
 | **has_issues** | **Boolean** |  | [optional] |
 | **has_pull_requests** | **Boolean** |  | [optional] |
@@ -78,11 +78,11 @@
 | **svn_url** | **String** |  | [optional] |
 | **archive_url** | **String** |  | [optional] |
 | **mirror_url** | **String** |  | [optional] |
-| **created_at** | **String** |  | [optional] |
+| **created_at** | **Time** |  | [optional] |
 | **created_utc** | **Float** |  | [optional] |
-| **updated_at** | **String** |  | [optional] |
+| **updated_at** | **Time** |  | [optional] |
 | **updated_utc** | **Float** |  | [optional] |
-| **pushed_at** | **String** |  | [optional] |
+| **pushed_at** | **Time** |  | [optional] |
 | **pushed_utc** | **Float** |  | [optional] |
 
 ## Example

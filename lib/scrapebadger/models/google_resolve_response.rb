@@ -18,6 +18,7 @@ module ScrapeBadger
     # One row for each result sent, in the order sent.
     attr_accessor :results
 
+    # The smallest `retry_after_seconds` among the rows that are not ready. Null when every row is resolved or failed.
     attr_accessor :retry_after_seconds
 
     # Attribute mapping from ruby-style variable name to JSON key.

@@ -57,12 +57,12 @@ module ScrapeBadger
     def self.openapi_types
       {
         :'market' => :'String',
-        :'search_term' => :'Searchterm',
-        :'category_name' => :'Categoryname',
+        :'search_term' => :'String',
+        :'category_name' => :'String',
         :'total_results' => :'Integer',
         :'offset' => :'Integer',
         :'limit' => :'Integer',
-        :'next_offset' => :'NextOffset',
+        :'next_offset' => :'Integer',
         :'products' => :'Array<Product>',
         :'facets' => :'Array<Hash<String, Object>>'
       }
@@ -71,6 +71,9 @@ module ScrapeBadger
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'search_term',
+        :'category_name',
+        :'next_offset',
       ])
     end
 

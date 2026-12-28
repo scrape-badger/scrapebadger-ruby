@@ -38,7 +38,7 @@ module ScrapeBadger
     # Attribute type mapping.
     def self.openapi_types
       {
-        :'loc' => :'Array<ValidationErrorLocInner>',
+        :'loc' => :'Array<Object>',
         :'msg' => :'String',
         :'type' => :'String'
       }

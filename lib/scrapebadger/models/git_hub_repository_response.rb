@@ -32,6 +32,7 @@ module ScrapeBadger
 
     attr_accessor :contributors_truncated
 
+    # Dependent owner account preview; not a repository or dependency tree.
     attr_accessor :dependents
 
     attr_accessor :dependents_truncated
@@ -40,6 +41,7 @@ module ScrapeBadger
 
     attr_accessor :community_files
 
+    # Whether supplemental public REST metadata was available.
     attr_accessor :metadata_available
 
     # Attribute mapping from ruby-style variable name to JSON key.

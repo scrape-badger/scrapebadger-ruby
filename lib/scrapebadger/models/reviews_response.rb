@@ -29,7 +29,6 @@ module ScrapeBadger
 
     attr_accessor :has_more
 
-    # The filters Trustpilot applied.
     attr_accessor :filters
 
     # Attribute mapping from ruby-style variable name to JSON key.

@@ -11,7 +11,7 @@
 | **repository** | **String** |  | [optional] |
 | **repository_link** | **String** |  | [optional] |
 | **links** | [**Array&lt;GitHubTextLink&gt;**](GitHubTextLink.md) |  | [optional] |
-| **created_at** | **String** |  | [optional] |
+| **created_at** | **Time** |  | [optional] |
 | **created_utc** | **Float** |  | [optional] |
 
 ## Example

@@ -66,6 +66,7 @@ module ScrapeBadger
 
     attr_accessor :mileage_km
 
+    # Month precision, YYYY-MM; no invented day or timestamp.
     attr_accessor :first_registration
 
     attr_accessor :registration_year
@@ -159,8 +160,10 @@ module ScrapeBadger
 
     attr_accessor :financing_flags
 
+    # Summary of the financing, insurance and leasing offers shown on the listing (no tracking links).
     attr_accessor :financing_and_insurance
 
+    # Online-purchase (smyle) details; null for ordinary dealer listings.
     attr_accessor :online_purchase
 
     attr_accessor :seals

@@ -29,12 +29,14 @@ module ScrapeBadger
 
     attr_accessor :published_at
 
+    # Date of the experience.
     attr_accessor :experienced_at
 
     attr_accessor :updated_at
 
     attr_accessor :likes
 
+    # How the review was collected, e.g. Organic, Invitation.
     attr_accessor :source
 
     attr_accessor :is_verified
@@ -45,6 +47,7 @@ module ScrapeBadger
 
     attr_accessor :consumer
 
+    # The business's public reply.
     attr_accessor :reply
 
     # Attribute mapping from ruby-style variable name to JSON key.

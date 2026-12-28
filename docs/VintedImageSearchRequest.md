@@ -4,21 +4,21 @@
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **image_url** | **String** |  | [optional] |
-| **image_base64** | **String** |  | [optional] |
+| **image_url** | **String** | Public HTTP(S) image URL. Supply exactly one of image_url or image_base64. | [optional] |
+| **image_base64** | **String** | JPEG, PNG or WebP, at most 5 MiB decoded. Bare base64 or a data:image/...;base64 URL. | [optional] |
 | **market** | **String** | Vinted market code; uk aliases gb | [optional][default to &#39;fr&#39;] |
 | **page** | **Integer** |  | [optional][default to 1] |
 | **per_page** | **Integer** |  | [optional][default to 20] |
 | **price_from** | **Float** |  | [optional] |
 | **price_to** | **Float** |  | [optional] |
-| **brand_ids** | **String** |  | [optional] |
-| **catalog_ids** | **String** |  | [optional] |
-| **color_ids** | **String** |  | [optional] |
-| **size_ids** | **String** |  | [optional] |
-| **material_ids** | **String** |  | [optional] |
-| **status_ids** | **String** |  | [optional] |
-| **time** | **Integer** |  | [optional] |
-| **search_session_id** | **String** |  | [optional] |
+| **brand_ids** | **String** | Comma-separated brand IDs | [optional] |
+| **catalog_ids** | **String** | Comma-separated category IDs | [optional] |
+| **color_ids** | **String** | Comma-separated color IDs | [optional] |
+| **size_ids** | **String** | Comma-separated size IDs | [optional] |
+| **material_ids** | **String** | Comma-separated material IDs | [optional] |
+| **status_ids** | **String** | Comma-separated condition IDs | [optional] |
+| **time** | **Integer** | Pagination time from the preceding page | [optional] |
+| **search_session_id** | **String** | Reuse across pages of one search | [optional] |
 
 ## Example
 

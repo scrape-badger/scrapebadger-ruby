@@ -21,6 +21,7 @@ module ScrapeBadger
 
     attr_accessor :country
 
+    # Search centre, not a business.
     attr_accessor :latitude
 
     attr_accessor :longitude

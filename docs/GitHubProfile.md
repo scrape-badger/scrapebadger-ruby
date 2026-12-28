@@ -18,7 +18,7 @@
 | **description** | **String** |  | [optional] |
 | **pronouns** | **String** |  | [optional] |
 | **local_time** | **String** |  | [optional] |
-| **utc_offset** | **Float** |  | [optional] |
+| **utc_offset** | **Float** | Public profile UTC offset in hours. | [optional] |
 | **company** | **String** |  | [optional] |
 | **location** | **String** |  | [optional] |
 | **email** | **String** |  | [optional] |
@@ -27,7 +27,7 @@
 | **hireable** | **Boolean** |  | [optional] |
 | **social_accounts** | [**Array&lt;GitHubSocialAccount&gt;**](GitHubSocialAccount.md) |  | [optional] |
 | **status** | [**GitHubStatus**](GitHubStatus.md) |  | [optional] |
-| **followers** | **Integer** |  | [optional] |
+| **followers** | **Integer** | Exact when public metadata is available. | [optional] |
 | **following** | **Integer** |  | [optional] |
 | **repos** | **Integer** |  | [optional] |
 | **public_repos** | **Integer** |  | [optional] |
@@ -51,11 +51,11 @@
 | **is_verified** | **Boolean** |  | [optional] |
 | **has_organization_projects** | **Boolean** |  | [optional] |
 | **has_repository_projects** | **Boolean** |  | [optional] |
-| **created_at** | **String** |  | [optional] |
+| **created_at** | **Time** |  | [optional] |
 | **created_utc** | **Float** |  | [optional] |
-| **updated_at** | **String** |  | [optional] |
+| **updated_at** | **Time** |  | [optional] |
 | **updated_utc** | **Float** |  | [optional] |
-| **archived_at** | **String** |  | [optional] |
+| **archived_at** | **Time** |  | [optional] |
 | **archived_utc** | **Float** |  | [optional] |
 
 ## Example

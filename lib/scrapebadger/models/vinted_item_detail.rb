@@ -50,8 +50,10 @@ module ScrapeBadger
 
     attr_accessor :content_source
 
+    # Physical country of the seller, ISO-2 upper-case. Populated only when a search requests seller-country enrichment via the seller_country filter.
     attr_accessor :seller_country_code
 
+    # Visual similarity to the query image, on Vinted's own scale, which has no fixed range and can change without notice. Use it only to rank items within the same response, never against a fixed threshold or across responses. Set only by search_by_image, and only when Vinted ranks the call; null otherwise, which says nothing about the item.
     attr_accessor :similarity_score
 
     attr_accessor :user
@@ -96,8 +98,10 @@ module ScrapeBadger
 
     attr_accessor :category
 
+    # Vinted's own 'listed' wording, localised and relative ('9 uur geleden', 'Il y a 2 heures'). Some markets render it with no number at all ('godziny'), so it cannot be parsed into a date -- use uploaded_at.
     attr_accessor :upload_date
 
+    # Approximate absolute upload time, ISO 8601 UTC (e.g. '2026-09-23T11:28:44Z'), derived from the earliest photo Vinted timestamps, since the listing itself carries no creation time. It is approximate in both directions: replacing a photo after listing moves it later, and a photo uploaded before publishing can predate the listing by about 30 minutes. Null when Vinted stamps no photo. Item detail only -- search and image search responses carry no photo timestamps.
     attr_accessor :uploaded_at
 
     # Attribute mapping from ruby-style variable name to JSON key.

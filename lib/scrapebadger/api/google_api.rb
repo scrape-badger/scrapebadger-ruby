@@ -1732,8 +1732,8 @@ module ScrapeBadger
     # @option opts [Boolean] :require_resolved_links Accepted for compatibility with &#x60;GET /v1/google/search&#x60;. It does not apply to Light: a Light result whose link is still a Google redirect carries a &#x60;link_token&#x60; for &#x60;POST /v1/google/resolve&#x60;. (default to false)
     # @option opts [String] :output  (default to 'json')
     # @option opts [String] :oq Original query sent to Google. Defaults to q; an empty string omits it.
-    # @option opts [String] :sourceid Google source identifier. Defaults to chrome; an empty string omits it.
-    # @option opts [String] :ie Google input encoding hint. Defaults to UTF-8; an empty string omits it.
+    # @option opts [String] :sourceid Google source identifier. Defaults to chrome; an empty string omits it. (default to 'chrome')
+    # @option opts [String] :ie Google input encoding hint. Defaults to UTF-8; an empty string omits it. (default to 'UTF-8')
     # @option opts [String] :google_domain Alias for domain; Google requests use google.com with country targeting.
     # @option opts [Float] :lat Latitude; supply together with lon instead of location or uule.
     # @option opts [Float] :lon Longitude; supply together with lat.
@@ -1794,8 +1794,8 @@ module ScrapeBadger
     # @option opts [Boolean] :require_resolved_links Accepted for compatibility with &#x60;GET /v1/google/search&#x60;. It does not apply to Light: a Light result whose link is still a Google redirect carries a &#x60;link_token&#x60; for &#x60;POST /v1/google/resolve&#x60;. (default to false)
     # @option opts [String] :output  (default to 'json')
     # @option opts [String] :oq Original query sent to Google. Defaults to q; an empty string omits it.
-    # @option opts [String] :sourceid Google source identifier. Defaults to chrome; an empty string omits it.
-    # @option opts [String] :ie Google input encoding hint. Defaults to UTF-8; an empty string omits it.
+    # @option opts [String] :sourceid Google source identifier. Defaults to chrome; an empty string omits it. (default to 'chrome')
+    # @option opts [String] :ie Google input encoding hint. Defaults to UTF-8; an empty string omits it. (default to 'UTF-8')
     # @option opts [String] :google_domain Alias for domain; Google requests use google.com with country targeting.
     # @option opts [Float] :lat Latitude; supply together with lon instead of location or uule.
     # @option opts [Float] :lon Longitude; supply together with lat.
@@ -2410,8 +2410,8 @@ module ScrapeBadger
     # @option opts [String] :mode  (default to 'full')
     # @option opts [String] :expand_related_questions Open all People Also Ask answers (true) or the first N (0-99).
     # @option opts [String] :oq Original query sent to Google. Defaults to q; an empty string omits it.
-    # @option opts [String] :sourceid Google source identifier. Defaults to chrome; an empty string omits it.
-    # @option opts [String] :ie Google input encoding hint. Defaults to UTF-8; an empty string omits it.
+    # @option opts [String] :sourceid Google source identifier. Defaults to chrome; an empty string omits it. (default to 'chrome')
+    # @option opts [String] :ie Google input encoding hint. Defaults to UTF-8; an empty string omits it. (default to 'UTF-8')
     # @option opts [String] :google_domain Alias for domain; Google requests use google.com with country targeting.
     # @option opts [Float] :lat Latitude; supply together with lon instead of location or uule.
     # @option opts [Float] :lon Longitude; supply together with lat.
@@ -2475,8 +2475,8 @@ module ScrapeBadger
     # @option opts [String] :mode  (default to 'full')
     # @option opts [String] :expand_related_questions Open all People Also Ask answers (true) or the first N (0-99).
     # @option opts [String] :oq Original query sent to Google. Defaults to q; an empty string omits it.
-    # @option opts [String] :sourceid Google source identifier. Defaults to chrome; an empty string omits it.
-    # @option opts [String] :ie Google input encoding hint. Defaults to UTF-8; an empty string omits it.
+    # @option opts [String] :sourceid Google source identifier. Defaults to chrome; an empty string omits it. (default to 'chrome')
+    # @option opts [String] :ie Google input encoding hint. Defaults to UTF-8; an empty string omits it. (default to 'UTF-8')
     # @option opts [String] :google_domain Alias for domain; Google requests use google.com with country targeting.
     # @option opts [Float] :lat Latitude; supply together with lon instead of location or uule.
     # @option opts [Float] :lon Longitude; supply together with lat.

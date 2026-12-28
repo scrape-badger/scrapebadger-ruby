@@ -78,6 +78,7 @@ module ScrapeBadger
 
     attr_accessor :mileage_km
 
+    # Month precision, YYYY-MM; no invented day.
     attr_accessor :first_registration
 
     attr_accessor :registration_year

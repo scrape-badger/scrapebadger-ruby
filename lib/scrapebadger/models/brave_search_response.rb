@@ -103,7 +103,7 @@ module ScrapeBadger
         :'fetched_utc' => :'Float',
         :'page' => :'Integer',
         :'has_next' => :'Boolean',
-        :'next_page' => :'NextPage',
+        :'next_page' => :'Integer',
         :'faq' => :'Array<Hash<String, Object>>',
         :'discussions' => :'Array<BraveResult>',
         :'videos' => :'Array<BraveResult>',

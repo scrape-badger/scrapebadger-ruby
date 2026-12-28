@@ -10,9 +10,9 @@
 | **message_html** | **String** |  | [optional] |
 | **body** | **String** |  | [optional] |
 | **body_html** | **String** |  | [optional] |
-| **committed_at** | **String** |  | [optional] |
+| **committed_at** | **Time** |  | [optional] |
 | **committed_utc** | **Float** |  | [optional] |
-| **pushed_at** | **String** |  | [optional] |
+| **pushed_at** | **Time** |  | [optional] |
 | **pushed_utc** | **Float** |  | [optional] |
 | **authors** | [**Array&lt;GitHubCommitActor&gt;**](GitHubCommitActor.md) |  | [optional] |
 | **committer** | [**GitHubCommitActor**](GitHubCommitActor.md) |  | [optional] |

@@ -18,11 +18,13 @@ module ScrapeBadger
   class WebhookTestResponse
     attr_accessor :success
 
+    # HTTP status code from the webhook URL
     attr_accessor :status_code
 
     # Round-trip time in milliseconds
     attr_accessor :response_time_ms
 
+    # Error message if delivery failed
     attr_accessor :error
 
     # Attribute mapping from ruby-style variable name to JSON key.

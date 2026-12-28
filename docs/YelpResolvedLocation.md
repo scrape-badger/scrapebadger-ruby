@@ -7,7 +7,7 @@
 | **city** | **String** |  | [optional] |
 | **state** | **String** |  | [optional] |
 | **country** | **String** |  | [optional] |
-| **latitude** | **Float** |  | [optional] |
+| **latitude** | **Float** | Search centre, not a business. | [optional] |
 | **longitude** | **Float** |  | [optional] |
 
 ## Example

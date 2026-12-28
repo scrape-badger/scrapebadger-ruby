@@ -158,52 +158,89 @@ module ScrapeBadger
         :'position' => :'Integer',
         :'title' => :'String',
         :'url' => :'String',
-        :'snippet' => :'Snippet',
-        :'description' => :'Description',
-        :'display_url' => :'DisplayUrl',
-        :'site_name' => :'SiteName',
-        :'language' => :'Language1',
-        :'type' => :'Type',
-        :'subtype' => :'Subtype',
-        :'is_live' => :'IsLive',
-        :'profile' => :'Profile',
-        :'meta_url' => :'MetaUrl',
-        :'thumbnail' => :'Thumbnail',
-        :'age' => :'Age',
-        :'page_age' => :'PageAge',
-        :'published_at' => :'PublishedAt',
-        :'published_utc' => :'PublishedUtc',
-        :'page_fetched' => :'PageFetched',
-        :'page_fetched_at' => :'PageFetchedAt',
-        :'page_fetched_utc' => :'PageFetchedUtc',
+        :'snippet' => :'String',
+        :'description' => :'String',
+        :'display_url' => :'String',
+        :'site_name' => :'String',
+        :'language' => :'String',
+        :'type' => :'String',
+        :'subtype' => :'String',
+        :'is_live' => :'Boolean',
+        :'profile' => :'Hash<String, Object>',
+        :'meta_url' => :'Hash<String, Object>',
+        :'thumbnail' => :'Hash<String, Object>',
+        :'age' => :'String',
+        :'page_age' => :'String',
+        :'published_at' => :'String',
+        :'published_utc' => :'Float',
+        :'page_fetched' => :'String',
+        :'page_fetched_at' => :'String',
+        :'page_fetched_utc' => :'Float',
         :'sitelinks' => :'Array<Hash<String, Object>>',
-        :'article' => :'Article',
-        :'book' => :'Book',
-        :'organization' => :'Organization',
-        :'location' => :'Location1',
-        :'product' => :'Product1',
-        :'product_cluster' => :'ProductCluster',
-        :'rating' => :'Rating',
-        :'recipe' => :'Recipe',
-        :'review' => :'Review1',
-        :'software' => :'Software',
-        :'faq' => :'Faq',
-        :'qa' => :'Qa',
-        :'deep_results' => :'DeepResults',
-        :'cluster' => :'Cluster',
-        :'video' => :'Video',
-        :'properties' => :'Properties',
-        :'data' => :'Data',
-        :'family_friendly' => :'FamilyFriendly',
-        :'confidence' => :'Confidence',
-        :'source' => :'Source'
+        :'article' => :'Hash<String, Object>',
+        :'book' => :'Hash<String, Object>',
+        :'organization' => :'Hash<String, Object>',
+        :'location' => :'Hash<String, Object>',
+        :'product' => :'Hash<String, Object>',
+        :'product_cluster' => :'Array<Hash<String, Object>>',
+        :'rating' => :'Hash<String, Object>',
+        :'recipe' => :'Hash<String, Object>',
+        :'review' => :'Hash<String, Object>',
+        :'software' => :'Hash<String, Object>',
+        :'faq' => :'Object',
+        :'qa' => :'Hash<String, Object>',
+        :'deep_results' => :'Hash<String, Object>',
+        :'cluster' => :'Array<Hash<String, Object>>',
+        :'video' => :'Hash<String, Object>',
+        :'properties' => :'Hash<String, Object>',
+        :'data' => :'Hash<String, Object>',
+        :'family_friendly' => :'Boolean',
+        :'confidence' => :'String',
+        :'source' => :'String'
       }
     end
 
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'snippet',
         :'description',
+        :'display_url',
+        :'site_name',
+        :'language',
+        :'type',
+        :'subtype',
+        :'is_live',
+        :'profile',
+        :'meta_url',
+        :'thumbnail',
+        :'age',
+        :'page_age',
+        :'published_at',
+        :'published_utc',
+        :'page_fetched',
+        :'page_fetched_at',
+        :'page_fetched_utc',
+        :'article',
+        :'book',
+        :'organization',
+        :'location',
+        :'product',
+        :'product_cluster',
+        :'rating',
+        :'recipe',
+        :'review',
+        :'software',
+        :'faq',
+        :'qa',
+        :'deep_results',
+        :'cluster',
+        :'video',
+        :'properties',
+        :'data',
+        :'family_friendly',
+        :'confidence',
+        :'source'
       ])
     end
 
@@ -273,15 +310,21 @@ module ScrapeBadger
       end
 
       if attributes.key?(:'profile')
-        self.profile = attributes[:'profile']
+        if (value = attributes[:'profile']).is_a?(Hash)
+          self.profile = value
+        end
       end
 
       if attributes.key?(:'meta_url')
-        self.meta_url = attributes[:'meta_url']
+        if (value = attributes[:'meta_url']).is_a?(Hash)
+          self.meta_url = value
+        end
       end
 
       if attributes.key?(:'thumbnail')
-        self.thumbnail = attributes[:'thumbnail']
+        if (value = attributes[:'thumbnail']).is_a?(Hash)
+          self.thumbnail = value
+        end
       end
 
       if attributes.key?(:'age')
@@ -319,43 +362,63 @@ module ScrapeBadger
       end
 
       if attributes.key?(:'article')
-        self.article = attributes[:'article']
+        if (value = attributes[:'article']).is_a?(Hash)
+          self.article = value
+        end
       end
 
       if attributes.key?(:'book')
-        self.book = attributes[:'book']
+        if (value = attributes[:'book']).is_a?(Hash)
+          self.book = value
+        end
       end
 
       if attributes.key?(:'organization')
-        self.organization = attributes[:'organization']
+        if (value = attributes[:'organization']).is_a?(Hash)
+          self.organization = value
+        end
       end
 
       if attributes.key?(:'location')
-        self.location = attributes[:'location']
+        if (value = attributes[:'location']).is_a?(Hash)
+          self.location = value
+        end
       end
 
       if attributes.key?(:'product')
-        self.product = attributes[:'product']
+        if (value = attributes[:'product']).is_a?(Hash)
+          self.product = value
+        end
       end
 
       if attributes.key?(:'product_cluster')
-        self.product_cluster = attributes[:'product_cluster']
+        if (value = attributes[:'product_cluster']).is_a?(Array)
+          self.product_cluster = value
+        end
       end
 
       if attributes.key?(:'rating')
-        self.rating = attributes[:'rating']
+        if (value = attributes[:'rating']).is_a?(Hash)
+          self.rating = value
+        end
       end
 
       if attributes.key?(:'recipe')
-        self.recipe = attributes[:'recipe']
+        if (value = attributes[:'recipe']).is_a?(Hash)
+          self.recipe = value
+        end
       end
 
       if attributes.key?(:'review')
-        self.review = attributes[:'review']
+        if (value = attributes[:'review']).is_a?(Hash)
+          self.review = value
+        end
       end
 
       if attributes.key?(:'software')
-        self.software = attributes[:'software']
+        if (value = attributes[:'software']).is_a?(Hash)
+          self.software = value
+        end
       end
 
       if attributes.key?(:'faq')
@@ -363,27 +426,39 @@ module ScrapeBadger
       end
 
       if attributes.key?(:'qa')
-        self.qa = attributes[:'qa']
+        if (value = attributes[:'qa']).is_a?(Hash)
+          self.qa = value
+        end
       end
 
       if attributes.key?(:'deep_results')
-        self.deep_results = attributes[:'deep_results']
+        if (value = attributes[:'deep_results']).is_a?(Hash)
+          self.deep_results = value
+        end
       end
 
       if attributes.key?(:'cluster')
-        self.cluster = attributes[:'cluster']
+        if (value = attributes[:'cluster']).is_a?(Array)
+          self.cluster = value
+        end
       end
 
       if attributes.key?(:'video')
-        self.video = attributes[:'video']
+        if (value = attributes[:'video']).is_a?(Hash)
+          self.video = value
+        end
       end
 
       if attributes.key?(:'properties')
-        self.properties = attributes[:'properties']
+        if (value = attributes[:'properties']).is_a?(Hash)
+          self.properties = value
+        end
       end
 
       if attributes.key?(:'data')
-        self.data = attributes[:'data']
+        if (value = attributes[:'data']).is_a?(Hash)
+          self.data = value
+        end
       end
 
       if attributes.key?(:'family_friendly')

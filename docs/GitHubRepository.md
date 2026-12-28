@@ -26,7 +26,7 @@
 | **license** | **String** |  | [optional] |
 | **topics** | **Array&lt;String&gt;** |  | [optional] |
 | **participation** | **Array&lt;Integer&gt;** |  | [optional] |
-| **updated_at** | **String** |  | [optional] |
+| **updated_at** | **Time** |  | [optional] |
 | **updated_utc** | **Float** |  | [optional] |
 
 ## Example

@@ -63,7 +63,7 @@ module ScrapeBadger
         :'repository' => :'String',
         :'repository_link' => :'String',
         :'links' => :'Array<GitHubTextLink>',
-        :'created_at' => :'String',
+        :'created_at' => :'Time',
         :'created_utc' => :'Float'
       }
     end

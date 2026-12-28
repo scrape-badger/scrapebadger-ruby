@@ -15,7 +15,7 @@
 | **additional_sponsoring_count** | **Integer** |  | [optional] |
 | **achievements** | [**Array&lt;GitHubAchievement&gt;**](GitHubAchievement.md) |  | [optional] |
 | **highlights** | [**Array&lt;GitHubTextLink&gt;**](GitHubTextLink.md) |  | [optional] |
-| **contributions** | [**GitHubContributions**](GitHubContributions.md) |  | [optional] |
+| **contributions** | [**GitHubContributions**](GitHubContributions.md) | Public user overview only; omitted for organizations and other tabs. | [optional] |
 | **repositories** | [**Array&lt;GitHubRepository&gt;**](GitHubRepository.md) |  | [optional] |
 | **starred_repositories** | [**Array&lt;GitHubRepository&gt;**](GitHubRepository.md) |  | [optional] |
 | **star_lists** | [**Array&lt;GitHubNamedLink&gt;**](GitHubNamedLink.md) |  | [optional] |

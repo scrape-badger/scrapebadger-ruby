@@ -18,8 +18,10 @@ module ScrapeBadger
     # The page to fetch.
     attr_accessor :url
 
+    # CSS selector to wait for before capturing (browser render).
     attr_accessor :wait_for
 
+    # Proxy exit country (ISO code).
     attr_accessor :country
 
     # Proxy pool: simple, premium or ultra.
@@ -28,8 +30,10 @@ module ScrapeBadger
     # Capture the whole scrollable page instead of the viewport.
     attr_accessor :full_page
 
+    # Viewport width in pixels.
     attr_accessor :width
 
+    # Viewport height in pixels.
     attr_accessor :height
 
     class EnumAttributeValidator

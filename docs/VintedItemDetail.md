@@ -21,8 +21,8 @@
 | **service_fee** | **String** |  | [optional] |
 | **total_item_price** | **String** |  | [optional] |
 | **content_source** | **String** |  | [optional] |
-| **seller_country_code** | **String** |  | [optional] |
-| **similarity_score** | **Float** |  | [optional] |
+| **seller_country_code** | **String** | Physical country of the seller, ISO-2 upper-case. Populated only when a search requests seller-country enrichment via the seller_country filter. | [optional] |
+| **similarity_score** | **Float** | Visual similarity to the query image, on Vinted&#39;s own scale, which has no fixed range and can change without notice. Use it only to rank items within the same response, never against a fixed threshold or across responses. Set only by search_by_image, and only when Vinted ranks the call; null otherwise, which says nothing about the item. | [optional] |
 | **user** | [**VintedUserSummary**](VintedUserSummary.md) |  | [optional] |
 | **photo** | [**VintedPhoto**](VintedPhoto.md) |  | [optional] |
 | **photos** | [**Array&lt;VintedPhoto&gt;**](VintedPhoto.md) |  | [optional] |
@@ -44,8 +44,8 @@
 | **status_id** | **Integer** |  | [optional] |
 | **brand_id** | **Integer** |  | [optional] |
 | **category** | **Array&lt;String&gt;** |  | [optional] |
-| **upload_date** | **String** |  | [optional] |
-| **uploaded_at** | **String** |  | [optional] |
+| **upload_date** | **String** | Vinted&#39;s own &#39;listed&#39; wording, localised and relative (&#39;9 uur geleden&#39;, &#39;Il y a 2 heures&#39;). Some markets render it with no number at all (&#39;godziny&#39;), so it cannot be parsed into a date -- use uploaded_at. | [optional] |
+| **uploaded_at** | **String** | Approximate absolute upload time, ISO 8601 UTC (e.g. &#39;2026-09-23T11:28:44Z&#39;), derived from the earliest photo Vinted timestamps, since the listing itself carries no creation time. It is approximate in both directions: replacing a photo after listing moves it later, and a photo uploaded before publishing can predate the listing by about 30 minutes. Null when Vinted stamps no photo. Item detail only -- search and image search responses carry no photo timestamps. | [optional] |
 
 ## Example
 

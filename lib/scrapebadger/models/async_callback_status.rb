@@ -23,12 +23,16 @@ module ScrapeBadger
 
     attr_accessor :attempts
 
+    # HTTP status of the last attempt.
     attr_accessor :last_status
 
+    # Short error class of the last attempt, e.g. `HTTP 503`, `timeout`.
     attr_accessor :last_error
 
+    # Unix time of the next retry.
     attr_accessor :next_attempt_at
 
+    # Unix time.
     attr_accessor :delivered_at
 
     # Host of the callback URL only (never its path or query).

@@ -10,7 +10,7 @@
 | **total_pages** | **Integer** | Pages reachable, at most 10. |  |
 | **total_reviews** | **Integer** | Reviews matching the filters. |  |
 | **has_more** | **Boolean** |  |  |
-| **filters** | [**AppliedFilters**](AppliedFilters.md) | The filters Trustpilot applied. |  |
+| **filters** | [**AppliedFilters**](AppliedFilters.md) |  |  |
 
 ## Example
 

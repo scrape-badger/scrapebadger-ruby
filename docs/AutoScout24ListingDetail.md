@@ -29,7 +29,7 @@
 | **variant** | **String** |  | [optional] |
 | **version** | **String** |  | [optional] |
 | **mileage_km** | **Integer** |  | [optional] |
-| **first_registration** | **String** |  | [optional] |
+| **first_registration** | **String** | Month precision, YYYY-MM; no invented day or timestamp. | [optional] |
 | **registration_year** | **Integer** |  | [optional] |
 | **registration_month** | **Integer** |  | [optional] |
 | **power_kw** | **Float** |  | [optional] |
@@ -75,8 +75,8 @@
 | **warranty** | **Object** |  | [optional] |
 | **has_warranty** | **Boolean** |  | [optional] |
 | **financing_flags** | **Object** |  | [optional] |
-| **financing_and_insurance** | **Object** |  | [optional] |
-| **online_purchase** | **Object** |  | [optional] |
+| **financing_and_insurance** | **Object** | Summary of the financing, insurance and leasing offers shown on the listing (no tracking links). | [optional] |
+| **online_purchase** | **Object** | Online-purchase (smyle) details; null for ordinary dealer listings. | [optional] |
 | **seals** | **Array&lt;Object&gt;** |  | [optional] |
 | **special_conditions** | **Array&lt;Object&gt;** |  | [optional] |
 | **search_result_type** | **String** |  | [optional] |

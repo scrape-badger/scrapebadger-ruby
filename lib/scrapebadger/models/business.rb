@@ -29,8 +29,10 @@ module ScrapeBadger
 
     attr_accessor :logo_url
 
+    # TrustScore, 1.0-5.0.
     attr_accessor :trust_score
 
+    # Star rating shown, in half stars.
     attr_accessor :stars
 
     attr_accessor :review_count

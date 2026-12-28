@@ -21,6 +21,7 @@ module ScrapeBadger
 
     attr_accessor :next_page
 
+    # Opaque cursor for the stars tab only.
     attr_accessor :next_page_token
 
     attr_accessor :total

@@ -10,8 +10,8 @@
 | **trustpilot_url** | **String** |  |  |
 | **website_url** | **String** |  | [optional] |
 | **logo_url** | **String** |  | [optional] |
-| **trust_score** | **Float** |  | [optional] |
-| **stars** | **Float** |  | [optional] |
+| **trust_score** | **Float** | TrustScore, 1.0-5.0. | [optional] |
+| **stars** | **Float** | Star rating shown, in half stars. | [optional] |
 | **review_count** | **Integer** |  |  |
 | **review_count_last_12_months** | **Integer** |  | [optional] |
 | **rating_distribution** | [**RatingDistribution**](RatingDistribution.md) |  | [optional] |

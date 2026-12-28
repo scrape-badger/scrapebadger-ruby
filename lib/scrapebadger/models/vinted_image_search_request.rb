@@ -16,8 +16,10 @@ require 'time'
 module ScrapeBadger
   # Search by exactly one public image URL or base64-encoded image.
   class VintedImageSearchRequest
+    # Public HTTP(S) image URL. Supply exactly one of image_url or image_base64.
     attr_accessor :image_url
 
+    # JPEG, PNG or WebP, at most 5 MiB decoded. Bare base64 or a data:image/...;base64 URL.
     attr_accessor :image_base64
 
     # Vinted market code; uk aliases gb
@@ -31,20 +33,28 @@ module ScrapeBadger
 
     attr_accessor :price_to
 
+    # Comma-separated brand IDs
     attr_accessor :brand_ids
 
+    # Comma-separated category IDs
     attr_accessor :catalog_ids
 
+    # Comma-separated color IDs
     attr_accessor :color_ids
 
+    # Comma-separated size IDs
     attr_accessor :size_ids
 
+    # Comma-separated material IDs
     attr_accessor :material_ids
 
+    # Comma-separated condition IDs
     attr_accessor :status_ids
 
+    # Pagination time from the preceding page
     attr_accessor :time
 
+    # Reuse across pages of one search
     attr_accessor :search_session_id
 
     # Attribute mapping from ruby-style variable name to JSON key.

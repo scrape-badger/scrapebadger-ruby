@@ -6,23 +6,23 @@
 | ---- | ---- | ----------- | ----- |
 | **id** | **Integer** |  |  |
 | **name** | **String** |  |  |
-| **product_code** | [**Productcode**](Productcode.md) |  | [optional] |
-| **brand_name** | [**Brandname**](Brandname.md) |  | [optional] |
-| **brand_id** | [**Brandid**](Brandid.md) |  | [optional] |
-| **colour** | [**Colour**](Colour.md) |  | [optional] |
-| **colour_way_id** | [**Colourwayid**](Colourwayid.md) |  | [optional] |
-| **price** | [**ProductPrice**](ProductPrice.md) |  | [optional] |
-| **url** | [**Url**](Url.md) |  | [optional] |
-| **image_url** | [**Imageurl**](Imageurl.md) |  | [optional] |
+| **product_code** | **Object** |  | [optional] |
+| **brand_name** | **String** |  | [optional] |
+| **brand_id** | **Integer** |  | [optional] |
+| **colour** | **String** |  | [optional] |
+| **colour_way_id** | **Integer** |  | [optional] |
+| **price** | [**Price**](Price.md) |  | [optional] |
+| **url** | **String** |  | [optional] |
+| **image_url** | **String** |  | [optional] |
 | **additional_image_urls** | **Array&lt;String&gt;** |  | [optional] |
 | **images** | **Array&lt;Hash&lt;String, Object&gt;&gt;** |  | [optional] |
 | **variants** | [**Array&lt;Variant&gt;**](Variant.md) |  | [optional] |
-| **is_selling_fast** | [**Issellingfast**](Issellingfast.md) |  | [optional] |
-| **is_restocking_soon** | [**Isrestockingsoon**](Isrestockingsoon.md) |  | [optional] |
-| **is_in_stock** | [**Isinstock**](Isinstock.md) |  | [optional] |
-| **gender** | [**Gender**](Gender.md) |  | [optional] |
-| **description** | [**Description1**](Description1.md) |  | [optional] |
-| **ratings** | [**Ratings**](Ratings.md) |  | [optional] |
+| **is_selling_fast** | **Boolean** |  | [optional] |
+| **is_restocking_soon** | **Boolean** |  | [optional] |
+| **is_in_stock** | **Boolean** |  | [optional] |
+| **gender** | **String** |  | [optional] |
+| **description** | **Hash&lt;String, Object&gt;** |  | [optional] |
+| **ratings** | **Hash&lt;String, Object&gt;** |  | [optional] |
 | **breadcrumbs** | **Array&lt;Hash&lt;String, Object&gt;&gt;** |  | [optional] |
 
 ## Example

@@ -5,7 +5,7 @@
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **requests** | [**Array&lt;BatchItem&gt;**](BatchItem.md) |  |  |
-| **callback_url** | **String** |  | [optional] |
+| **callback_url** | **String** | Webhook for every item. | [optional] |
 
 ## Example
 

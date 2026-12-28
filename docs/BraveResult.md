@@ -7,45 +7,45 @@
 | **position** | **Integer** |  |  |
 | **title** | **String** |  |  |
 | **url** | **String** |  |  |
-| **snippet** | [**Snippet**](Snippet.md) |  | [optional] |
-| **description** | [**Description**](Description.md) |  | [optional] |
-| **display_url** | [**DisplayUrl**](DisplayUrl.md) |  | [optional] |
-| **site_name** | [**SiteName**](SiteName.md) |  | [optional] |
-| **language** | [**Language1**](Language1.md) |  | [optional] |
-| **type** | [**Type**](Type.md) |  | [optional] |
-| **subtype** | [**Subtype**](Subtype.md) |  | [optional] |
-| **is_live** | [**IsLive**](IsLive.md) |  | [optional] |
-| **profile** | [**Profile**](Profile.md) |  | [optional] |
-| **meta_url** | [**MetaUrl**](MetaUrl.md) |  | [optional] |
-| **thumbnail** | [**Thumbnail**](Thumbnail.md) |  | [optional] |
-| **age** | [**Age**](Age.md) |  | [optional] |
-| **page_age** | [**PageAge**](PageAge.md) |  | [optional] |
-| **published_at** | [**PublishedAt**](PublishedAt.md) |  | [optional] |
-| **published_utc** | [**PublishedUtc**](PublishedUtc.md) |  | [optional] |
-| **page_fetched** | [**PageFetched**](PageFetched.md) |  | [optional] |
-| **page_fetched_at** | [**PageFetchedAt**](PageFetchedAt.md) |  | [optional] |
-| **page_fetched_utc** | [**PageFetchedUtc**](PageFetchedUtc.md) |  | [optional] |
+| **snippet** | **String** |  | [optional] |
+| **description** | **String** |  | [optional] |
+| **display_url** | **String** |  | [optional] |
+| **site_name** | **String** |  | [optional] |
+| **language** | **String** |  | [optional] |
+| **type** | **String** |  | [optional] |
+| **subtype** | **String** |  | [optional] |
+| **is_live** | **Boolean** |  | [optional] |
+| **profile** | **Hash&lt;String, Object&gt;** |  | [optional] |
+| **meta_url** | **Hash&lt;String, Object&gt;** |  | [optional] |
+| **thumbnail** | **Hash&lt;String, Object&gt;** |  | [optional] |
+| **age** | **String** |  | [optional] |
+| **page_age** | **String** |  | [optional] |
+| **published_at** | **String** |  | [optional] |
+| **published_utc** | **Float** |  | [optional] |
+| **page_fetched** | **String** |  | [optional] |
+| **page_fetched_at** | **String** |  | [optional] |
+| **page_fetched_utc** | **Float** |  | [optional] |
 | **sitelinks** | **Array&lt;Hash&lt;String, Object&gt;&gt;** |  | [optional] |
-| **article** | [**Article**](Article.md) |  | [optional] |
-| **book** | [**Book**](Book.md) |  | [optional] |
-| **organization** | [**Organization**](Organization.md) |  | [optional] |
-| **location** | [**Location1**](Location1.md) |  | [optional] |
-| **product** | [**Product1**](Product1.md) |  | [optional] |
-| **product_cluster** | [**ProductCluster**](ProductCluster.md) |  | [optional] |
-| **rating** | [**Rating**](Rating.md) |  | [optional] |
-| **recipe** | [**Recipe**](Recipe.md) |  | [optional] |
-| **review** | [**Review1**](Review1.md) |  | [optional] |
-| **software** | [**Software**](Software.md) |  | [optional] |
-| **faq** | [**Faq**](Faq.md) |  | [optional] |
-| **qa** | [**Qa**](Qa.md) |  | [optional] |
-| **deep_results** | [**DeepResults**](DeepResults.md) |  | [optional] |
-| **cluster** | [**Cluster**](Cluster.md) |  | [optional] |
-| **video** | [**Video**](Video.md) |  | [optional] |
-| **properties** | [**Properties**](Properties.md) |  | [optional] |
-| **data** | [**Data**](Data.md) |  | [optional] |
-| **family_friendly** | [**FamilyFriendly**](FamilyFriendly.md) |  | [optional] |
-| **confidence** | [**Confidence**](Confidence.md) |  | [optional] |
-| **source** | [**Source**](Source.md) |  | [optional] |
+| **article** | **Hash&lt;String, Object&gt;** |  | [optional] |
+| **book** | **Hash&lt;String, Object&gt;** |  | [optional] |
+| **organization** | **Hash&lt;String, Object&gt;** |  | [optional] |
+| **location** | **Hash&lt;String, Object&gt;** |  | [optional] |
+| **product** | **Hash&lt;String, Object&gt;** |  | [optional] |
+| **product_cluster** | **Array&lt;Hash&lt;String, Object&gt;&gt;** |  | [optional] |
+| **rating** | **Hash&lt;String, Object&gt;** |  | [optional] |
+| **recipe** | **Hash&lt;String, Object&gt;** |  | [optional] |
+| **review** | **Hash&lt;String, Object&gt;** |  | [optional] |
+| **software** | **Hash&lt;String, Object&gt;** |  | [optional] |
+| **faq** | **Object** |  | [optional] |
+| **qa** | **Hash&lt;String, Object&gt;** |  | [optional] |
+| **deep_results** | **Hash&lt;String, Object&gt;** |  | [optional] |
+| **cluster** | **Array&lt;Hash&lt;String, Object&gt;&gt;** |  | [optional] |
+| **video** | **Hash&lt;String, Object&gt;** |  | [optional] |
+| **properties** | **Hash&lt;String, Object&gt;** |  | [optional] |
+| **data** | **Hash&lt;String, Object&gt;** |  | [optional] |
+| **family_friendly** | **Boolean** |  | [optional] |
+| **confidence** | **String** |  | [optional] |
+| **source** | **String** |  | [optional] |
 
 ## Example
 

@@ -4,7 +4,7 @@
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **loc** | [**Array&lt;ValidationErrorLocInner&gt;**](ValidationErrorLocInner.md) |  |  |
+| **loc** | **Array&lt;Object&gt;** |  |  |
 | **msg** | **String** |  |  |
 | **type** | **String** |  |  |
 

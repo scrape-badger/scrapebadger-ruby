@@ -7,7 +7,7 @@
 | **has_next** | **Boolean** |  |  |
 | **page** | **Integer** |  | [optional] |
 | **next_page** | **Integer** |  | [optional] |
-| **next_page_token** | **String** |  | [optional] |
+| **next_page_token** | **String** | Opaque cursor for the stars tab only. | [optional] |
 | **total** | **Integer** |  | [optional] |
 | **page_count** | **Integer** |  | [optional] |
 

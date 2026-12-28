@@ -6,7 +6,7 @@
 | ---- | ---- | ----------- | ----- |
 | **name** | **String** |  |  |
 | **link** | **String** |  |  |
-| **repository_count** | **Integer** |  | [optional] |
+| **repository_count** | **Integer** | Star lists only: how many repositories the list holds. | [optional] |
 
 ## Example
 

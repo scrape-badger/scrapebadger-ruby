@@ -19,6 +19,7 @@ module ScrapeBadger
 
     attr_accessor :link
 
+    # Star lists only: how many repositories the list holds.
     attr_accessor :repository_count
 
     # Attribute mapping from ruby-style variable name to JSON key.

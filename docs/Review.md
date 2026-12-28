@@ -11,15 +11,15 @@
 | **rating** | **Integer** |  |  |
 | **language** | **String** |  | [optional] |
 | **published_at** | **String** |  | [optional] |
-| **experienced_at** | **String** |  | [optional] |
+| **experienced_at** | **String** | Date of the experience. | [optional] |
 | **updated_at** | **String** |  | [optional] |
 | **likes** | **Integer** |  |  |
-| **source** | **String** |  | [optional] |
+| **source** | **String** | How the review was collected, e.g. Organic, Invitation. | [optional] |
 | **is_verified** | **Boolean** |  |  |
 | **verification_level** | **String** |  | [optional] |
 | **verification_source** | **String** |  | [optional] |
 | **consumer** | [**Consumer**](Consumer.md) |  |  |
-| **reply** | [**Reply**](Reply.md) |  | [optional] |
+| **reply** | [**Reply**](Reply.md) | The business&#39;s public reply. | [optional] |
 
 ## Example
 

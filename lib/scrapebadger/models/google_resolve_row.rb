@@ -16,12 +16,16 @@ require 'time'
 module ScrapeBadger
   # One row of the answer: resolved, not ready or failed. Fields sent on the row are returned too.
   class GoogleResolveRow
+    # On a resolved row: the result's own URL. On any other row: the `link` that was sent, if any.
     attr_accessor :link
 
+    # Absent on a resolved row. On a row that is not ready: the token to send next time. It can differ from the one sent, so keep the latest. On a failed row: the token that was sent.
     attr_accessor :link_token
 
+    # Set on a row that is not ready: how many seconds to wait before sending its `link_token` again. At least 1.
     attr_accessor :retry_after_seconds
 
+    # Set on a failed row: why the link will not resolve. Do not send this `link_token` again.
     attr_accessor :error
 
     # Attribute mapping from ruby-style variable name to JSON key.

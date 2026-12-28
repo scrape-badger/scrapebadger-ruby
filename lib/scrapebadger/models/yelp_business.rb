@@ -35,6 +35,7 @@ module ScrapeBadger
 
     attr_accessor :review_count
 
+    # Price symbols as shown, e.g. $$.
     attr_accessor :price
 
     attr_accessor :price_level
@@ -43,16 +44,19 @@ module ScrapeBadger
 
     attr_accessor :neighborhoods
 
+    # Street line as shown on the card.
     attr_accessor :address
 
     attr_accessor :city
 
+    # Shown on sponsored cards only.
     attr_accessor :phone
 
     attr_accessor :timezone
 
     attr_accessor :opening_hours
 
+    # Short excerpt, not a full review.
     attr_accessor :snippet
 
     attr_accessor :snippet_type
@@ -71,6 +75,7 @@ module ScrapeBadger
 
     attr_accessor :has_verified_license
 
+    # Ads only: Yelp's ad slot.
     attr_accessor :ad_placement
 
     # Attribute mapping from ruby-style variable name to JSON key.

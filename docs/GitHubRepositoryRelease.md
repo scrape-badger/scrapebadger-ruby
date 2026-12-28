@@ -7,7 +7,7 @@
 | **name** | **String** |  |  |
 | **link** | **String** |  |  |
 | **tag** | **String** |  | [optional] |
-| **published_at** | **String** |  | [optional] |
+| **published_at** | **Time** |  | [optional] |
 | **published_utc** | **Float** |  | [optional] |
 
 ## Example

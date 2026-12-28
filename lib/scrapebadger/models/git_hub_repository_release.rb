@@ -47,7 +47,7 @@ module ScrapeBadger
         :'name' => :'String',
         :'link' => :'String',
         :'tag' => :'String',
-        :'published_at' => :'String',
+        :'published_at' => :'Time',
         :'published_utc' => :'Float'
       }
     end
