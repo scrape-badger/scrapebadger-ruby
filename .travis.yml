@@ -8,4 +8,4 @@ script:
   - bundle install --path vendor/bundle
   - bundle exec rspec
   - gem build scrapebadger.gemspec
-  - gem install ./scrapebadger-0.2.1.gem
+  - gem install ./scrapebadger-0.2.2.gem
