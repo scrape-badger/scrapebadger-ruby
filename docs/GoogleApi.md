@@ -4291,6 +4291,7 @@ opts = {
   start: 789, # Integer | Number of results to skip.
   free_shipping: true, # Boolean | Only products with free shipping.
   on_sale: true, # Boolean | Only products on sale.
+  include_ads: true, # Boolean | When the results page has no sponsored products, read them from Google's ad preview for the same search and country. ads_status then says present, absent (Google sent the preview and it had none) or unavailable (a retry may return them). Adds a few seconds when the preview is needed. First page only.
   safe: 'safe_example', # String | SafeSearch: `active` or `off`.
   nfpr: 789, # Integer | `1` turns off results for a corrected spelling.
   tbs: 'tbs_example', # String | Google's own advanced filter string.
@@ -4347,6 +4348,7 @@ end
 | **start** | **Integer** | Number of results to skip. | [optional] |
 | **free_shipping** | **Boolean** | Only products with free shipping. | [optional][default to false] |
 | **on_sale** | **Boolean** | Only products on sale. | [optional][default to false] |
+| **include_ads** | **Boolean** | When the results page has no sponsored products, read them from Google&#39;s ad preview for the same search and country. ads_status then says present, absent (Google sent the preview and it had none) or unavailable (a retry may return them). Adds a few seconds when the preview is needed. First page only. | [optional][default to false] |
 | **safe** | **String** | SafeSearch: &#x60;active&#x60; or &#x60;off&#x60;. | [optional][default to &#39;off&#39;] |
 | **nfpr** | **Integer** | &#x60;1&#x60; turns off results for a corrected spelling. | [optional][default to 0] |
 | **tbs** | **String** | Google&#39;s own advanced filter string. | [optional] |

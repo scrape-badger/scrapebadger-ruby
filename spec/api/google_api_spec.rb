@@ -1124,6 +1124,7 @@ describe 'GoogleApi' do
   # @option opts [Integer] :start Number of results to skip.
   # @option opts [Boolean] :free_shipping Only products with free shipping.
   # @option opts [Boolean] :on_sale Only products on sale.
+  # @option opts [Boolean] :include_ads When the results page has no sponsored products, read them from Google&#39;s ad preview for the same search and country. ads_status then says present, absent (Google sent the preview and it had none) or unavailable (a retry may return them). Adds a few seconds when the preview is needed. First page only.
   # @option opts [String] :safe SafeSearch: &#x60;active&#x60; or &#x60;off&#x60;.
   # @option opts [Integer] :nfpr &#x60;1&#x60; turns off results for a corrected spelling.
   # @option opts [String] :tbs Google&#39;s own advanced filter string.

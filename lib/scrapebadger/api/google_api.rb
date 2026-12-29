@@ -5745,6 +5745,7 @@ module ScrapeBadger
     # @option opts [Integer] :start Number of results to skip.
     # @option opts [Boolean] :free_shipping Only products with free shipping. (default to false)
     # @option opts [Boolean] :on_sale Only products on sale. (default to false)
+    # @option opts [Boolean] :include_ads When the results page has no sponsored products, read them from Google&#39;s ad preview for the same search and country. ads_status then says present, absent (Google sent the preview and it had none) or unavailable (a retry may return them). Adds a few seconds when the preview is needed. First page only. (default to false)
     # @option opts [String] :safe SafeSearch: &#x60;active&#x60; or &#x60;off&#x60;. (default to 'off')
     # @option opts [Integer] :nfpr &#x60;1&#x60; turns off results for a corrected spelling. (default to 0)
     # @option opts [String] :tbs Google&#39;s own advanced filter string.
@@ -5776,6 +5777,7 @@ module ScrapeBadger
     # @option opts [Integer] :start Number of results to skip.
     # @option opts [Boolean] :free_shipping Only products with free shipping. (default to false)
     # @option opts [Boolean] :on_sale Only products on sale. (default to false)
+    # @option opts [Boolean] :include_ads When the results page has no sponsored products, read them from Google&#39;s ad preview for the same search and country. ads_status then says present, absent (Google sent the preview and it had none) or unavailable (a retry may return them). Adds a few seconds when the preview is needed. First page only. (default to false)
     # @option opts [String] :safe SafeSearch: &#x60;active&#x60; or &#x60;off&#x60;. (default to 'off')
     # @option opts [Integer] :nfpr &#x60;1&#x60; turns off results for a corrected spelling. (default to 0)
     # @option opts [String] :tbs Google&#39;s own advanced filter string.
@@ -5850,6 +5852,7 @@ module ScrapeBadger
       query_params[:'start'] = opts[:'start'] if !opts[:'start'].nil?
       query_params[:'free_shipping'] = opts[:'free_shipping'] if !opts[:'free_shipping'].nil?
       query_params[:'on_sale'] = opts[:'on_sale'] if !opts[:'on_sale'].nil?
+      query_params[:'include_ads'] = opts[:'include_ads'] if !opts[:'include_ads'].nil?
       query_params[:'safe'] = opts[:'safe'] if !opts[:'safe'].nil?
       query_params[:'nfpr'] = opts[:'nfpr'] if !opts[:'nfpr'].nil?
       query_params[:'tbs'] = opts[:'tbs'] if !opts[:'tbs'].nil?
