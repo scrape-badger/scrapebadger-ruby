@@ -130,6 +130,8 @@ module ScrapeBadger
     # Channel about
     # @param channel_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :gl Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+    # @option opts [String] :hl Language of the answer, e.g. &#x60;en&#x60;.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -146,6 +148,8 @@ module ScrapeBadger
     # Channel about
     # @param channel_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :gl Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+    # @option opts [String] :hl Language of the answer, e.g. &#x60;en&#x60;.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -188,6 +192,8 @@ module ScrapeBadger
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'gl'] = opts[:'gl'] if !opts[:'gl'].nil?
+      query_params[:'hl'] = opts[:'hl'] if !opts[:'hl'].nil?
       query_params[:'async'] = opts[:'async'] if !opts[:'async'].nil?
       query_params[:'async_wait'] = opts[:'async_wait'] if !opts[:'async_wait'].nil?
       query_params[:'callback_url'] = opts[:'callback_url'] if !opts[:'callback_url'].nil?
@@ -233,6 +239,9 @@ module ScrapeBadger
     # Channel playlists
     # @param channel_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :gl Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+    # @option opts [String] :hl Language of the answer, e.g. &#x60;en&#x60;.
+    # @option opts [String] :continuation Token of the next page, from the previous answer.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -249,6 +258,9 @@ module ScrapeBadger
     # Channel playlists
     # @param channel_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :gl Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+    # @option opts [String] :hl Language of the answer, e.g. &#x60;en&#x60;.
+    # @option opts [String] :continuation Token of the next page, from the previous answer.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -291,6 +303,9 @@ module ScrapeBadger
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'gl'] = opts[:'gl'] if !opts[:'gl'].nil?
+      query_params[:'hl'] = opts[:'hl'] if !opts[:'hl'].nil?
+      query_params[:'continuation'] = opts[:'continuation'] if !opts[:'continuation'].nil?
       query_params[:'async'] = opts[:'async'] if !opts[:'async'].nil?
       query_params[:'async_wait'] = opts[:'async_wait'] if !opts[:'async_wait'].nil?
       query_params[:'callback_url'] = opts[:'callback_url'] if !opts[:'callback_url'].nil?
@@ -336,6 +351,10 @@ module ScrapeBadger
     # Channel shorts
     # @param channel_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [Boolean] :include_published_at Also look up when each Short was published. Slower. (default to false)
+    # @option opts [String] :gl Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+    # @option opts [String] :hl Language of the answer, e.g. &#x60;en&#x60;.
+    # @option opts [String] :continuation Token of the next page, from the previous answer.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -352,6 +371,10 @@ module ScrapeBadger
     # Channel shorts
     # @param channel_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [Boolean] :include_published_at Also look up when each Short was published. Slower. (default to false)
+    # @option opts [String] :gl Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+    # @option opts [String] :hl Language of the answer, e.g. &#x60;en&#x60;.
+    # @option opts [String] :continuation Token of the next page, from the previous answer.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -394,6 +417,10 @@ module ScrapeBadger
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'include_published_at'] = opts[:'include_published_at'] if !opts[:'include_published_at'].nil?
+      query_params[:'gl'] = opts[:'gl'] if !opts[:'gl'].nil?
+      query_params[:'hl'] = opts[:'hl'] if !opts[:'hl'].nil?
+      query_params[:'continuation'] = opts[:'continuation'] if !opts[:'continuation'].nil?
       query_params[:'async'] = opts[:'async'] if !opts[:'async'].nil?
       query_params[:'async_wait'] = opts[:'async_wait'] if !opts[:'async_wait'].nil?
       query_params[:'callback_url'] = opts[:'callback_url'] if !opts[:'callback_url'].nil?
@@ -439,6 +466,9 @@ module ScrapeBadger
     # Channel streams
     # @param channel_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :gl Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+    # @option opts [String] :hl Language of the answer, e.g. &#x60;en&#x60;.
+    # @option opts [String] :continuation Token of the next page, from the previous answer.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -455,6 +485,9 @@ module ScrapeBadger
     # Channel streams
     # @param channel_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :gl Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+    # @option opts [String] :hl Language of the answer, e.g. &#x60;en&#x60;.
+    # @option opts [String] :continuation Token of the next page, from the previous answer.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -497,6 +530,9 @@ module ScrapeBadger
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'gl'] = opts[:'gl'] if !opts[:'gl'].nil?
+      query_params[:'hl'] = opts[:'hl'] if !opts[:'hl'].nil?
+      query_params[:'continuation'] = opts[:'continuation'] if !opts[:'continuation'].nil?
       query_params[:'async'] = opts[:'async'] if !opts[:'async'].nil?
       query_params[:'async_wait'] = opts[:'async_wait'] if !opts[:'async_wait'].nil?
       query_params[:'callback_url'] = opts[:'callback_url'] if !opts[:'callback_url'].nil?
@@ -542,6 +578,9 @@ module ScrapeBadger
     # Channel videos
     # @param channel_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :gl Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+    # @option opts [String] :hl Language of the answer, e.g. &#x60;en&#x60;.
+    # @option opts [String] :continuation Token of the next page, from the previous answer.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -558,6 +597,9 @@ module ScrapeBadger
     # Channel videos
     # @param channel_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :gl Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+    # @option opts [String] :hl Language of the answer, e.g. &#x60;en&#x60;.
+    # @option opts [String] :continuation Token of the next page, from the previous answer.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -600,6 +642,9 @@ module ScrapeBadger
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'gl'] = opts[:'gl'] if !opts[:'gl'].nil?
+      query_params[:'hl'] = opts[:'hl'] if !opts[:'hl'].nil?
+      query_params[:'continuation'] = opts[:'continuation'] if !opts[:'continuation'].nil?
       query_params[:'async'] = opts[:'async'] if !opts[:'async'].nil?
       query_params[:'async_wait'] = opts[:'async_wait'] if !opts[:'async_wait'].nil?
       query_params[:'callback_url'] = opts[:'callback_url'] if !opts[:'callback_url'].nil?
@@ -647,6 +692,8 @@ module ScrapeBadger
     # @param comment_id [String] 
     # @param continuation [String] Replies continuation token
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :gl Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+    # @option opts [String] :hl Language of the answer, e.g. &#x60;en&#x60;.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -665,6 +712,8 @@ module ScrapeBadger
     # @param comment_id [String] 
     # @param continuation [String] Replies continuation token
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :gl Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+    # @option opts [String] :hl Language of the answer, e.g. &#x60;en&#x60;.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -716,6 +765,8 @@ module ScrapeBadger
       # query parameters
       query_params = opts[:query_params] || {}
       query_params[:'continuation'] = continuation
+      query_params[:'gl'] = opts[:'gl'] if !opts[:'gl'].nil?
+      query_params[:'hl'] = opts[:'hl'] if !opts[:'hl'].nil?
       query_params[:'async'] = opts[:'async'] if !opts[:'async'].nil?
       query_params[:'async_wait'] = opts[:'async_wait'] if !opts[:'async_wait'].nil?
       query_params[:'callback_url'] = opts[:'callback_url'] if !opts[:'callback_url'].nil?
@@ -761,6 +812,9 @@ module ScrapeBadger
     # Community post comments
     # @param post_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :gl Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+    # @option opts [String] :hl Language of the answer, e.g. &#x60;en&#x60;.
+    # @option opts [String] :continuation Token of the next page, from the previous answer.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -777,6 +831,9 @@ module ScrapeBadger
     # Community post comments
     # @param post_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :gl Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+    # @option opts [String] :hl Language of the answer, e.g. &#x60;en&#x60;.
+    # @option opts [String] :continuation Token of the next page, from the previous answer.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -819,6 +876,9 @@ module ScrapeBadger
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'gl'] = opts[:'gl'] if !opts[:'gl'].nil?
+      query_params[:'hl'] = opts[:'hl'] if !opts[:'hl'].nil?
+      query_params[:'continuation'] = opts[:'continuation'] if !opts[:'continuation'].nil?
       query_params[:'async'] = opts[:'async'] if !opts[:'async'].nil?
       query_params[:'async_wait'] = opts[:'async_wait'] if !opts[:'async_wait'].nil?
       query_params[:'callback_url'] = opts[:'callback_url'] if !opts[:'callback_url'].nil?
@@ -864,6 +924,9 @@ module ScrapeBadger
     # Community posts
     # @param channel_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :gl Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+    # @option opts [String] :hl Language of the answer, e.g. &#x60;en&#x60;.
+    # @option opts [String] :continuation Token of the next page, from the previous answer.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -880,6 +943,9 @@ module ScrapeBadger
     # Community posts
     # @param channel_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :gl Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+    # @option opts [String] :hl Language of the answer, e.g. &#x60;en&#x60;.
+    # @option opts [String] :continuation Token of the next page, from the previous answer.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -922,6 +988,9 @@ module ScrapeBadger
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'gl'] = opts[:'gl'] if !opts[:'gl'].nil?
+      query_params[:'hl'] = opts[:'hl'] if !opts[:'hl'].nil?
+      query_params[:'continuation'] = opts[:'continuation'] if !opts[:'continuation'].nil?
       query_params[:'async'] = opts[:'async'] if !opts[:'async'].nil?
       query_params[:'async_wait'] = opts[:'async_wait'] if !opts[:'async_wait'].nil?
       query_params[:'callback_url'] = opts[:'callback_url'] if !opts[:'callback_url'].nil?
@@ -1064,6 +1133,8 @@ module ScrapeBadger
     # Get a community post
     # @param post_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :gl Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+    # @option opts [String] :hl Language of the answer, e.g. &#x60;en&#x60;.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -1080,6 +1151,8 @@ module ScrapeBadger
     # Get a community post
     # @param post_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :gl Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+    # @option opts [String] :hl Language of the answer, e.g. &#x60;en&#x60;.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -1122,6 +1195,8 @@ module ScrapeBadger
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'gl'] = opts[:'gl'] if !opts[:'gl'].nil?
+      query_params[:'hl'] = opts[:'hl'] if !opts[:'hl'].nil?
       query_params[:'async'] = opts[:'async'] if !opts[:'async'].nil?
       query_params[:'async_wait'] = opts[:'async_wait'] if !opts[:'async_wait'].nil?
       query_params[:'callback_url'] = opts[:'callback_url'] if !opts[:'callback_url'].nil?
@@ -1167,6 +1242,8 @@ module ScrapeBadger
     # Get a mix / radio queue
     # @param playlist_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :gl Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+    # @option opts [String] :hl Language of the answer, e.g. &#x60;en&#x60;.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -1183,6 +1260,8 @@ module ScrapeBadger
     # Get a mix / radio queue
     # @param playlist_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :gl Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+    # @option opts [String] :hl Language of the answer, e.g. &#x60;en&#x60;.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -1225,6 +1304,8 @@ module ScrapeBadger
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'gl'] = opts[:'gl'] if !opts[:'gl'].nil?
+      query_params[:'hl'] = opts[:'hl'] if !opts[:'hl'].nil?
       query_params[:'async'] = opts[:'async'] if !opts[:'async'].nil?
       query_params[:'async_wait'] = opts[:'async_wait'] if !opts[:'async_wait'].nil?
       query_params[:'callback_url'] = opts[:'callback_url'] if !opts[:'callback_url'].nil?
@@ -1270,6 +1351,8 @@ module ScrapeBadger
     # Get a Short
     # @param video_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :gl Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+    # @option opts [String] :hl Language of the answer, e.g. &#x60;en&#x60;.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -1286,6 +1369,8 @@ module ScrapeBadger
     # Get a Short
     # @param video_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :gl Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+    # @option opts [String] :hl Language of the answer, e.g. &#x60;en&#x60;.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -1328,6 +1413,8 @@ module ScrapeBadger
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'gl'] = opts[:'gl'] if !opts[:'gl'].nil?
+      query_params[:'hl'] = opts[:'hl'] if !opts[:'hl'].nil?
       query_params[:'async'] = opts[:'async'] if !opts[:'async'].nil?
       query_params[:'async_wait'] = opts[:'async_wait'] if !opts[:'async_wait'].nil?
       query_params[:'callback_url'] = opts[:'callback_url'] if !opts[:'callback_url'].nil?
@@ -1484,6 +1571,8 @@ module ScrapeBadger
     # Get playlist detail
     # @param playlist_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :gl Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+    # @option opts [String] :hl Language of the answer, e.g. &#x60;en&#x60;.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -1500,6 +1589,8 @@ module ScrapeBadger
     # Get playlist detail
     # @param playlist_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :gl Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+    # @option opts [String] :hl Language of the answer, e.g. &#x60;en&#x60;.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -1542,6 +1633,8 @@ module ScrapeBadger
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'gl'] = opts[:'gl'] if !opts[:'gl'].nil?
+      query_params[:'hl'] = opts[:'hl'] if !opts[:'hl'].nil?
       query_params[:'async'] = opts[:'async'] if !opts[:'async'].nil?
       query_params[:'async_wait'] = opts[:'async_wait'] if !opts[:'async_wait'].nil?
       query_params[:'callback_url'] = opts[:'callback_url'] if !opts[:'callback_url'].nil?
@@ -1697,6 +1790,9 @@ module ScrapeBadger
 
     # Guest home feed
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :gl Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+    # @option opts [String] :hl Language of the answer, e.g. &#x60;en&#x60;.
+    # @option opts [String] :continuation Token of the next page, from the previous answer.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -1712,6 +1808,9 @@ module ScrapeBadger
 
     # Guest home feed
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :gl Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+    # @option opts [String] :hl Language of the answer, e.g. &#x60;en&#x60;.
+    # @option opts [String] :continuation Token of the next page, from the previous answer.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -1750,6 +1849,9 @@ module ScrapeBadger
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'gl'] = opts[:'gl'] if !opts[:'gl'].nil?
+      query_params[:'hl'] = opts[:'hl'] if !opts[:'hl'].nil?
+      query_params[:'continuation'] = opts[:'continuation'] if !opts[:'continuation'].nil?
       query_params[:'async'] = opts[:'async'] if !opts[:'async'].nil?
       query_params[:'async_wait'] = opts[:'async_wait'] if !opts[:'async_wait'].nil?
       query_params[:'callback_url'] = opts[:'callback_url'] if !opts[:'callback_url'].nil?
@@ -1907,6 +2009,8 @@ module ScrapeBadger
     # List caption tracks
     # @param video_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :gl Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+    # @option opts [String] :hl Language of the answer, e.g. &#x60;en&#x60;.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -1923,6 +2027,8 @@ module ScrapeBadger
     # List caption tracks
     # @param video_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :gl Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+    # @option opts [String] :hl Language of the answer, e.g. &#x60;en&#x60;.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -1965,6 +2071,8 @@ module ScrapeBadger
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'gl'] = opts[:'gl'] if !opts[:'gl'].nil?
+      query_params[:'hl'] = opts[:'hl'] if !opts[:'hl'].nil?
       query_params[:'async'] = opts[:'async'] if !opts[:'async'].nil?
       query_params[:'async_wait'] = opts[:'async_wait'] if !opts[:'async_wait'].nil?
       query_params[:'callback_url'] = opts[:'callback_url'] if !opts[:'callback_url'].nil?
@@ -2012,6 +2120,8 @@ module ScrapeBadger
     # @param [Hash] opts the optional parameters
     # @option opts [String] :continuation 
     # @option opts [Boolean] :replay  (default to false)
+    # @option opts [String] :gl Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+    # @option opts [String] :hl Language of the answer, e.g. &#x60;en&#x60;.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -2030,6 +2140,8 @@ module ScrapeBadger
     # @param [Hash] opts the optional parameters
     # @option opts [String] :continuation 
     # @option opts [Boolean] :replay  (default to false)
+    # @option opts [String] :gl Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+    # @option opts [String] :hl Language of the answer, e.g. &#x60;en&#x60;.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -2074,6 +2186,8 @@ module ScrapeBadger
       query_params = opts[:query_params] || {}
       query_params[:'continuation'] = opts[:'continuation'] if !opts[:'continuation'].nil?
       query_params[:'replay'] = opts[:'replay'] if !opts[:'replay'].nil?
+      query_params[:'gl'] = opts[:'gl'] if !opts[:'gl'].nil?
+      query_params[:'hl'] = opts[:'hl'] if !opts[:'hl'].nil?
       query_params[:'async'] = opts[:'async'] if !opts[:'async'].nil?
       query_params[:'async_wait'] = opts[:'async_wait'] if !opts[:'async_wait'].nil?
       query_params[:'callback_url'] = opts[:'callback_url'] if !opts[:'callback_url'].nil?
@@ -2223,6 +2337,9 @@ module ScrapeBadger
     # Playlist items page
     # @param playlist_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :gl Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+    # @option opts [String] :hl Language of the answer, e.g. &#x60;en&#x60;.
+    # @option opts [String] :continuation Token of the next page, from the previous answer.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -2239,6 +2356,9 @@ module ScrapeBadger
     # Playlist items page
     # @param playlist_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :gl Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+    # @option opts [String] :hl Language of the answer, e.g. &#x60;en&#x60;.
+    # @option opts [String] :continuation Token of the next page, from the previous answer.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -2281,6 +2401,9 @@ module ScrapeBadger
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'gl'] = opts[:'gl'] if !opts[:'gl'].nil?
+      query_params[:'hl'] = opts[:'hl'] if !opts[:'hl'].nil?
+      query_params[:'continuation'] = opts[:'continuation'] if !opts[:'continuation'].nil?
       query_params[:'async'] = opts[:'async'] if !opts[:'async'].nil?
       query_params[:'async_wait'] = opts[:'async_wait'] if !opts[:'async_wait'].nil?
       query_params[:'callback_url'] = opts[:'callback_url'] if !opts[:'callback_url'].nil?
@@ -2326,6 +2449,9 @@ module ScrapeBadger
     # Related videos
     # @param video_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :gl Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+    # @option opts [String] :hl Language of the answer, e.g. &#x60;en&#x60;.
+    # @option opts [String] :continuation Token of the next page, from the previous answer.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -2342,6 +2468,9 @@ module ScrapeBadger
     # Related videos
     # @param video_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :gl Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+    # @option opts [String] :hl Language of the answer, e.g. &#x60;en&#x60;.
+    # @option opts [String] :continuation Token of the next page, from the previous answer.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -2384,6 +2513,9 @@ module ScrapeBadger
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'gl'] = opts[:'gl'] if !opts[:'gl'].nil?
+      query_params[:'hl'] = opts[:'hl'] if !opts[:'hl'].nil?
+      query_params[:'continuation'] = opts[:'continuation'] if !opts[:'continuation'].nil?
       query_params[:'async'] = opts[:'async'] if !opts[:'async'].nil?
       query_params[:'async_wait'] = opts[:'async_wait'] if !opts[:'async_wait'].nil?
       query_params[:'callback_url'] = opts[:'callback_url'] if !opts[:'callback_url'].nil?
@@ -2430,6 +2562,8 @@ module ScrapeBadger
     # @param [Hash] opts the optional parameters
     # @option opts [String] :handle 
     # @option opts [String] :url 
+    # @option opts [String] :gl Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+    # @option opts [String] :hl Language of the answer, e.g. &#x60;en&#x60;.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -2447,6 +2581,8 @@ module ScrapeBadger
     # @param [Hash] opts the optional parameters
     # @option opts [String] :handle 
     # @option opts [String] :url 
+    # @option opts [String] :gl Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+    # @option opts [String] :hl Language of the answer, e.g. &#x60;en&#x60;.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -2487,6 +2623,8 @@ module ScrapeBadger
       query_params = opts[:query_params] || {}
       query_params[:'handle'] = opts[:'handle'] if !opts[:'handle'].nil?
       query_params[:'url'] = opts[:'url'] if !opts[:'url'].nil?
+      query_params[:'gl'] = opts[:'gl'] if !opts[:'gl'].nil?
+      query_params[:'hl'] = opts[:'hl'] if !opts[:'hl'].nil?
       query_params[:'async'] = opts[:'async'] if !opts[:'async'].nil?
       query_params[:'async_wait'] = opts[:'async_wait'] if !opts[:'async_wait'].nil?
       query_params[:'callback_url'] = opts[:'callback_url'] if !opts[:'callback_url'].nil?
@@ -2533,6 +2671,9 @@ module ScrapeBadger
     # @param channel_id [String] 
     # @param query [String] Search keywords
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :gl Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+    # @option opts [String] :hl Language of the answer, e.g. &#x60;en&#x60;.
+    # @option opts [String] :continuation Token of the next page, from the previous answer.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -2550,6 +2691,9 @@ module ScrapeBadger
     # @param channel_id [String] 
     # @param query [String] Search keywords
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :gl Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+    # @option opts [String] :hl Language of the answer, e.g. &#x60;en&#x60;.
+    # @option opts [String] :continuation Token of the next page, from the previous answer.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -2597,6 +2741,9 @@ module ScrapeBadger
       # query parameters
       query_params = opts[:query_params] || {}
       query_params[:'query'] = query
+      query_params[:'gl'] = opts[:'gl'] if !opts[:'gl'].nil?
+      query_params[:'hl'] = opts[:'hl'] if !opts[:'hl'].nil?
+      query_params[:'continuation'] = opts[:'continuation'] if !opts[:'continuation'].nil?
       query_params[:'async'] = opts[:'async'] if !opts[:'async'].nil?
       query_params[:'async_wait'] = opts[:'async_wait'] if !opts[:'async_wait'].nil?
       query_params[:'callback_url'] = opts[:'callback_url'] if !opts[:'callback_url'].nil?
@@ -2772,6 +2919,9 @@ module ScrapeBadger
     # Search YouTube Music
     # @param query [String] Search keywords
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :gl Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+    # @option opts [String] :hl Language of the answer, e.g. &#x60;en&#x60;.
+    # @option opts [String] :continuation Token of the next page, from the previous answer.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -2788,6 +2938,9 @@ module ScrapeBadger
     # Search YouTube Music
     # @param query [String] Search keywords
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :gl Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+    # @option opts [String] :hl Language of the answer, e.g. &#x60;en&#x60;.
+    # @option opts [String] :continuation Token of the next page, from the previous answer.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -2831,6 +2984,9 @@ module ScrapeBadger
       # query parameters
       query_params = opts[:query_params] || {}
       query_params[:'query'] = query
+      query_params[:'gl'] = opts[:'gl'] if !opts[:'gl'].nil?
+      query_params[:'hl'] = opts[:'hl'] if !opts[:'hl'].nil?
+      query_params[:'continuation'] = opts[:'continuation'] if !opts[:'continuation'].nil?
       query_params[:'async'] = opts[:'async'] if !opts[:'async'].nil?
       query_params[:'async_wait'] = opts[:'async_wait'] if !opts[:'async_wait'].nil?
       query_params[:'callback_url'] = opts[:'callback_url'] if !opts[:'callback_url'].nil?
@@ -2876,6 +3032,9 @@ module ScrapeBadger
     # Shorts by sound
     # @param sound_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :gl Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+    # @option opts [String] :hl Language of the answer, e.g. &#x60;en&#x60;.
+    # @option opts [String] :continuation Token of the next page, from the previous answer.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -2892,6 +3051,9 @@ module ScrapeBadger
     # Shorts by sound
     # @param sound_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :gl Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+    # @option opts [String] :hl Language of the answer, e.g. &#x60;en&#x60;.
+    # @option opts [String] :continuation Token of the next page, from the previous answer.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -2934,6 +3096,9 @@ module ScrapeBadger
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'gl'] = opts[:'gl'] if !opts[:'gl'].nil?
+      query_params[:'hl'] = opts[:'hl'] if !opts[:'hl'].nil?
+      query_params[:'continuation'] = opts[:'continuation'] if !opts[:'continuation'].nil?
       query_params[:'async'] = opts[:'async'] if !opts[:'async'].nil?
       query_params[:'async_wait'] = opts[:'async_wait'] if !opts[:'async_wait'].nil?
       query_params[:'callback_url'] = opts[:'callback_url'] if !opts[:'callback_url'].nil?
@@ -2981,6 +3146,7 @@ module ScrapeBadger
     # @param video_id [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [String] :client IOS|ANDROID|WEB (default to 'IOS')
+    # @option opts [String] :gl Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -2999,6 +3165,7 @@ module ScrapeBadger
     # @param video_id [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [String] :client IOS|ANDROID|WEB (default to 'IOS')
+    # @option opts [String] :gl Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -3042,6 +3209,7 @@ module ScrapeBadger
       # query parameters
       query_params = opts[:query_params] || {}
       query_params[:'client'] = opts[:'client'] if !opts[:'client'].nil?
+      query_params[:'gl'] = opts[:'gl'] if !opts[:'gl'].nil?
       query_params[:'async'] = opts[:'async'] if !opts[:'async'].nil?
       query_params[:'async_wait'] = opts[:'async_wait'] if !opts[:'async_wait'].nil?
       query_params[:'callback_url'] = opts[:'callback_url'] if !opts[:'callback_url'].nil?
@@ -3087,6 +3255,8 @@ module ScrapeBadger
     # Subscriber count (fast)
     # @param channel_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :gl Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+    # @option opts [String] :hl Language of the answer, e.g. &#x60;en&#x60;.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -3103,6 +3273,8 @@ module ScrapeBadger
     # Subscriber count (fast)
     # @param channel_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :gl Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+    # @option opts [String] :hl Language of the answer, e.g. &#x60;en&#x60;.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -3145,6 +3317,8 @@ module ScrapeBadger
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'gl'] = opts[:'gl'] if !opts[:'gl'].nil?
+      query_params[:'hl'] = opts[:'hl'] if !opts[:'hl'].nil?
       query_params[:'async'] = opts[:'async'] if !opts[:'async'].nil?
       query_params[:'async_wait'] = opts[:'async_wait'] if !opts[:'async_wait'].nil?
       query_params[:'callback_url'] = opts[:'callback_url'] if !opts[:'callback_url'].nil?
@@ -3286,6 +3460,9 @@ module ScrapeBadger
 
     # Trending shorts
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :gl Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+    # @option opts [String] :hl Language of the answer, e.g. &#x60;en&#x60;.
+    # @option opts [String] :continuation Token of the next page, from the previous answer.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -3301,6 +3478,9 @@ module ScrapeBadger
 
     # Trending shorts
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :gl Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+    # @option opts [String] :hl Language of the answer, e.g. &#x60;en&#x60;.
+    # @option opts [String] :continuation Token of the next page, from the previous answer.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -3339,6 +3519,9 @@ module ScrapeBadger
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'gl'] = opts[:'gl'] if !opts[:'gl'].nil?
+      query_params[:'hl'] = opts[:'hl'] if !opts[:'hl'].nil?
+      query_params[:'continuation'] = opts[:'continuation'] if !opts[:'continuation'].nil?
       query_params[:'async'] = opts[:'async'] if !opts[:'async'].nil?
       query_params[:'async_wait'] = opts[:'async_wait'] if !opts[:'async_wait'].nil?
       query_params[:'callback_url'] = opts[:'callback_url'] if !opts[:'callback_url'].nil?
@@ -3385,6 +3568,7 @@ module ScrapeBadger
     # @param [Hash] opts the optional parameters
     # @option opts [String] :gl 
     # @option opts [String] :type now|music|gaming|movies (default to 'now')
+    # @option opts [String] :hl Language of the answer, e.g. &#x60;en&#x60;.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -3402,6 +3586,7 @@ module ScrapeBadger
     # @param [Hash] opts the optional parameters
     # @option opts [String] :gl 
     # @option opts [String] :type now|music|gaming|movies (default to 'now')
+    # @option opts [String] :hl Language of the answer, e.g. &#x60;en&#x60;.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -3442,6 +3627,7 @@ module ScrapeBadger
       query_params = opts[:query_params] || {}
       query_params[:'gl'] = opts[:'gl'] if !opts[:'gl'].nil?
       query_params[:'type'] = opts[:'type'] if !opts[:'type'].nil?
+      query_params[:'hl'] = opts[:'hl'] if !opts[:'hl'].nil?
       query_params[:'async'] = opts[:'async'] if !opts[:'async'].nil?
       query_params[:'async_wait'] = opts[:'async_wait'] if !opts[:'async_wait'].nil?
       query_params[:'callback_url'] = opts[:'callback_url'] if !opts[:'callback_url'].nil?
@@ -3686,6 +3872,8 @@ module ScrapeBadger
     # @param [Hash] opts the optional parameters
     # @option opts [String] :sort_by top|newest (default to 'top')
     # @option opts [String] :continuation 
+    # @option opts [String] :gl Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+    # @option opts [String] :hl Language of the answer, e.g. &#x60;en&#x60;.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -3704,6 +3892,8 @@ module ScrapeBadger
     # @param [Hash] opts the optional parameters
     # @option opts [String] :sort_by top|newest (default to 'top')
     # @option opts [String] :continuation 
+    # @option opts [String] :gl Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+    # @option opts [String] :hl Language of the answer, e.g. &#x60;en&#x60;.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -3748,6 +3938,8 @@ module ScrapeBadger
       query_params = opts[:query_params] || {}
       query_params[:'sort_by'] = opts[:'sort_by'] if !opts[:'sort_by'].nil?
       query_params[:'continuation'] = opts[:'continuation'] if !opts[:'continuation'].nil?
+      query_params[:'gl'] = opts[:'gl'] if !opts[:'gl'].nil?
+      query_params[:'hl'] = opts[:'hl'] if !opts[:'hl'].nil?
       query_params[:'async'] = opts[:'async'] if !opts[:'async'].nil?
       query_params[:'async_wait'] = opts[:'async_wait'] if !opts[:'async_wait'].nil?
       query_params[:'callback_url'] = opts[:'callback_url'] if !opts[:'callback_url'].nil?
@@ -3794,6 +3986,8 @@ module ScrapeBadger
     # @param video_id [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [String] :language BCP-47 language code
+    # @option opts [String] :gl Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+    # @option opts [String] :hl Language of the answer, e.g. &#x60;en&#x60;.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -3811,6 +4005,8 @@ module ScrapeBadger
     # @param video_id [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [String] :language BCP-47 language code
+    # @option opts [String] :gl Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+    # @option opts [String] :hl Language of the answer, e.g. &#x60;en&#x60;.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -3854,6 +4050,8 @@ module ScrapeBadger
       # query parameters
       query_params = opts[:query_params] || {}
       query_params[:'language'] = opts[:'language'] if !opts[:'language'].nil?
+      query_params[:'gl'] = opts[:'gl'] if !opts[:'gl'].nil?
+      query_params[:'hl'] = opts[:'hl'] if !opts[:'hl'].nil?
       query_params[:'async'] = opts[:'async'] if !opts[:'async'].nil?
       query_params[:'async_wait'] = opts[:'async_wait'] if !opts[:'async_wait'].nil?
       query_params[:'callback_url'] = opts[:'callback_url'] if !opts[:'callback_url'].nil?
@@ -3899,6 +4097,9 @@ module ScrapeBadger
     # Videos under a hashtag
     # @param tag [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :gl Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+    # @option opts [String] :hl Language of the answer, e.g. &#x60;en&#x60;.
+    # @option opts [String] :continuation Token of the next page, from the previous answer.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -3915,6 +4116,9 @@ module ScrapeBadger
     # Videos under a hashtag
     # @param tag [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :gl Country of the answer, a two-letter code, e.g. &#x60;us&#x60;.
+    # @option opts [String] :hl Language of the answer, e.g. &#x60;en&#x60;.
+    # @option opts [String] :continuation Token of the next page, from the previous answer.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -3957,6 +4161,9 @@ module ScrapeBadger
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'gl'] = opts[:'gl'] if !opts[:'gl'].nil?
+      query_params[:'hl'] = opts[:'hl'] if !opts[:'hl'].nil?
+      query_params[:'continuation'] = opts[:'continuation'] if !opts[:'continuation'].nil?
       query_params[:'async'] = opts[:'async'] if !opts[:'async'].nil?
       query_params[:'async_wait'] = opts[:'async_wait'] if !opts[:'async_wait'].nil?
       query_params[:'callback_url'] = opts[:'callback_url'] if !opts[:'callback_url'].nil?

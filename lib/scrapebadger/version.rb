@@ -11,5 +11,5 @@ Generator version: 7.10.0
 =end
 
 module ScrapeBadger
-  VERSION = '0.2.2'
+  VERSION = '0.3.0'
 end
