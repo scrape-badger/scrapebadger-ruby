@@ -28,6 +28,9 @@ module ScrapeBadger
     # The recommended settings, or null when there is no preset.
     attr_accessor :preset
 
+    # What a request that renders runs on instead, on a host whose preset is a plain request; null when nothing special is known.
+    attr_accessor :rendering
+
     # Share of recent requests with this preset that returned the page (0 to 1), or null when there were too few.
     attr_accessor :success_rate
 
@@ -63,6 +66,7 @@ module ScrapeBadger
         :'mode' => :'mode',
         :'locked' => :'locked',
         :'preset' => :'preset',
+        :'rendering' => :'rendering',
         :'success_rate' => :'success_rate',
         :'requests' => :'requests'
       }
@@ -80,6 +84,7 @@ module ScrapeBadger
         :'mode' => :'String',
         :'locked' => :'Array<String>',
         :'preset' => :'WebPresetSettings',
+        :'rendering' => :'WebPresetSettings',
         :'success_rate' => :'Float',
         :'requests' => :'Integer'
       }
@@ -89,6 +94,7 @@ module ScrapeBadger
     def self.openapi_nullable
       Set.new([
         :'preset',
+        :'rendering',
         :'success_rate',
       ])
     end
@@ -132,6 +138,10 @@ module ScrapeBadger
         self.preset = attributes[:'preset']
       else
         self.preset = nil
+      end
+
+      if attributes.key?(:'rendering')
+        self.rendering = attributes[:'rendering']
       end
 
       if attributes.key?(:'success_rate')
@@ -203,6 +213,7 @@ module ScrapeBadger
           mode == o.mode &&
           locked == o.locked &&
           preset == o.preset &&
+          rendering == o.rendering &&
           success_rate == o.success_rate &&
           requests == o.requests
     end
@@ -216,7 +227,7 @@ module ScrapeBadger
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [host, mode, locked, preset, success_rate, requests].hash
+      [host, mode, locked, preset, rendering, success_rate, requests].hash
     end
 
     # Builds the object from hash
