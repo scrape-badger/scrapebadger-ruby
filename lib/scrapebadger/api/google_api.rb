@@ -2801,6 +2801,7 @@ module ScrapeBadger
     # @option opts [String] :ibp Layout control
     # @option opts [String] :uds Google filter string
     # @option opts [Boolean] :ai_overview Chase deferred AI Overview page_token with a follow-up fetch and merge the result. Adds ~1s when the SERP defers the overview; the request price is unchanged. (default to false)
+    # @option opts [Boolean] :include_ads When the results page has no text ads, read them from Google&#39;s ad preview for the same search, country and location. search_metadata.ads_status says present, absent (Google sent the preview and it had no ads) or unavailable (a retry may return them). Adds a few seconds when the preview is needed. First page of JSON results only. (default to false)
     # @option opts [String] :mode  (default to 'full')
     # @option opts [String] :expand_related_questions Open all People Also Ask answers (true) or the first N (0-99).
     # @option opts [String] :oq Original query sent to Google. Defaults to q; an empty string omits it.
@@ -2867,6 +2868,7 @@ module ScrapeBadger
     # @option opts [String] :ibp Layout control
     # @option opts [String] :uds Google filter string
     # @option opts [Boolean] :ai_overview Chase deferred AI Overview page_token with a follow-up fetch and merge the result. Adds ~1s when the SERP defers the overview; the request price is unchanged. (default to false)
+    # @option opts [Boolean] :include_ads When the results page has no text ads, read them from Google&#39;s ad preview for the same search, country and location. search_metadata.ads_status says present, absent (Google sent the preview and it had no ads) or unavailable (a retry may return them). Adds a few seconds when the preview is needed. First page of JSON results only. (default to false)
     # @option opts [String] :mode  (default to 'full')
     # @option opts [String] :expand_related_questions Open all People Also Ask answers (true) or the first N (0-99).
     # @option opts [String] :oq Original query sent to Google. Defaults to q; an empty string omits it.
@@ -3047,6 +3049,7 @@ module ScrapeBadger
       query_params[:'ibp'] = opts[:'ibp'] if !opts[:'ibp'].nil?
       query_params[:'uds'] = opts[:'uds'] if !opts[:'uds'].nil?
       query_params[:'ai_overview'] = opts[:'ai_overview'] if !opts[:'ai_overview'].nil?
+      query_params[:'include_ads'] = opts[:'include_ads'] if !opts[:'include_ads'].nil?
       query_params[:'mode'] = opts[:'mode'] if !opts[:'mode'].nil?
       query_params[:'expand_related_questions'] = opts[:'expand_related_questions'] if !opts[:'expand_related_questions'].nil?
       query_params[:'oq'] = opts[:'oq'] if !opts[:'oq'].nil?

@@ -2155,6 +2155,7 @@ opts = {
   ibp: 'ibp_example', # String | Layout control
   uds: 'uds_example', # String | Google filter string
   ai_overview: true, # Boolean | Chase deferred AI Overview page_token with a follow-up fetch and merge the result. Adds ~1s when the SERP defers the overview; the request price is unchanged.
+  include_ads: true, # Boolean | When the results page has no text ads, read them from Google's ad preview for the same search, country and location. search_metadata.ads_status says present, absent (Google sent the preview and it had no ads) or unavailable (a retry may return them). Adds a few seconds when the preview is needed. First page of JSON results only.
   mode: 'full', # String | 
   expand_related_questions: 'expand_related_questions_example', # String | Open all People Also Ask answers (true) or the first N (0-99).
   oq: 'oq_example', # String | Original query sent to Google. Defaults to q; an empty string omits it.
@@ -2245,6 +2246,7 @@ end
 | **ibp** | **String** | Layout control | [optional] |
 | **uds** | **String** | Google filter string | [optional] |
 | **ai_overview** | **Boolean** | Chase deferred AI Overview page_token with a follow-up fetch and merge the result. Adds ~1s when the SERP defers the overview; the request price is unchanged. | [optional][default to false] |
+| **include_ads** | **Boolean** | When the results page has no text ads, read them from Google&#39;s ad preview for the same search, country and location. search_metadata.ads_status says present, absent (Google sent the preview and it had no ads) or unavailable (a retry may return them). Adds a few seconds when the preview is needed. First page of JSON results only. | [optional][default to false] |
 | **mode** | **String** |  | [optional][default to &#39;full&#39;] |
 | **expand_related_questions** | **String** | Open all People Also Ask answers (true) or the first N (0-99). | [optional] |
 | **oq** | **String** | Original query sent to Google. Defaults to q; an empty string omits it. | [optional] |

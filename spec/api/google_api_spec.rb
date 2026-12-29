@@ -576,6 +576,7 @@ describe 'GoogleApi' do
   # @option opts [String] :ibp Layout control
   # @option opts [String] :uds Google filter string
   # @option opts [Boolean] :ai_overview Chase deferred AI Overview page_token with a follow-up fetch and merge the result. Adds ~1s when the SERP defers the overview; the request price is unchanged.
+  # @option opts [Boolean] :include_ads When the results page has no text ads, read them from Google&#39;s ad preview for the same search, country and location. search_metadata.ads_status says present, absent (Google sent the preview and it had no ads) or unavailable (a retry may return them). Adds a few seconds when the preview is needed. First page of JSON results only.
   # @option opts [String] :mode 
   # @option opts [String] :expand_related_questions Open all People Also Ask answers (true) or the first N (0-99).
   # @option opts [String] :oq Original query sent to Google. Defaults to q; an empty string omits it.
