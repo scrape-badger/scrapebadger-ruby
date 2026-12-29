@@ -232,6 +232,8 @@ docs/WallapopApi.md
 docs/WalmartApi.md
 docs/WebApi.md
 docs/WebDetectRequest.md
+docs/WebPreset.md
+docs/WebPresetSettings.md
 docs/WebScrapeRequest.md
 docs/WebhookCreate.md
 docs/WebhookDeliveries.md
@@ -493,6 +495,8 @@ lib/scrapebadger/models/vinted_status.rb
 lib/scrapebadger/models/vinted_user_profile.rb
 lib/scrapebadger/models/vinted_user_summary.rb
 lib/scrapebadger/models/web_detect_request.rb
+lib/scrapebadger/models/web_preset.rb
+lib/scrapebadger/models/web_preset_settings.rb
 lib/scrapebadger/models/web_scrape_request.rb
 lib/scrapebadger/models/webhook_create.rb
 lib/scrapebadger/models/webhook_deliveries.rb
@@ -746,6 +750,8 @@ spec/models/vinted_status_spec.rb
 spec/models/vinted_user_profile_spec.rb
 spec/models/vinted_user_summary_spec.rb
 spec/models/web_detect_request_spec.rb
+spec/models/web_preset_settings_spec.rb
+spec/models/web_preset_spec.rb
 spec/models/web_scrape_request_spec.rb
 spec/models/webhook_create_spec.rb
 spec/models/webhook_deliveries_spec.rb

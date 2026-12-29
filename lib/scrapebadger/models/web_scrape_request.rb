@@ -40,7 +40,7 @@ module ScrapeBadger
     # Output format for the scraped content. Default: html.
     attr_accessor :format
 
-    # Force JavaScript rendering. Default: false.
+    # Render the page in a browser. Default: false.
     attr_accessor :render_js
 
     # CSS selector or XPath to wait for before extracting.
@@ -64,7 +64,7 @@ module ScrapeBadger
     # Auto-retry on blocking page detection. Default: true.
     attr_accessor :retry_on_block
 
-    # ISO 3166-1 alpha-2 country code for the proxy exit; the request goes out from an IP in that country (default US). Any alpha-2 code is accepted, with no allow-list. Targeting is country-level, not city-level. If no exit is available in that country the scrape fails (HTTP 200, success=false, error=fetch_failed) and is not billed; it never falls back to another country. A per-host override that pins a country takes precedence. Measured coverage per proxy tier: https://docs.scrapebadger.com/web-scraping/proxy-countries
+    # ISO 3166-1 alpha-2 country code for the proxy exit; the request goes out from an IP in that country (default US). Any alpha-2 code is accepted, with no allow-list. Targeting is country-level, not city-level. If no exit is available in that country the scrape fails (HTTP 200, success=false, error=fetch_failed) and is not billed; it never falls back to another country. A host whose preset enforces a country keeps it; the response's preset.used.country is the country used. Measured coverage per proxy tier: https://docs.scrapebadger.com/web-scraping/proxy-countries
     attr_accessor :country
 
     # Additional HTTP headers for the target request.
@@ -90,6 +90,18 @@ module ScrapeBadger
 
     # Natural language instruction for AI extraction.
     attr_accessor :ai_prompt
+
+    # Browser rendering only (set render_js: true): the page event to wait for before reading the page. networkidle waits until the page has made no network request for 500 ms, for pages that load their content late; it is the slowest. Default: domcontentloaded.
+    attr_accessor :wait_until
+
+    # false returns the target's first answer (a 301 or 302 with its Location header) instead of following it. It is always an HTTP fetch, so it cannot be combined with render_js or other browser options. Default: true.
+    attr_accessor :follow_redirects
+
+    # false returns whatever the target answered, including a page that looks blocked or empty, as a normal billed result. Use it for a site whose real pages are mistaken for a block. Default: true.
+    attr_accessor :block_detection
+
+    # How to use the host's preset, the settings we found to work best there (GET /v1/web/presets/{host} shows them). auto: parameters you set to something other than their default win, the preset fills in the rest. prefer: the preset wins over your engine, render_js, proxy_tier, country and headers. off: only your own parameters. On a host whose preset is enforced the enforced settings always apply; the response's preset.ignored lists the parameters that were not used. Default: auto.
+    attr_accessor :preset
 
     class EnumAttributeValidator
       attr_reader :datatype
@@ -140,7 +152,11 @@ module ScrapeBadger
         :'escalate' => :'escalate',
         :'max_cost' => :'max_cost',
         :'ai_extract' => :'ai_extract',
-        :'ai_prompt' => :'ai_prompt'
+        :'ai_prompt' => :'ai_prompt',
+        :'wait_until' => :'wait_until',
+        :'follow_redirects' => :'follow_redirects',
+        :'block_detection' => :'block_detection',
+        :'preset' => :'preset'
       }
     end
 
@@ -176,7 +192,11 @@ module ScrapeBadger
         :'escalate' => :'Boolean',
         :'max_cost' => :'Integer',
         :'ai_extract' => :'Boolean',
-        :'ai_prompt' => :'String'
+        :'ai_prompt' => :'String',
+        :'wait_until' => :'String',
+        :'follow_redirects' => :'Boolean',
+        :'block_detection' => :'Boolean',
+        :'preset' => :'String'
       }
     end
 
@@ -320,6 +340,28 @@ module ScrapeBadger
       if attributes.key?(:'ai_prompt')
         self.ai_prompt = attributes[:'ai_prompt']
       end
+
+      if attributes.key?(:'wait_until')
+        self.wait_until = attributes[:'wait_until']
+      end
+
+      if attributes.key?(:'follow_redirects')
+        self.follow_redirects = attributes[:'follow_redirects']
+      else
+        self.follow_redirects = true
+      end
+
+      if attributes.key?(:'block_detection')
+        self.block_detection = attributes[:'block_detection']
+      else
+        self.block_detection = true
+      end
+
+      if attributes.key?(:'preset')
+        self.preset = attributes[:'preset']
+      else
+        self.preset = 'auto'
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -347,6 +389,10 @@ module ScrapeBadger
       return false unless engine_validator.valid?(@engine)
       format_validator = EnumAttributeValidator.new('String', ["html", "markdown", "text"])
       return false unless format_validator.valid?(@format)
+      wait_until_validator = EnumAttributeValidator.new('String', ["commit", "domcontentloaded", "load", "networkidle"])
+      return false unless wait_until_validator.valid?(@wait_until)
+      preset_validator = EnumAttributeValidator.new('String', ["auto", "prefer", "off"])
+      return false unless preset_validator.valid?(@preset)
       true
     end
 
@@ -390,6 +436,26 @@ module ScrapeBadger
       @format = format
     end
 
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] wait_until Object to be assigned
+    def wait_until=(wait_until)
+      validator = EnumAttributeValidator.new('String', ["commit", "domcontentloaded", "load", "networkidle"])
+      unless validator.valid?(wait_until)
+        fail ArgumentError, "invalid value for \"wait_until\", must be one of #{validator.allowable_values}."
+      end
+      @wait_until = wait_until
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] preset Object to be assigned
+    def preset=(preset)
+      validator = EnumAttributeValidator.new('String', ["auto", "prefer", "off"])
+      unless validator.valid?(preset)
+        fail ArgumentError, "invalid value for \"preset\", must be one of #{validator.allowable_values}."
+      end
+      @preset = preset
+    end
+
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(o)
@@ -419,7 +485,11 @@ module ScrapeBadger
           escalate == o.escalate &&
           max_cost == o.max_cost &&
           ai_extract == o.ai_extract &&
-          ai_prompt == o.ai_prompt
+          ai_prompt == o.ai_prompt &&
+          wait_until == o.wait_until &&
+          follow_redirects == o.follow_redirects &&
+          block_detection == o.block_detection &&
+          preset == o.preset
     end
 
     # @see the `==` method
@@ -431,7 +501,7 @@ module ScrapeBadger
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [url, method, request_body, content_type, proxy_tier, eval_js, engine, format, render_js, wait_for, wait_timeout, wait_after_load, js_scenario, session_id, retry_count, retry_on_block, country, custom_headers, screenshot, video, anti_bot, escalate, max_cost, ai_extract, ai_prompt].hash
+      [url, method, request_body, content_type, proxy_tier, eval_js, engine, format, render_js, wait_for, wait_timeout, wait_after_load, js_scenario, session_id, retry_count, retry_on_block, country, custom_headers, screenshot, video, anti_bot, escalate, max_cost, ai_extract, ai_prompt, wait_until, follow_redirects, block_detection, preset].hash
     end
 
     # Builds the object from hash

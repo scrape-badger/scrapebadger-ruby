@@ -193,4 +193,36 @@ describe ScrapeBadger::WebScrapeRequest do
     end
   end
 
+  describe 'test attribute "wait_until"' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+      # validator = Petstore::EnumTest::EnumAttributeValidator.new('String', ["commit", "domcontentloaded", "load", "networkidle"])
+      # validator.allowable_values.each do |value|
+      #   expect { instance.wait_until = value }.not_to raise_error
+      # end
+    end
+  end
+
+  describe 'test attribute "follow_redirects"' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
+  describe 'test attribute "block_detection"' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
+  describe 'test attribute "preset"' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+      # validator = Petstore::EnumTest::EnumAttributeValidator.new('String', ["auto", "prefer", "off"])
+      # validator.allowable_values.each do |value|
+      #   expect { instance.preset = value }.not_to raise_error
+      # end
+    end
+  end
+
 end

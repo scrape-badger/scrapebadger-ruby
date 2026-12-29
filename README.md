@@ -769,6 +769,7 @@ Class | Method | HTTP request | Description
 *ScrapeBadger::WalmartApi* | [**walmart_walmart_scraper_health_check_head**](docs/WalmartApi.md#walmart_walmart_scraper_health_check_head) | **HEAD** /v1/walmart/health | Walmart scraper health check
 *ScrapeBadger::WebApi* | [**web_detect_anti_bot_and_captcha_systems**](docs/WebApi.md#web_detect_anti_bot_and_captcha_systems) | **POST** /v1/web/detect | Detect anti-bot and CAPTCHA systems
 *ScrapeBadger::WebApi* | [**web_extract_structured_data**](docs/WebApi.md#web_extract_structured_data) | **POST** /v1/web/extract | Extract structured data
+*ScrapeBadger::WebApi* | [**web_get_a_host_s_preset**](docs/WebApi.md#web_get_a_host_s_preset) | **GET** /v1/web/presets/{host} | Get a host's preset
 *ScrapeBadger::WebApi* | [**web_poll_an_auto_unblock_discovery_job**](docs/WebApi.md#web_poll_an_auto_unblock_discovery_job) | **GET** /v1/web/unblock/{job_id} | Poll an auto-unblock discovery job
 *ScrapeBadger::WebApi* | [**web_scrape_a_url**](docs/WebApi.md#web_scrape_a_url) | **POST** /v1/web/scrape | Scrape a URL
 *ScrapeBadger::WebApi* | [**web_take_a_screenshot**](docs/WebApi.md#web_take_a_screenshot) | **POST** /v1/web/screenshot | Take a screenshot
@@ -1017,6 +1018,8 @@ Class | Method | HTTP request | Description
  - [ScrapeBadger::VintedUserProfile](docs/VintedUserProfile.md)
  - [ScrapeBadger::VintedUserSummary](docs/VintedUserSummary.md)
  - [ScrapeBadger::WebDetectRequest](docs/WebDetectRequest.md)
+ - [ScrapeBadger::WebPreset](docs/WebPreset.md)
+ - [ScrapeBadger::WebPresetSettings](docs/WebPresetSettings.md)
  - [ScrapeBadger::WebScrapeRequest](docs/WebScrapeRequest.md)
  - [ScrapeBadger::WebhookCreate](docs/WebhookCreate.md)
  - [ScrapeBadger::WebhookDeliveries](docs/WebhookDeliveries.md)

@@ -6,6 +6,7 @@ All URIs are relative to *https://scrapebadger.com*
 | ------ | ------------ | ----------- |
 | [**web_detect_anti_bot_and_captcha_systems**](WebApi.md#web_detect_anti_bot_and_captcha_systems) | **POST** /v1/web/detect | Detect anti-bot and CAPTCHA systems |
 | [**web_extract_structured_data**](WebApi.md#web_extract_structured_data) | **POST** /v1/web/extract | Extract structured data |
+| [**web_get_a_host_s_preset**](WebApi.md#web_get_a_host_s_preset) | **GET** /v1/web/presets/{host} | Get a host&#39;s preset |
 | [**web_poll_an_auto_unblock_discovery_job**](WebApi.md#web_poll_an_auto_unblock_discovery_job) | **GET** /v1/web/unblock/{job_id} | Poll an auto-unblock discovery job |
 | [**web_scrape_a_url**](WebApi.md#web_scrape_a_url) | **POST** /v1/web/scrape | Scrape a URL |
 | [**web_take_a_screenshot**](WebApi.md#web_take_a_screenshot) | **POST** /v1/web/screenshot | Take a screenshot |
@@ -187,6 +188,77 @@ end
 - **Accept**: application/json
 
 
+## web_get_a_host_s_preset
+
+> <WebPreset> web_get_a_host_s_preset(host)
+
+Get a host's preset
+
+The engine, proxy tier and country we recommend for a host, what a request with them costs, and which settings are enforced there. Free: it fetches nothing.  A host without a preset answers 200 with ``mode: none``.
+
+### Examples
+
+```ruby
+require 'time'
+require 'scrapebadger'
+# setup authorization
+ScrapeBadger.configure do |config|
+  # Configure API key authorization: ApiKeyAuth
+  config.api_key['X-API-Key'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['X-API-Key'] = 'Bearer'
+end
+
+api_instance = ScrapeBadger::WebApi.new
+host = 'host_example' # String | Hostname, e.g. www.example.com.
+
+begin
+  # Get a host's preset
+  result = api_instance.web_get_a_host_s_preset(host)
+  p result
+rescue ScrapeBadger::ApiError => e
+  puts "Error when calling WebApi->web_get_a_host_s_preset: #{e}"
+end
+```
+
+#### Using the web_get_a_host_s_preset_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<WebPreset>, Integer, Hash)> web_get_a_host_s_preset_with_http_info(host)
+
+```ruby
+begin
+  # Get a host's preset
+  data, status_code, headers = api_instance.web_get_a_host_s_preset_with_http_info(host)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <WebPreset>
+rescue ScrapeBadger::ApiError => e
+  puts "Error when calling WebApi->web_get_a_host_s_preset_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **host** | **String** | Hostname, e.g. www.example.com. |  |
+
+### Return type
+
+[**WebPreset**](WebPreset.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## web_poll_an_auto_unblock_discovery_job
 
 > Object web_poll_an_auto_unblock_discovery_job(job_id)
@@ -264,7 +336,7 @@ end
 
 Scrape a URL
 
-Scrape a URL and return its content.  Callers pick their own request parameters (engine, proxy tier, country, JS rendering, …). When a host has a per-origin override, its access settings (engine chain, proxy tier/type/country, warm-up, injected headers) are used instead of the caller's, and the response's ``X-Proxy-Tier-Effective`` header names the tier billed; output settings (``render_js``, ``wait_for``, ``js_scenario``, ``format``, …) stay the caller's. A blocked target returns 422 ``blocking_page_detected`` at once, with ``block_kind``, ``vendor`` and, for a CAPTCHA wall, the gating ``captcha``. Repeated blocks on a host with no override start a background search for a working configuration, reported as ``unblock`` / ``X-Unblock`` (``discovering`` | ``cooldown`` | ``none``); once found it applies to later requests automatically.  The same request failing again and again can return 429 with Retry-After. Other URLs and changed request options (including credentials) are not affected, and validation errors do not count.  A plain ``google.com/search`` URL is answered by the Google Search API: same request shape, same response shape, billed at what it actually cost.
+Scrape a URL and return its content.  Some hosts have a preset: the engine, proxy tier and country that work best there. A parameter you set yourself wins over a recommended preset; an enforced preset always applies. ``preset`` in the request changes this (``auto`` | ``prefer`` | ``off``), and ``preset`` in the response says what was used, which of your parameters were ignored, and what we recommend. With ``raw_content`` the same is in the ``X-Preset-*`` headers.  The URL is fetched as you send it. ``requested_url``, ``initial_status_code`` and ``redirects`` report the redirects that were followed.  A blocked target returns 422 ``blocking_page_detected`` at once, with ``block_kind``, ``vendor`` and, for a CAPTCHA wall, the gating ``captcha``. Repeated blocks on a host with no preset start a background search for a working configuration, reported as ``unblock`` / ``X-Unblock`` (``discovering`` | ``cooldown`` | ``none``); once found it applies to later requests automatically.  The same request failing again and again can return 429 with Retry-After. Other URLs and changed request options (including credentials) are not affected, and validation errors do not count.  A plain ``google.com/search`` URL is answered by the Google Search API: same request shape, same response shape, billed at what it actually cost.
 
 ### Examples
 
