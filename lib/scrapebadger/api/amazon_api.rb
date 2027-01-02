@@ -991,7 +991,9 @@ module ScrapeBadger
     # @param seller_id [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [String] :domain  (default to 'com')
-    # @option opts [Integer] :page  (default to 1)
+    # @option opts [Integer] :page Page number, up to 170: Amazon repeats the last page after that. A page past the end of a shorter storefront has no products and is not billed. (default to 1)
+    # @option opts [Float] :min_price Lowest price, to the cent, in the marketplace&#39;s currency. Read a storefront of more than 170 pages in price ranges.
+    # @option opts [Float] :max_price Highest price, to the cent, in the marketplace&#39;s currency.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -1010,7 +1012,9 @@ module ScrapeBadger
     # @param seller_id [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [String] :domain  (default to 'com')
-    # @option opts [Integer] :page  (default to 1)
+    # @option opts [Integer] :page Page number, up to 170: Amazon repeats the last page after that. A page past the end of a shorter storefront has no products and is not billed. (default to 1)
+    # @option opts [Float] :min_price Lowest price, to the cent, in the marketplace&#39;s currency. Read a storefront of more than 170 pages in price ranges.
+    # @option opts [Float] :max_price Highest price, to the cent, in the marketplace&#39;s currency.
     # @option opts [String] :prefer &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait.
     # @option opts [String] :x_callback_url An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;.
     # @option opts [String] :idempotency_key 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;.
@@ -1027,8 +1031,20 @@ module ScrapeBadger
       if @api_client.config.client_side_validation && seller_id.nil?
         fail ArgumentError, "Missing the required parameter 'seller_id' when calling AmazonApi.amazon_get_seller_storefront_products"
       end
+      if @api_client.config.client_side_validation && !opts[:'page'].nil? && opts[:'page'] > 170
+        fail ArgumentError, 'invalid value for "opts[:"page"]" when calling AmazonApi.amazon_get_seller_storefront_products, must be smaller than or equal to 170.'
+      end
+
       if @api_client.config.client_side_validation && !opts[:'page'].nil? && opts[:'page'] < 1
         fail ArgumentError, 'invalid value for "opts[:"page"]" when calling AmazonApi.amazon_get_seller_storefront_products, must be greater than or equal to 1.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'min_price'].nil? && opts[:'min_price'] < 0
+        fail ArgumentError, 'invalid value for "opts[:"min_price"]" when calling AmazonApi.amazon_get_seller_storefront_products, must be greater than or equal to 0.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'max_price'].nil? && opts[:'max_price'] < 0
+        fail ArgumentError, 'invalid value for "opts[:"max_price"]" when calling AmazonApi.amazon_get_seller_storefront_products, must be greater than or equal to 0.'
       end
 
       if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 200
@@ -1059,6 +1075,8 @@ module ScrapeBadger
       query_params = opts[:query_params] || {}
       query_params[:'domain'] = opts[:'domain'] if !opts[:'domain'].nil?
       query_params[:'page'] = opts[:'page'] if !opts[:'page'].nil?
+      query_params[:'min_price'] = opts[:'min_price'] if !opts[:'min_price'].nil?
+      query_params[:'max_price'] = opts[:'max_price'] if !opts[:'max_price'].nil?
       query_params[:'async'] = opts[:'async'] if !opts[:'async'].nil?
       query_params[:'async_wait'] = opts[:'async_wait'] if !opts[:'async_wait'].nil?
       query_params[:'callback_url'] = opts[:'callback_url'] if !opts[:'callback_url'].nil?
