@@ -186,6 +186,8 @@ docs/KayakFlightOffer.md
 docs/KayakFlightSearch.md
 docs/KayakFlightSegment.md
 docs/KayakHotel.md
+docs/KayakHotelCalendar.md
+docs/KayakHotelCalendarDay.md
 docs/KayakHotelDetails.md
 docs/KayakHotelFilters.md
 docs/KayakHotelOffer.md
@@ -515,6 +517,8 @@ lib/scrapebadger/models/kayak_flight_offer.rb
 lib/scrapebadger/models/kayak_flight_search.rb
 lib/scrapebadger/models/kayak_flight_segment.rb
 lib/scrapebadger/models/kayak_hotel.rb
+lib/scrapebadger/models/kayak_hotel_calendar.rb
+lib/scrapebadger/models/kayak_hotel_calendar_day.rb
 lib/scrapebadger/models/kayak_hotel_details.rb
 lib/scrapebadger/models/kayak_hotel_filters.rb
 lib/scrapebadger/models/kayak_hotel_offer.rb
@@ -816,6 +820,8 @@ spec/models/kayak_flight_offer_spec.rb
 spec/models/kayak_flight_search_spec.rb
 spec/models/kayak_flight_segment_spec.rb
 spec/models/kayak_flight_spec.rb
+spec/models/kayak_hotel_calendar_day_spec.rb
+spec/models/kayak_hotel_calendar_spec.rb
 spec/models/kayak_hotel_details_spec.rb
 spec/models/kayak_hotel_filters_spec.rb
 spec/models/kayak_hotel_offer_spec.rb

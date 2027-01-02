@@ -489,6 +489,7 @@ Class | Method | HTTP request | Description
 *ScrapeBadger::KayakApi* | [**kayak_get_car_price_calendar**](docs/KayakApi.md#kayak_get_car_price_calendar) | **GET** /v1/kayak/cars/calendar | Get car price calendar
 *ScrapeBadger::KayakApi* | [**kayak_get_flight_price_calendar**](docs/KayakApi.md#kayak_get_flight_price_calendar) | **GET** /v1/kayak/flights/calendar | Get flight price calendar
 *ScrapeBadger::KayakApi* | [**kayak_get_hotel**](docs/KayakApi.md#kayak_get_hotel) | **GET** /v1/kayak/hotels/{hotel_id} | Get hotel
+*ScrapeBadger::KayakApi* | [**kayak_get_hotel_calendar**](docs/KayakApi.md#kayak_get_hotel_calendar) | **GET** /v1/kayak/hotels/calendar | Get hotel calendar
 *ScrapeBadger::KayakApi* | [**kayak_get_hotel_rates**](docs/KayakApi.md#kayak_get_hotel_rates) | **GET** /v1/kayak/hotels/{hotel_id}/rates | Get hotel rates
 *ScrapeBadger::KayakApi* | [**kayak_get_hotel_reviews**](docs/KayakApi.md#kayak_get_hotel_reviews) | **GET** /v1/kayak/hotels/{hotel_id}/reviews | Get hotel reviews
 *ScrapeBadger::KayakApi* | [**kayak_kayak_scraper_health_check**](docs/KayakApi.md#kayak_kayak_scraper_health_check) | **GET** /v1/kayak/health | Kayak scraper health check
@@ -1019,6 +1020,8 @@ Class | Method | HTTP request | Description
  - [ScrapeBadger::KayakFlightSearch](docs/KayakFlightSearch.md)
  - [ScrapeBadger::KayakFlightSegment](docs/KayakFlightSegment.md)
  - [ScrapeBadger::KayakHotel](docs/KayakHotel.md)
+ - [ScrapeBadger::KayakHotelCalendar](docs/KayakHotelCalendar.md)
+ - [ScrapeBadger::KayakHotelCalendarDay](docs/KayakHotelCalendarDay.md)
  - [ScrapeBadger::KayakHotelDetails](docs/KayakHotelDetails.md)
  - [ScrapeBadger::KayakHotelFilters](docs/KayakHotelFilters.md)
  - [ScrapeBadger::KayakHotelOffer](docs/KayakHotelOffer.md)
