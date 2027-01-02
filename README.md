@@ -484,6 +484,19 @@ Class | Method | HTTP request | Description
 *ScrapeBadger::InstagramApi* | [**instagram_top_hashtag_posts**](docs/InstagramApi.md#instagram_top_hashtag_posts) | **GET** /v1/instagram/hashtags/{tag}/top | Top hashtag posts
 *ScrapeBadger::InstagramApi* | [**instagram_top_location_posts**](docs/InstagramApi.md#instagram_top_location_posts) | **GET** /v1/instagram/locations/{location_pk}/top | Top location posts
 *ScrapeBadger::InstagramApi* | [**instagram_trending_audio**](docs/InstagramApi.md#instagram_trending_audio) | **GET** /v1/instagram/audio/trending | Trending audio
+*ScrapeBadger::KayakApi* | [**kayak_explore_destinations**](docs/KayakApi.md#kayak_explore_destinations) | **GET** /v1/kayak/flights/explore | Explore destinations
+*ScrapeBadger::KayakApi* | [**kayak_find_places**](docs/KayakApi.md#kayak_find_places) | **GET** /v1/kayak/places | Find places
+*ScrapeBadger::KayakApi* | [**kayak_get_car_price_calendar**](docs/KayakApi.md#kayak_get_car_price_calendar) | **GET** /v1/kayak/cars/calendar | Get car price calendar
+*ScrapeBadger::KayakApi* | [**kayak_get_flight_price_calendar**](docs/KayakApi.md#kayak_get_flight_price_calendar) | **GET** /v1/kayak/flights/calendar | Get flight price calendar
+*ScrapeBadger::KayakApi* | [**kayak_get_hotel**](docs/KayakApi.md#kayak_get_hotel) | **GET** /v1/kayak/hotels/{hotel_id} | Get hotel
+*ScrapeBadger::KayakApi* | [**kayak_get_hotel_rates**](docs/KayakApi.md#kayak_get_hotel_rates) | **GET** /v1/kayak/hotels/{hotel_id}/rates | Get hotel rates
+*ScrapeBadger::KayakApi* | [**kayak_get_hotel_reviews**](docs/KayakApi.md#kayak_get_hotel_reviews) | **GET** /v1/kayak/hotels/{hotel_id}/reviews | Get hotel reviews
+*ScrapeBadger::KayakApi* | [**kayak_kayak_scraper_health_check**](docs/KayakApi.md#kayak_kayak_scraper_health_check) | **GET** /v1/kayak/health | Kayak scraper health check
+*ScrapeBadger::KayakApi* | [**kayak_kayak_scraper_health_check_head**](docs/KayakApi.md#kayak_kayak_scraper_health_check_head) | **HEAD** /v1/kayak/health | Kayak scraper health check
+*ScrapeBadger::KayakApi* | [**kayak_list_markets**](docs/KayakApi.md#kayak_list_markets) | **GET** /v1/kayak/markets | List markets
+*ScrapeBadger::KayakApi* | [**kayak_search_flights**](docs/KayakApi.md#kayak_search_flights) | **GET** /v1/kayak/flights/search | Search flights
+*ScrapeBadger::KayakApi* | [**kayak_search_hotels**](docs/KayakApi.md#kayak_search_hotels) | **GET** /v1/kayak/hotels/search | Search hotels
+*ScrapeBadger::KayakApi* | [**kayak_search_rental_cars**](docs/KayakApi.md#kayak_search_rental_cars) | **GET** /v1/kayak/cars/search | Search rental cars
 *ScrapeBadger::LeboncoinApi* | [**leboncoin_get_a_seller_s_ads**](docs/LeboncoinApi.md#leboncoin_get_a_seller_s_ads) | **GET** /v1/leboncoin/sellers/{user_id}/listings | Get a seller's ads
 *ScrapeBadger::LeboncoinApi* | [**leboncoin_get_ad_detail**](docs/LeboncoinApi.md#leboncoin_get_ad_detail) | **GET** /v1/leboncoin/ads/{list_id} | Get ad detail
 *ScrapeBadger::LeboncoinApi* | [**leboncoin_get_seller_profile**](docs/LeboncoinApi.md#leboncoin_get_seller_profile) | **GET** /v1/leboncoin/sellers/{user_id} | Get seller profile
@@ -983,6 +996,52 @@ Class | Method | HTTP request | Description
  - [ScrapeBadger::GrokBrandVisibilityRequest](docs/GrokBrandVisibilityRequest.md)
  - [ScrapeBadger::HTTPValidationError](docs/HTTPValidationError.md)
  - [ScrapeBadger::ItemDetailResponse](docs/ItemDetailResponse.md)
+ - [ScrapeBadger::KayakAirline](docs/KayakAirline.md)
+ - [ScrapeBadger::KayakAirport](docs/KayakAirport.md)
+ - [ScrapeBadger::KayakAmenityGroup](docs/KayakAmenityGroup.md)
+ - [ScrapeBadger::KayakBagAllowance](docs/KayakBagAllowance.md)
+ - [ScrapeBadger::KayakBed](docs/KayakBed.md)
+ - [ScrapeBadger::KayakCalendar](docs/KayakCalendar.md)
+ - [ScrapeBadger::KayakCalendarDay](docs/KayakCalendarDay.md)
+ - [ScrapeBadger::KayakCar](docs/KayakCar.md)
+ - [ScrapeBadger::KayakCarFilters](docs/KayakCarFilters.md)
+ - [ScrapeBadger::KayakCarLocation](docs/KayakCarLocation.md)
+ - [ScrapeBadger::KayakCarOffer](docs/KayakCarOffer.md)
+ - [ScrapeBadger::KayakCarSearch](docs/KayakCarSearch.md)
+ - [ScrapeBadger::KayakCountedText](docs/KayakCountedText.md)
+ - [ScrapeBadger::KayakExplore](docs/KayakExplore.md)
+ - [ScrapeBadger::KayakExploreDestination](docs/KayakExploreDestination.md)
+ - [ScrapeBadger::KayakFilterOption](docs/KayakFilterOption.md)
+ - [ScrapeBadger::KayakFlight](docs/KayakFlight.md)
+ - [ScrapeBadger::KayakFlightFilters](docs/KayakFlightFilters.md)
+ - [ScrapeBadger::KayakFlightLeg](docs/KayakFlightLeg.md)
+ - [ScrapeBadger::KayakFlightOffer](docs/KayakFlightOffer.md)
+ - [ScrapeBadger::KayakFlightSearch](docs/KayakFlightSearch.md)
+ - [ScrapeBadger::KayakFlightSegment](docs/KayakFlightSegment.md)
+ - [ScrapeBadger::KayakHotel](docs/KayakHotel.md)
+ - [ScrapeBadger::KayakHotelDetails](docs/KayakHotelDetails.md)
+ - [ScrapeBadger::KayakHotelFilters](docs/KayakHotelFilters.md)
+ - [ScrapeBadger::KayakHotelOffer](docs/KayakHotelOffer.md)
+ - [ScrapeBadger::KayakHotelRates](docs/KayakHotelRates.md)
+ - [ScrapeBadger::KayakHotelReviews](docs/KayakHotelReviews.md)
+ - [ScrapeBadger::KayakHotelSearch](docs/KayakHotelSearch.md)
+ - [ScrapeBadger::KayakMarket](docs/KayakMarket.md)
+ - [ScrapeBadger::KayakMarkets](docs/KayakMarkets.md)
+ - [ScrapeBadger::KayakNamedCode](docs/KayakNamedCode.md)
+ - [ScrapeBadger::KayakNearbyPlace](docs/KayakNearbyPlace.md)
+ - [ScrapeBadger::KayakPassengers](docs/KayakPassengers.md)
+ - [ScrapeBadger::KayakPhoto](docs/KayakPhoto.md)
+ - [ScrapeBadger::KayakPlace](docs/KayakPlace.md)
+ - [ScrapeBadger::KayakPlaceRef](docs/KayakPlaceRef.md)
+ - [ScrapeBadger::KayakPlaces](docs/KayakPlaces.md)
+ - [ScrapeBadger::KayakPolicy](docs/KayakPolicy.md)
+ - [ScrapeBadger::KayakPriceSummary](docs/KayakPriceSummary.md)
+ - [ScrapeBadger::KayakRate](docs/KayakRate.md)
+ - [ScrapeBadger::KayakRating](docs/KayakRating.md)
+ - [ScrapeBadger::KayakReview](docs/KayakReview.md)
+ - [ScrapeBadger::KayakReviewSummary](docs/KayakReviewSummary.md)
+ - [ScrapeBadger::KayakSearchedLeg](docs/KayakSearchedLeg.md)
+ - [ScrapeBadger::KayakTravelerCounts](docs/KayakTravelerCounts.md)
  - [ScrapeBadger::Language](docs/Language.md)
  - [ScrapeBadger::Location](docs/Location.md)
  - [ScrapeBadger::MarketsResponse](docs/MarketsResponse.md)
